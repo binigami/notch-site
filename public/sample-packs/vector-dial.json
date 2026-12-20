@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "title": "Vector Dial",
+  "slug": "vector-dial",
+  "target": "dock",
+  "description": "A dark instrument dial with opposed green shutters and a mechanical face.",
+  "version": "1.0.0",
+  "tags": [
+    "instrument",
+    "orbit",
+    "dock"
+  ],
+  "accent": "#9ac55f",
+  "compatibility": {
+    "platform": "windows-11",
+    "shellApi": 1
+  }
+}

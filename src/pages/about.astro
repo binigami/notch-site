@@ -1,0 +1,52 @@
+---
+import { ArrowUpRight } from 'lucide-react';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Disclosure from '../components/editorial/Disclosure.astro';
+import { site } from '../config/site';
+import '../components/editorial/editorial.css';
+const modules=[
+ {id:'01',name:'Notch / Island',scope:'ONE BAR, TWO SHAPES',text:'A top-edge surface for small moments of information. Notch and Island are alternative shapes of one bar, never rival windows.'},
+ {id:'02',name:'Floating Dock',scope:'INDEPENDENT SHELL',text:'A separate orb with its own skin and visibility. Use it alongside the bar, on its own, or hide it from the tray.'},
+ {id:'03',name:'Companion Hub',scope:'DIRECTION / PLANNED',text:'A future space for companion-device workflows. It is a design direction, not a connected service or shipping feature.'},
+];
+---
+<SiteLayout title="About" description={`An inside look at the thinking behind ${site.name}: small surfaces, local materials and a modular Windows shell.`}>
+<div class="editorial ed-about">
+ <section class="wrap ed-lead about-lead"><div><p class="ed-kicker"><span class="ed-mark"></span> STUDIO NOTES <b>/</b> PHILOSOPHY</p>
+ <h1>Leave space<br/><em>for the work.</em></h1><p class="ed-intro-copy">{site.name} began with a simple question between partners: could a desktop tool give something back without asking for more of the screen?</p></div>
+ <figure class="about-figure" aria-label="An architectural cutaway of the desktop bar, dock and a future companion layer">
+   <div class="plate-register"><span><i></i> SHELL ANATOMY</span><span>FIG. 02</span></div>
+   <svg viewBox="0 0 420 315" fill="none" aria-hidden="true">
+    <defs><pattern id="arch-hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(32)"><path d="M0 0v8" stroke="currentColor" stroke-width=".9"/></pattern></defs>
+    <g class="arch-hidden" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6"><path d="M63 121V237m140-176v115m150-54v110m-142-52v116"/></g>
+    <g class="arch-base"><path d="m62 235 139-62 153 61-144 64z" fill="url(#arch-hatch)" stroke="currentColor"/><path d="m62 235 148 63 144-64v6l-144 65-148-64z" fill="var(--surface)" stroke="currentColor"/></g>
+    <path d="m62 182 139-62 153 61-144 64z" fill="var(--panel)" stroke="currentColor" stroke-opacity=".55"/>
+    <path d="m62 182 148 63 144-64v5l-144 65-148-65z" fill="var(--surface)" stroke="currentColor" stroke-opacity=".5"/>
+    <ellipse cx="279" cy="181" rx="21" ry="10" stroke="currentColor"/><ellipse cx="279" cy="176" rx="21" ry="10" fill="var(--muted)" stroke="currentColor"/>
+    <path d="m62 122 139-62 153 61-144 64z" fill="var(--surface)" stroke="currentColor"/><path d="m62 122 148 63 144-64v5l-144 64-148-65z" fill="var(--panel)" stroke="currentColor" stroke-opacity=".8"/>
+    <path d="m145 123 77-33q7-3 15 0l6 3q8 4 0 8l-74 33q-8 3-16-1l-8-4q-5-3 0-6z" fill="currentColor"/>
+    <g stroke="currentColor" stroke-opacity=".55"><path d="M260 99h66l33-29h20M291 174h62l15-14h11M243 265h84l35-14h17"/></g>
+    <g font-size="10" font-family="monospace" fill="currentColor"><text x="382" y="73">01</text><text x="382" y="163">02</text><text x="382" y="254">03</text></g>
+   </svg>
+   <figcaption class="plate-register"><span>EXPLODED VIEW</span><span>NOT TO SCALE</span></figcaption>
+ </figure></section>
+ <section class="ed-manifesto"><div class="wrap"><p class="ed-kicker">01 <b>/</b> DESIGN PRINCIPLE</p><p class="ed-quote">A shell should be there<br class="ed-desktop"/> when you reach for it.<br/><em>Not when you don’t.</em></p></div></section>
+ <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">02</span> ARCHITECTURE</p><h2>Three roles.<br/>Clear edges.</h2><p class="ed-note">The Windows 11 shell is modular by design. Its everyday surfaces stay independent of the future companion layer.</p></div>
+ <div class="ed-module-list">{modules.map(m=><article><span class="ed-reg">/{m.id}</span><div><small class="ed-reg">{m.scope}</small><h3>{m.name}</h3><p>{m.text}</p></div></article>)}</div></section>
+ <section class="ed-mist"><div class="wrap ed-section"><p class="ed-kicker"><span class="ed-numeral">03</span> BUILD NOTES</p><h2>Keep the boundaries small.</h2><div class="ed-steps ed-principles">
+ <article><small>I / RENDER</small><h3>Draw less.</h3><p>The desktop app does not use WebGL. Native window behavior and a small local web surface do the work. The atmospheric 3D study lives on this website’s home page only.</p></article>
+ <article><small>II / PRIVACY</small><h3>Stay local first.</h3><p>The desktop shell’s core presentation uses local assets, not an external CDN. On this website, preview profiles and drafts stay in this browser; they are not published or synchronized.</p></article>
+ <article><small>III / TRUST</small><h3>Limit the inputs.</h3><p>The website serves scripts and fonts from its own origin under a strict content security policy. Sample packs contain validated metadata, not executable behavior.</p></article>
+ </div></div></section>
+ <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">04</span> ROADMAP</p><h2>From here.</h2></div><ol class="ed-roadmap">
+ <li><span class="ed-status-dot"></span><div><small class="ed-reg">DEVELOPMENT BUILD</small><h3>Get the shell right.</h3><p>Independent surfaces, tray recovery, settings, styling and local video.</p></div></li>
+ <li><span></span><div><small class="ed-reg">WEBSITE PREVIEW</small><h3>Share a common language.</h3><p>A curated sample library, a documented file format and a local submission workspace.</p></div></li>
+ <li><span></span><div><small class="ed-reg">FUTURE / NO RELEASE DATE</small><h3>Open the collection.</h3><p>Real accounts, moderated community publishing and companion workflows come later.</p></div></li></ol></section>
+ <section class="ed-mist"><div class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">05</span> FIELD NOTES</p><h2>Questions.</h2></div><div>
+ <Disclosure title="Is the desktop app available to download?"><p>Not publicly yet. The <a href="/download/">download page</a> lists the target system and the current release status; the channel-notes sample is not an installer.</p></Disclosure>
+ <Disclosure title="Do I need an account to try a skin?"><p>No. Browse the gallery and download sample manifests without signing in. A local preview profile is used for favorites and saved upload drafts in this browser.</p></Disclosure>
+ <Disclosure title="Does the website change my desktop?"><p>No. The interactive shells and widgets here are browser studies. They do not install an application, change native settings, or read the desktop app’s files.</p></Disclosure>
+ <Disclosure title="Can I publish my own skin now?"><p>You can validate a pack and keep a local draft. Global publishing and moderation are not connected. <a href="/skins/upload/">Open the local upload workspace</a>.</p></Disclosure>
+ </div></div></section>
+ <section class="wrap ed-end"><div><p class="ed-kicker">CONTINUE EXPLORING</p><h2>See it in miniature.</h2></div><a class="btn ed-link" href="/widgets/">Visit the widget studies <ArrowUpRight size={16} strokeWidth={1.6}/></a></section>
+</div></SiteLayout>

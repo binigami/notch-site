@@ -1,0 +1,74 @@
+---
+import { Pause, Play } from 'lucide-react';
+type Pose='Sleep'|'Walk'|'Sit'|'Eat';
+const poses:Pose[]=['Sleep','Walk','Sit','Eat'];
+// Hand-drawn 23 × 15 pixel silhouettes. Each solid pixel becomes one subpath;
+// nothing is fetched and changing the pose does not restart another renderer.
+const sprite:Record<Pose,string[]>={
+Sleep:[
+'                       ','                       ','                       ','                       ',
+'      xx     x   x     ','    xxxxxx   xx xx     ','   xxxxxxxxxxxxxxx     ','  xxxxxxxxxxxxxxxxx    ',
+'  xxxxxxxxxxxxxx.xx    ',' xxxxxxxxxxxxxxxxxx    ',' xxxxxxxxxxxxxxxxx     ',' xxxxxxxxxxxxxxxxxx    ',
+'   xxxxxxxxxxxxxxxxx   ','                       ','                       '],
+Walk:[
+'                       ','                 x  x  ','                xx xx  ','   xx           xxxxx  ',
+'  xxx          xxxxxxx ','  xx  xxxxxxxxxxxxx.xx ','   xxxxxxxxxxxxxxxxxxx ','    xxxxxxxxxxxxxxxxx  ',
+'     xxxxxxxxxxxxxxx   ','      xxxxxxxxxxxxx    ','      xxx   xx xxx     ','     xx     xx  xx     ',
+'    xxx    xxx   xxx   ','                       ','                       '],
+Sit:[
+'                       ','            x   x      ','            xx xx      ','           xxxxxxx     ',
+'           xxxxx.xx    ','           xxxxxxxx    ','          xxxxxxxx     ','         xxxxxxxx      ',
+'        xxxxxxxxx      ','       xxxxxxxxxx      ','   xx  xxxxxxxxxx      ','   xxxxxxxxxxx xx      ',
+'    xxxxxxxxxxxxxx     ','                       ','                       '],
+Eat:[
+'                       ','                       ','                       ','                       ',
+'  xxx                  ','  xx   xxxxx           ','  xxx xxxxxxxx  x   x  ','   xxxxxxxxxxxxxxx xx  ',
+'    xxxxxxxxxxxxxxxxx  ','     xxxxxxxxxxxxxxxxx ','      xxxxxxxxxxxxx.xx ','      xxx  xx xx xxxxx ',
+'      xxx  xx xxx xxx  ','                       ','                       '],
+};
+function pathFor(rows:string[],symbol:string){return rows.flatMap((row,y)=>[...row].map((p,x)=>p===symbol?`M${x} ${y}h1v1h-1z`:'')).join('');}
+---
+<div class="pet-studio ed-panel" data-pet-state="Sleep">
+ <div class="ed-panel-meta"><span>FIG. W–01</span><span class="ed-live-label"><i></i> LIVE STUDY</span></div>
+ <div class="pet-drawing">
+  <div class="pet-cross pc1">+</div><div class="pet-cross pc2">+</div>
+  <svg viewBox="0 0 43 23" role="img" aria-label="Pixel cat, sleeping" class="ed-sprite" shape-rendering="crispEdges">
+   <g transform="translate(9,4)">
+    {poses.map(p=><g class="ed-pose" data-pose={p}><path d={pathFor(sprite[p],'x')} fill="currentColor"/><path d={pathFor(sprite[p],'.')} fill="#626267"/></g>)}
+   </g>
+   <g class="ed-sleep-z" fill="currentColor"><path d="M29 6h3v1h-1v1h-1v1h2v1h-4V9h1V8h1V7h-1z"/></g>
+   <g class="ed-bowl"><path d="M26 16h7v1h-1v1h-5v-1h-1z" fill="#88888e"/><path d="M27 15h5v1h-5z" fill="#a3a3a4"/></g>
+  </svg>
+  <div class="pet-ground"></div>
+ </div>
+ <div class="pet-console"><div class="ed-pose-switch" role="group" aria-label="Pet pose">
+  {poses.map((p,i)=><button type="button" data-pet={p} aria-pressed={i===0?'true':'false'}>{p}</button>)}
+ </div><button class="ed-play" type="button" aria-label="Pause automatic poses" aria-pressed="true"><Pause size={14} strokeWidth={1.7} className="ed-pause-icon"/><Play size={14} strokeWidth={1.7} className="ed-play-icon"/></button></div>
+</div>
+<script>
+  const poses=['Sleep','Walk','Sit','Eat'] as const;
+  document.querySelectorAll<HTMLElement>('.pet-studio').forEach(studio=>{
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const play=studio.querySelector<HTMLButtonElement>('.ed-play')!;
+    const display=studio.querySelector('svg.ed-sprite');
+    let cycle=!motion.matches;let inView=true;let index=0; let interval: ReturnType<typeof setInterval> | undefined;
+    const update=(i:number)=>{
+      index=i;const pose=poses[index]!;
+      studio.dataset.petState=pose;
+      display?.setAttribute('aria-label',`Pixel cat: ${pose.toLowerCase()}`);
+      for(const b of studio.querySelectorAll<HTMLButtonElement>('[data-pet]')) b.setAttribute('aria-pressed',String(b.dataset.pet===pose));
+    };
+    function schedule(){
+      clearInterval(interval); interval=undefined;
+      play.setAttribute('aria-pressed',String(cycle));
+      play.setAttribute('aria-label',cycle?'Pause automatic poses':'Play automatic poses');
+      if(cycle && inView && !document.hidden){interval=setInterval(()=>update((index+1)%poses.length),4800);}
+    }
+    studio.querySelectorAll<HTMLButtonElement>('[data-pet]').forEach((b,i)=>b.addEventListener('click',()=>{cycle=false;update(i);schedule();}));
+    play.addEventListener('click',()=>{cycle=!cycle;schedule();});
+    motion.addEventListener('change',()=>{if(motion.matches){cycle=false;schedule();}});
+    document.addEventListener('visibilitychange',schedule);
+    if('IntersectionObserver' in window)new IntersectionObserver(entries=>{inView=Boolean(entries[0]?.isIntersecting);schedule();}).observe(studio);
+    schedule();
+  });
+</script>

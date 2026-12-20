@@ -1,0 +1,9 @@
+Windows desktop shell | public channel notes
+
+Status: pre-release.
+Target: Windows 11 on x64 PCs.
+Public installer: not yet published.
+Installer checksum: not available until a release is published.
+
+The downloadable skin manifests are website samples, not Windows installers.
+This text file is provided to demonstrate the checksum verification workflow.

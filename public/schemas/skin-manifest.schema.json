@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9 '-]*[A-Za-z0-9])?$"
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "notch",
+        "island",
+        "dock",
+        "live_video",
+        "pack"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280,
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9 ,'!?-]|\\.(?= |$))*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 48,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "tags": {
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "^[a-z0-9]+(?:[ -][a-z0-9]+)*$"
+      }
+    },
+    "accent": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 7,
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "const": "windows-11"
+        },
+        "shellApi": {
+          "type": "number",
+          "const": 1
+        }
+      },
+      "required": [
+        "platform",
+        "shellApi"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "title",
+    "slug",
+    "target",
+    "description",
+    "version",
+    "tags",
+    "accent",
+    "compatibility"
+  ],
+  "additionalProperties": false,
+  "title": "Shell skin manifest",
+  "description": "A bounded, data-only sample skin descriptor. No URLs, source code, or executable assets."
+}

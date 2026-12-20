@@ -1,0 +1,68 @@
+---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { ArrowDownToLine, ArrowUpRight, Check, Copy, Fingerprint, Layers, Monitor } from 'lucide-react';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Disclosure from '../components/editorial/Disclosure.astro';
+import ReleasePlate from '../components/editorial/ReleasePlate.astro';
+import {site} from '../config/site';
+import '../components/editorial/editorial.css';
+
+const artifactPath='/release/channel-notes.txt';
+const checksum = createHash('sha256').update(readFileSync('public'+artifactPath)).digest('hex');
+---
+<SiteLayout title="Download" description="Windows 11 release notes, requirements and a hands-on checksum guide.">
+<div class="editorial ed-download">
+ <section class="wrap ed-lead release-lead">
+  <div class="release-intro"><p class="ed-kicker"><span class="ed-mark"></span> DISTRIBUTION <b>/</b> WINDOWS</p>
+   <h1>The Windows<br/><em>edition.</em></h1>
+   <p class="ed-intro-copy">The desktop shell is in development for Windows 11. There’s no public installer yet. Start with the channel notes and see what’s inside.</p>
+   <a class="btn btn-primary ed-link" href={artifactPath} download="channel-notes.txt"><ArrowDownToLine size={16} strokeWidth={1.6}/> Download channel notes</a>
+  </div>
+  <ReleasePlate />
+ </section>
+ <div class="wrap ed-specstrip" aria-label="Release specifications">
+  <div><Monitor size={19} strokeWidth={1.6}/><p><small>Target OS</small><strong>Windows 11</strong></p></div>
+  <div><Layers size={19} strokeWidth={1.6}/><p><small>Architecture</small><strong>x64 · 64-bit</strong></p></div>
+  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>Pre-release</strong></p></div>
+ </div>
+ <section class="wrap ed-section ed-split">
+  <div><p class="ed-kicker"><span class="ed-numeral">01</span> CHANGELOG</p><h2>On the<br class="ed-desktop"/> bench.</h2><p class="ed-note">A development timeline, not a list of public releases. Open an entry for its scope.</p></div>
+  <div class="ed-timeline">
+   <Disclosure title="Reliability & menus" meta="08.2 / LATEST PROJECT MILESTONE" open><p>Bar and dock menus can show or hide each shell independently. Settings recovery, keyboard focus and live-video tint handling also received a reliability pass.</p></Disclosure>
+   <Disclosure title="Surfaces & motion" meta="08.1 / VISUAL SYSTEM"><p>Two sculpted dock skins and local video surfaces joined the gallery. The closed shell can pick up colors from a selected clip without continuously playing it.</p></Disclosure>
+   <Disclosure title="Shell foundations" meta="05–08 / INTERACTION"><p>Saved preferences, separate bar and dock controls, and a slim hover target established the foundation. Notch and Island are two shapes of the same bar.</p></Disclosure>
+  </div>
+ </section>
+ <section class="ed-mist"><div class="wrap ed-section ed-split">
+  <div><p class="ed-kicker"><span class="ed-numeral">02</span> FILE INTEGRITY</p><h2>Verify the bytes.</h2><p class="ed-note">A checksum identifies one exact file. Try the process on the real channel notes while the installer is in development.</p></div>
+  <div class="ed-check"><Fingerprint size={28} strokeWidth={1.55}/>
+   <Disclosure title="SHA-256 checksum" meta="CHANNEL-NOTES.TXT">
+    <p>This digest is for the notes, <strong>not an installer</strong>.</p><code class="ed-hash">{checksum}</code>
+    <button class="btn ed-link ed-copy" type="button" data-copy={checksum} aria-label="Copy SHA-256 checksum"><span class="ed-copy-icon"><Copy size={15} strokeWidth={1.65}/><Check size={15} strokeWidth={1.65}/></span><span aria-live="polite">Copy checksum</span></button>
+   </Disclosure>
+  </div>
+ </div></section>
+ <section class="wrap ed-section">
+  <p class="ed-kicker"><span class="ed-numeral">03</span> FIELD GUIDE</p><h2>Install with confidence.</h2>
+  <ol class="ed-steps">
+   <li><small>01 / OBTAIN</small><h3>Get the official file.</h3><p>Today’s download is a text sample. Once a public build is available here, choose the Windows x64 installer and its matching published digest.</p></li>
+   <li><small>02 / VERIFY</small><h3>Compare its checksum.</h3><p>In PowerShell, open your download folder and hash the file. Compare all 64 hexadecimal characters, not just the first few.</p><code>Get-FileHash -Algorithm SHA256 .\channel-notes.txt</code></li>
+   <li><small>03 / INSTALL</small><h3>Check the publisher.</h3><p>For a future installer, confirm its publisher and signature in Properties before running it. Don’t run anything with an unexpected publisher or mismatched digest.</p></li>
+  </ol>
+  <a class="ed-inline-link" href="/skins/">Explore {site.skinTerm.toLowerCase()} instead <ArrowUpRight size={16} strokeWidth={1.6}/></a>
+ </section>
+</div>
+</SiteLayout>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.ed-copy').forEach(button=>{
+    const label=button.querySelector<HTMLSpanElement>('[aria-live]'); let timer: ReturnType<typeof setTimeout>;
+    button.addEventListener('click',async()=>{
+      if (!label || !button.dataset.copy) return;
+      clearTimeout(timer);
+      try { await navigator.clipboard.writeText(button.dataset.copy); button.dataset.copied='true'; label.textContent='Copied'; }
+      catch { button.dataset.copied='false'; label.textContent='Select the digest above to copy'; }
+      timer=setTimeout(()=>{delete button.dataset.copied;label.textContent='Copy checksum'},2400);
+    });
+  });
+</script>

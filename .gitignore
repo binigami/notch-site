@@ -1,0 +1,9 @@
+.env*
+!.env.example
+node_modules/
+dist/
+.astro/
+*.log
+playwright-report/
+test-results/
+.env

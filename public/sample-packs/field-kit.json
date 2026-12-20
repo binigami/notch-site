@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "title": "Field Kit",
+  "slug": "field-kit",
+  "target": "pack",
+  "description": "A coordinated graphite set for the Notch, Island and Floating Dock.",
+  "version": "1.0.0",
+  "tags": [
+    "collection",
+    "graphite",
+    "pack"
+  ],
+  "accent": "#a79b83",
+  "compatibility": {
+    "platform": "windows-11",
+    "shellApi": 1
+  }
+}

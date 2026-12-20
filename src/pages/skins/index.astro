@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SkinGallery from '../../components/skins/SkinGallery';
+import { skinRepository } from '../../lib/skins/repository';
+import { site } from '../../config/site';
+import { ArrowUpRight } from 'lucide-react';
+import '../../components/skins/skins.css';
+const skins=await skinRepository.list();
+---
+<SiteLayout title={site.skinTerm} description="An open shelf of original, app-exclusive shell studies. Explore materials, try each shape and download its sample manifest.">
+ <div class="wrap skin-page">
+   <header class="skin-archive-hero"><div><p class="eyebrow"><i class="skin-mark"></i> {site.skinTerm} / Materials index</p><h1>The skin archive<span>.</span></h1><p>Original materials for the Notch, Island and Floating Dock. Inspect a finish, switch its form and take the sample manifest with you.</p></div>
+   <a class="btn skin-upload-cta" href="/skins/upload/">Upload a Skin <ArrowUpRight size={16}/></a></header>
+   <SkinGallery skins={skins} client:load/>
+   <aside class="skin-archive-note"><span class="eyebrow">Collection notes</span><p>Curated samples only. Hearts and drafts stay on this browser. Nothing here is uploaded or installed automatically.</p></aside>
+ </div>
+</SiteLayout>

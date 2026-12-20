@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SkinDetail from '../../components/skins/SkinDetail';
+import { skinRepository, type Skin } from '../../lib/skins/repository';
+import { packMetadata } from '../../lib/skins/packMetadata';
+import { ArrowLeft } from 'lucide-react';
+import { site } from '../../config/site';
+import '../../components/skins/skins.css';
+export async function getStaticPaths(){return (await skinRepository.list()).map(skin=>({params:{slug:skin.slug},props:{skin}}));}
+interface Props {skin:Skin}
+const {skin}=Astro.props;const pack=await packMetadata(skin);
+---
+<SiteLayout title={skin.title+' / '+site.skinTerm} description={skin.manifest.description}>
+  <div class="wrap skin-page"><nav aria-label="Breadcrumb" class="skin-breadcrumb"><a href="/skins/"><ArrowLeft size={14}/>{site.skinTerm}</a><span aria-hidden="true">/</span><span>{skin.title}</span></nav>
+  <SkinDetail skin={skin} pack={pack} client:load/></div>
+</SiteLayout>

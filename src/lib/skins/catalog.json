@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "carbon-fold",
+    "title": "Carbon Fold",
+    "manifest": {
+      "schemaVersion": 1,
+      "title": "Carbon Fold",
+      "slug": "carbon-fold",
+      "target": "notch",
+      "description": "A folded graphite surface with a satin edge and a quiet inset status rail.",
+      "version": "1.0.0",
+      "tags": [
+        "graphite",
+        "folded metal",
+        "notch"
+      ],
+      "accent": "#241f20",
+      "compatibility": {
+        "platform": "windows-11",
+        "shellApi": 1
+      }
+    },
+    "art": "carbon",
+    "number": "01",
+    "series": "Graphite / 01",
+    "finish": "Machined graphite",
+    "note": "Cold-formed layers catch a narrow edge of light. The Notch stays quiet until it is needed."
+  },
+  {
+    "slug": "vector-dial",
+    "title": "Vector Dial",
+    "manifest": {
+      "schemaVersion": 1,
+      "title": "Vector Dial",
+      "slug": "vector-dial",
+      "target": "dock",
+      "description": "A dark instrument dial with opposed green shutters and a mechanical face.",
+      "version": "1.0.0",
+      "tags": [
+        "instrument",
+        "orbit",
+        "dock"
+      ],
+      "accent": "#9ac55f",
+      "compatibility": {
+        "platform": "windows-11",
+        "shellApi": 1
+      }
+    },
+    "art": "vector",
+    "number": "02",
+    "series": "Instrument / 02",
+    "finish": "Luminous inlay",
+    "note": "A watch-inspired study in radial balance. The split aperture and sixty engraved index marks are drawn from original geometry."
+  },
+  {
+    "slug": "relay-orb",
+    "title": "Relay Orb",
+    "manifest": {
+      "schemaVersion": 1,
+      "title": "Relay Orb",
+      "slug": "relay-orb",
+      "target": "dock",
+      "description": "A lacquered red and porcelain relay sphere with a dark equator and a tactile central seal.",
+      "version": "1.0.0",
+      "tags": [
+        "lacquer",
+        "sphere",
+        "dock"
+      ],
+      "accent": "#c44538",
+      "compatibility": {
+        "platform": "windows-11",
+        "shellApi": 1
+      }
+    },
+    "art": "relay",
+    "number": "03",
+    "series": "Object / 03",
+    "finish": "Lacquer & porcelain",
+    "note": "Two polished hemispheres meet at a recessed seam. A raised porcelain switch anchors the ball-inspired silhouette."
+  },
+  {
+    "slug": "ceramic-arc",
+    "title": "Ceramic Arc",
+    "manifest": {
+      "schemaVersion": 1,
+      "title": "Ceramic Arc",
+      "slug": "ceramic-arc",
+      "target": "island",
+      "description": "A pale ceramic capsule with a graphite inset and softly rounded shoulders.",
+      "version": "1.0.0",
+      "tags": [
+        "ceramic",
+        "light",
+        "island"
+      ],
+      "accent": "#c7c4b9",
+      "compatibility": {
+        "platform": "windows-11",
+        "shellApi": 1
+      }
+    },
+    "art": "ceramic",
+    "number": "04",
+    "series": "Ceramic / 04",
+    "finish": "Glazed ceramic",
+    "note": "A light shell against folded paper. Fine concentric lines trace the transition between its glazed skin and dark inner rail."
+  },
+  {
+    "slug": "tidal-signal",
+    "title": "Tidal Signal",
+    "manifest": {
+      "schemaVersion": 1,
+      "title": "Tidal Signal",
+      "slug": "tidal-signal",
+      "target": "live_video",
+      "description": "A slow moving tide of fine lines for a local live video surface. Preview uses procedural linework only.",
+      "version": "1.0.0",
+      "tags": [
+        "linework",
+        "live video",
+        "tide"
+      ],
+      "accent": "#809597",
+      "compatibility": {
+        "platform": "windows-11",
+        "shellApi": 1
+      }
+    },
+    "art": "tidal",
+    "number": "05",
+    "series": "Motion / 05",
+    "finish": "Procedural tide",
+    "note": "A study in long waves. This web preview draws each contour locally. The sample manifest does not contain a movie."
+  },
+  {
+    "slug": "field-kit",
+    "title": "Field Kit",
+    "manifest": {
+      "schemaVersion": 1,
+      "title": "Field Kit",
+      "slug": "field-kit",
+      "target": "pack",
+      "description": "A coordinated graphite set for the Notch, Island and Floating Dock.",
+      "version": "1.0.0",
+      "tags": [
+        "collection",
+        "graphite",
+        "pack"
+      ],
+      "accent": "#a79b83",
+      "compatibility": {
+        "platform": "windows-11",
+        "shellApi": 1
+      }
+    },
+    "art": "field",
+    "number": "06",
+    "series": "Assembly / 06",
+    "finish": "Matched graphite",
+    "note": "Three silhouettes in the same material family. A coordinated study for switching between a bar, capsule and floating object."
+  }
+]

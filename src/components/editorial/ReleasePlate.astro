@@ -1,0 +1,34 @@
+---
+import { site } from '../../config/site';
+---
+<figure class="release-instrument" aria-label="Original diagram of the desktop shell: a narrow bar and a freestanding dock orb.">
+ <div class="plate-register"><span><i></i> SYSTEM / RELEASE</span><span>FIG. 01</span></div>
+ <svg class="release-plot" viewBox="0 0 640 350" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="plateface" x1="0" y1="0" x2=".78" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#6a6a6b"/><stop offset=".22" stop-color="#252527"/><stop offset=".49" stop-color="#303033"/><stop offset=".82" stop-color="#18181a"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient>
+    <linearGradient id="platetrim" x2=".95" y2=".38"><stop stop-color="#676769"/><stop offset=".36" stop-color="#d2d2d2"/><stop offset=".57" stop-color="#4e4e50"/><stop offset="1" stop-color="#242427"/></linearGradient>
+    <linearGradient id="barbevel" x1=".12" y1="0" x2=".5" y2="1"><stop stop-color="#f0f0ed"/><stop offset=".18" stop-color="#79797b"/><stop offset=".42" stop-color="#202024"/><stop offset="1" stop-color="#3c3c40"/></linearGradient>
+    <linearGradient id="barface" x1=".4" y1="0" x2=".44" y2="1"><stop stop-color="#1c1c1f"/><stop offset=".59" stop-color="#0a0a0c"/><stop offset="1" stop-color="#222224"/></linearGradient>
+    <radialGradient id="orbface" cx=".29" cy=".2" r=".83"><stop stop-color="#bdbdba"/><stop offset=".13" stop-color="#8e8e8c"/><stop offset=".33" stop-color="#525251"/><stop offset=".57" stop-color="#222224"/><stop offset=".88" stop-color="#08080a"/><stop offset="1" stop-color="#49494b"/></radialGradient>
+    <pattern id="plate-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" stroke="#999" opacity=".12"/></pattern>
+  </defs>
+  <g stroke="#77777b" stroke-width="1" opacity=".55"><path d="M71 271v12h12m470-201V70h-12M45 178h18m-9-9v18m535 6h15"/></g>
+  <g transform="translate(320 175) matrix(1 -.20 .48 .82 0 0)">
+    <rect x="-196" y="-99" width="392" height="199" rx="26" fill="#080809" stroke="#434346"/>
+    <rect x="-196" y="-103" width="392" height="199" rx="26" fill="#171719" stroke="#3f3f42"/>
+    <rect x="-196" y="-110" width="392" height="199" rx="26" fill="url(#plateface)" stroke="url(#platetrim)" stroke-width="1.5"/>
+    <rect x="-183" y="-97" width="366" height="173" rx="17" fill="url(#plate-grid)" stroke="#858588" stroke-opacity=".27"/>
+    <path d="M-154 27h285m-273 23h96m-96 6h61" stroke="#aaa" opacity=".3"/>
+    <g transform="translate(-107 -50)">
+      <rect x="-32" y="0" width="184" height="48" rx="24" fill="#070709"/>
+      <rect x="-32" y="-8" width="184" height="48" rx="24" fill="url(#barbevel)"/>
+      <rect x="-29" y="-6" width="178" height="41" rx="20" fill="url(#barface)" stroke="#e0e0e0" stroke-opacity=".45"/>
+      <path d="M-7 14H8m6 0h3" stroke="#d0d0d1" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="129" cy="14" r="3" fill="#919194"/>
+    </g>
+    <ellipse cx="106" cy="-15" rx="40" ry="37" fill="#0d0d0f"/><circle cx="106" cy="-30" r="37" fill="url(#orbface)" stroke="url(#platetrim)"/>
+    <g stroke="#c4c4c5" opacity=".58" stroke-linecap="round"><path d="M-157-78h8m-4-4v8M151 56h8m-4-4v8"/></g>
+  </g>
+ </svg>
+ <figcaption class="plate-register"><span>DESKTOP SHELL</span><span>{site.name} / X64</span></figcaption>
+</figure>

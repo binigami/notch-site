@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "title": "Relay Orb",
+  "slug": "relay-orb",
+  "target": "dock",
+  "description": "A lacquered red and porcelain relay sphere with a dark equator and a tactile central seal.",
+  "version": "1.0.0",
+  "tags": [
+    "lacquer",
+    "sphere",
+    "dock"
+  ],
+  "accent": "#c44538",
+  "compatibility": {
+    "platform": "windows-11",
+    "shellApi": 1
+  }
+}

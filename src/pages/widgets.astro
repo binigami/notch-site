@@ -1,0 +1,39 @@
+---
+import { AudioLines, Clock3, Disc3, Gauge, LayoutPanelTop, MousePointer2 } from 'lucide-react';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PetStudio from '../components/editorial/PetStudio.astro';
+import '../components/editorial/editorial.css';
+---
+<SiteLayout title="Widgets" description="Try the desktop shell’s miniature widgets and see which ones are still on the drawing board.">
+<div class="editorial ed-widgets">
+ <section class="wrap ed-lead widget-lead"><div>
+  <p class="ed-kicker"><span class="ed-mark"></span> COLLECTION <b>/</b> WIDGETS</p>
+  <h1>Little<br/><em>instruments.</em></h1>
+  <p class="ed-intro-copy">A clock, a quiet companion, a strip that senses a passing cursor. Small things that give the shell a little life.</p>
+ </div><div class="widget-index"><span class="ed-reg">W / 01—07</span><p>Shell studies<br/>and field notes.</p><span class="ed-reg">INTERACTIVE CATALOGUE</span></div></section>
+ <section class="ed-mist"><div class="wrap ed-widget-feature">
+  <PetStudio />
+  <div class="ed-feature-text"><span class="ed-badge">Available in development build</span><p class="ed-kicker">01 <b>/</b> DESKTOP COMPANION</p><h2>Resting pets.</h2><p>At rest, the shell has company. Try four poses in this original pixel study. Choosing a pose holds it; press play to resume the sequence.</p><small class="ed-quiet">Website study · not desktop animation assets</small></div>
+ </div></section>
+ <section class="wrap ed-section"><p class="ed-kicker"><span class="ed-numeral">02</span> INSTRUMENT INDEX</p><h2>The collection.</h2>
+ <div class="ed-widget-grid">
+  <article class="ed-widget-card"><div class="ed-widget-top"><Clock3 size={19} strokeWidth={1.6}/><span class="ed-badge">Available</span></div><div class="widget-art ed-clock-art"><time class="ed-clock"><span class="ed-clock-time">––:––</span><span class="ed-clock-date">LOCAL TIME</span></time></div><small class="ed-reg">W–02 / UTILITY</small><h3>Clock & date</h3><p>Your browser’s local time, set in a narrow pill. No network clock, no seconds ticking in the frame.</p></article>
+  <article class="ed-widget-card"><div class="ed-widget-top"><MousePointer2 size={19} strokeWidth={1.6}/><span class="ed-badge">Available</span></div><div class="widget-art ed-strip-art"><button type="button" class="ed-strip-control" aria-pressed="false" aria-label="Toggle slim-strip preview"><span></span><small>EDGE ACTIVE</small></button></div><small class="ed-reg">W–03 / INTERACTION</small><h3>Slim-strip indicator</h3><p>Hover or focus the edge to reveal it. Click or press Enter to pin the preview open.</p></article>
+  <article class="ed-widget-card"><div class="ed-widget-top"><Disc3 size={19} strokeWidth={1.6}/><span class="ed-badge">Preview</span></div><div class="widget-art ed-wheel-art"><svg viewBox="0 0 140 115" fill="none" aria-hidden="true"><g stroke="currentColor"><circle cx="70" cy="57.5" r="42"/><circle cx="70" cy="57.5" r="32" stroke-dasharray="1 5"/><circle cx="70" cy="57.5" r="18"/>{Array.from({length:8},(_,i)=><path d="M70 15.5v11" transform={`rotate(${i*45} 70 57.5)`}/>)}</g><circle cx="70" cy="57.5" r="4" fill="currentColor"/></svg></div><small class="ed-reg">W–04 / IN DEVELOPMENT</small><h3>Radial wheel</h3><p>A study in radial navigation for the dock. The ring is a concept illustration, not a working launcher.</p></article>
+  <article class="ed-widget-card ed-roadmap-card"><div class="ed-widget-top"><AudioLines size={22} strokeWidth={1.6}/><span class="ed-badge">Roadmap</span></div><small class="ed-reg">W–05 / PLANNED</small><h3>Media controls</h3><p>A place for playback without opening a full player.</p></article>
+  <article class="ed-widget-card ed-roadmap-card"><div class="ed-widget-top"><LayoutPanelTop size={22} strokeWidth={1.6}/><span class="ed-badge">Roadmap</span></div><small class="ed-reg">W–06 / PLANNED</small><h3>Quick shelf</h3><p>A temporary resting place for items in transit.</p></article>
+  <article class="ed-widget-card ed-roadmap-card"><div class="ed-widget-top"><Gauge size={22} strokeWidth={1.6}/><span class="ed-badge">Roadmap</span></div><small class="ed-reg">W–07 / PLANNED</small><h3>System monitors</h3><p>Glanceable device status, without a busy dashboard.</p></article>
+ </div><p class="ed-footnote">Available = in the development desktop build. Preview = a design study. Roadmap items have no announced release date.</p></section>
+</div></SiteLayout>
+<script>
+ const time=document.querySelector<HTMLTimeElement>('.ed-clock');
+ function refreshClock(){if(!time)return;const d=new Date();
+   time.dateTime=d.toISOString();const h=time.querySelector('.ed-clock-time'), ds=time.querySelector('.ed-clock-date');
+   if(h)h.textContent=d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',hour12:false});
+   if(ds)ds.textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
+ }
+ let tick: ReturnType<typeof setTimeout>;
+ function clockLoop(){clearTimeout(tick);if(document.hidden)return;refreshClock();tick=setTimeout(clockLoop,60000-Date.now()%60000+30);}
+ clockLoop();document.addEventListener('visibilitychange',clockLoop);
+ for(const b of document.querySelectorAll<HTMLButtonElement>('.ed-strip-control'))b.addEventListener('click',()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true')));
+</script>

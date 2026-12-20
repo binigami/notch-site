@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "title": "Carbon Fold",
+  "slug": "carbon-fold",
+  "target": "notch",
+  "description": "A folded graphite surface with a satin edge and a quiet inset status rail.",
+  "version": "1.0.0",
+  "tags": [
+    "graphite",
+    "folded metal",
+    "notch"
+  ],
+  "accent": "#241f20",
+  "compatibility": {
+    "platform": "windows-11",
+    "shellApi": 1
+  }
+}

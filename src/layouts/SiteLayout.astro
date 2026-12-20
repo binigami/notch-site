@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/space-grotesk/wght.css';
+import Brand from '../components/ui/Brand.astro';
+import {Sun,Moon,Menu,X,ArrowUpRight} from 'lucide-react';
+import {site} from '../config/site';
+interface Props { title:string; description?:string }
+const {title,description='An independent Windows 11 desktop shell. Explore the Notch, Island and Floating Dock, try sample skins, and follow the release.'}=Astro.props;
+const path=Astro.url.pathname.replace(/\/$/,'')||'/';
+const selected=(href:string)=>href==='/'?path==='/':(path===href.slice(0,-1)||path.startsWith(href));
+const columns=[
+  {heading:'Product',items:[['Download','/download/'],['Widgets','/widgets/'],['Project notes','/about/']]},
+  {heading:'Library',items:[[site.skinTerm,'/skins/'],['Submit a skin','/skins/upload/'],['Your account','/account/']]},
+  {heading:'Studio',items:[['About the project','/about/'],['Release channel','/download/'],['Local preview','/login/']]},
+];
+---
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8" />
+<script is:inline src="/theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light"/><meta name="description" content={description}/>
+<title>{title===site.name?title:title+' · '+site.name}</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml" />
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" data-header><div class="wrap site-header-inner"><Brand/>
+<nav class="nav-center" aria-label="Primary"><span class="nav-ink" aria-hidden="true"></span>{site.nav.map(n=><a href={n.href} aria-current={selected(n.href)?'page':undefined}>{n.label}</a>)}</nav>
+<div class="header-tools">
+<button class="icon-control theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><Sun className="sun" aria-hidden="true"/><Moon className="moon" aria-hidden="true"/></button>
+<a class="header-login" href="/login/" data-profile-link><span data-profile-label>Sign in</span><ArrowUpRight size={12} aria-hidden="true"/></a>
+<button type="button" data-nav-open class="icon-control nav-opener" aria-label="Open navigation" aria-controls="site-menu" aria-expanded="false"><Menu size={20}/></button>
+</div></div></header>
+<dialog id="site-menu" class="mobile-nav" aria-labelledby="menu-heading"><div class="menu-title"><span id="menu-heading" class="eyebrow">Navigation</span><button type="button" class="icon-control" aria-label="Close navigation" data-nav-close><X size={21}/></button></div><nav aria-label="Mobile navigation">{site.nav.map(n=><a href={n.href} aria-current={selected(n.href)?'page':undefined}>{n.label}<ArrowUpRight size={20}/></a>)}</nav><p class="eyebrow drawer-note">{site.name} / Desktop series<br/>Windows 11</p></dialog>
+<main id="main-content" tabindex="-1"><slot/></main>
+<footer class="site-foot"><div class="wrap"><div class="foot-columns"><div class="foot-brand"><Brand/><p>Small instruments for the Windows desktop.</p></div>{columns.map(col=><section class="foot-column"><h2>{col.heading}</h2>{col.items.map(([label,href])=><a href={href}>{label}</a>)}</section>)}</div><div class="foot-end"><span>{site.name} / Independent software</span><span>Windows 11 · {site.version}</span></div></div></footer>
+<script>
+import {authAdapter} from '../lib/auth/adapter';
+const root=document.documentElement;
+const themeButton=document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+const q=window.matchMedia('(prefers-color-scheme: light)');
+const read=()=>{try{return localStorage.getItem('startup.theme')}catch{return null}};
+const syncTheme=(theme:string)=>{root.dataset.theme=theme;const name='Switch to '+(theme==='light'?'dark':'light')+' theme';themeButton?.setAttribute('aria-label',name);themeButton?.setAttribute('title',name)};
+syncTheme(root.dataset.theme||'dark');
+themeButton?.addEventListener('click',()=>{
+ const theme=root.dataset.theme==='dark'?'light':'dark';
+ try{localStorage.setItem('startup.theme',theme)}catch{/* Keep choice in this tab. */}
+ syncTheme(theme);
+});
+q.addEventListener('change',()=>{if(!['dark','light'].includes(read()??''))syncTheme(q.matches?'light':'dark')});
+window.addEventListener('storage',e=>{if(e.key==='startup.theme'||e.key===null){const pref=read();syncTheme(pref==='light'||pref==='dark'?pref:q.matches?'light':'dark')}});
+const account=document.querySelector<HTMLAnchorElement>('[data-profile-link]');
+function syncProfile(){const profile=authAdapter.getProfile();if(!account)return;account.href=profile?'/account/':'/login/';const label=account.querySelector('[data-profile-label]');if(label)label.textContent=profile?profile.name:'Sign in';account.title=profile?'Open local preview account':'Open sign in';}
+syncProfile();authAdapter.subscribe(syncProfile);
+const header=document.querySelector<HTMLElement>('[data-header]');
+const scrollHeader=()=>header?.classList.toggle('is-scrolled',window.scrollY>5);
+scrollHeader();window.addEventListener('scroll',scrollHeader,{passive:true});
+const nav=document.querySelector<HTMLElement>('.nav-center'), ink=nav?.querySelector<HTMLElement>('.nav-ink');
+function underline(link:HTMLElement|null|undefined){if(!ink)return;ink.style.width=(link?Math.max(0,link.offsetWidth-24):0)+'px';ink.style.transform='translateX('+((link?.offsetLeft??0)+12)+'px)'}
+const resetLine=()=>underline(nav?.querySelector('[aria-current]'));resetLine();document.fonts.ready.then(resetLine);
+if(nav){new ResizeObserver(resetLine).observe(nav);nav.querySelectorAll('a').forEach(a=>{a.addEventListener('pointerenter',()=>underline(a));a.addEventListener('focus',()=>underline(a))});nav.addEventListener('pointerleave',resetLine);nav.addEventListener('focusout',resetLine)}
+const opener=document.querySelector<HTMLButtonElement>('[data-nav-open]'),dialog=document.querySelector<HTMLDialogElement>('#site-menu');
+let closing=false;
+function closeMenu(){if(!dialog?.open||closing)return;closing=true;dialog.classList.add('closing');const end=()=>{if(!dialog.open)return;dialog.close();};if(matchMedia('(prefers-reduced-motion: reduce)').matches)end();else setTimeout(end,180)}
+opener?.addEventListener('click',()=>{dialog?.showModal();opener.setAttribute('aria-expanded','true');dialog?.querySelector<HTMLButtonElement>('[data-nav-close]')?.focus()});
+dialog?.querySelector('[data-nav-close]')?.addEventListener('click',closeMenu);dialog?.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});dialog?.addEventListener('close',()=>{closing=false;dialog.classList.remove('closing');opener?.setAttribute('aria-expanded','false');opener?.focus()});dialog?.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMenu()});
+</script>
+</body></html>
