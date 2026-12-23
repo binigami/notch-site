@@ -77,14 +77,18 @@ for (const [route,ref,tag] of references) {
   } catch { broken.push(`${route} → ${ref}`); }
 }
 if (broken.length) throw new Error('Broken build references:\n'+[...new Set(broken)].join('\n'));
-for (const required of ['/', '/download/', '/skins/', '/skins/upload/', '/widgets/', '/about/', '/login/', '/account/']) {
+for (const required of ['/', '/download/', '/companion/', '/skins/', '/skins/upload/', '/widgets/', '/about/', '/login/', '/account/']) {
   if (!pages.includes(required)) throw new Error(`Missing route: ${required}`);
 }
 if (pages.some(path=>/\/admin(?:\/|$)/u.test(path))) throw new Error('Unexpected admin route');
 for (const name of ['theme-init.js','_headers','schemas/skin-manifest.schema.json']) await stat(join(root,name));
 const packs = await readdir(join(root,'sample-packs'));
 if (!packs.some(name=>/\.(zip|json)$/u.test(name))) throw new Error('No downloadable sample packs');
-console.log(`Secure build: ${pages.length} HTML pages, ${references.length} link and asset references checked, ${hashes.size} external Astro runtime asset(s), ${packs.length} pack(s).`);
+const skinPacks = await readdir(join(root,'downloads','skins'));
+for (const expected of ['apex-gt.startskin','solar-ki.startskin','chrono-core.startskin','neon-cyber.startskin','nord-frost.startskin']) {
+  if (!skinPacks.includes(expected)) throw new Error(`Missing .startskin pack in build output: ${expected}`);
+}
+console.log(`Secure build: ${pages.length} HTML pages, ${references.length} link and asset references checked, ${hashes.size} external Astro runtime asset(s), ${packs.length} sample(s), ${skinPacks.length} .startskin pack(s).`);
 
 const scriptDir = join(root,'_astro');
 for (const name of await readdir(scriptDir)) {

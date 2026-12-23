@@ -5,16 +5,16 @@ import Disclosure from '../components/editorial/Disclosure.astro';
 import { site } from '../config/site';
 import '../components/editorial/editorial.css';
 const modules=[
- {id:'01',name:'Notch / Island',scope:'ONE BAR, TWO SHAPES',text:'A top-edge surface for small moments of information. Notch and Island are alternative shapes of one bar, never rival windows.'},
- {id:'02',name:'Floating Dock',scope:'INDEPENDENT SHELL',text:'A separate orb with its own skin and visibility. Use it alongside the bar, on its own, or hide it from the tray.'},
- {id:'03',name:'Companion Hub',scope:'DIRECTION / PLANNED',text:'A future space for companion-device workflows. It is a design direction, not a connected service or shipping feature.'},
+ {id:'01',name:'Six Skinnable Surfaces',scope:'DESKTOP SHELL',text:'Dynamic Island Notch, Radial Dock, Living-Glass Settings, 24H2-safe Native Live Wallpaper, Single-WebView Desktop Widgets, and Floating/Docked Island Taskbar + Frosted Start Menu — all independently Mix & Match skinnable.'},
+ {id:'02',name:'Built-In Power Tools',scope:'DAILY UTILITIES',text:'File Shelf with local conversion & compression, Per-App Volume Mixer, Screen Eyedropper (9×9 Loupe), Pixel Ruler, and 2-Click Markup Snip — extendable with optional offline FFmpeg and LibreOffice engines.'},
+ {id:'03',name:'Android Companion Bridge',scope:'LOCAL-FIRST / ZERO CLOUD',text:'A ~394 KB R8 Android 14/15 app paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB failover for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone.'},
 ];
 ---
-<SiteLayout title="About" description={`An inside look at the thinking behind ${site.name}: small surfaces, local materials and a modular Windows shell.`}>
+<SiteLayout title="About" description={`An inside look at the thinking behind ${site.name}: six skinnable Windows 11 surfaces, declarative .startskin packs, and a zero-cloud Android Companion.`}>
 <div class="editorial ed-about">
  <section class="wrap ed-lead about-lead"><div><p class="ed-kicker"><span class="ed-mark"></span> STUDIO NOTES <b>/</b> PHILOSOPHY</p>
- <h1>Leave space<br/><em>for the work.</em></h1><p class="ed-intro-copy">{site.name} began with a simple question between partners: could a desktop tool give something back without asking for more of the screen?</p></div>
- <figure class="about-figure" aria-label="An architectural cutaway of the desktop bar, dock and a future companion layer">
+ <h1>Leave space<br/><em>for the work.</em></h1><p class="ed-intro-copy">{site.name} began with a simple question: could a Windows 11 desktop suite bring your everyday tools and phone closer without taking over your screen — or touching the cloud?</p></div>
+ <figure class="about-figure" aria-label="An architectural cutaway of the desktop bar, dock and local companion layer">
    <div class="plate-register"><span><i></i> SHELL ANATOMY</span><span>FIG. 02</span></div>
    <svg viewBox="0 0 420 315" fill="none" aria-hidden="true">
     <defs><pattern id="arch-hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(32)"><path d="M0 0v8" stroke="currentColor" stroke-width=".9"/></pattern></defs>
@@ -31,22 +31,22 @@ const modules=[
    <figcaption class="plate-register"><span>EXPLODED VIEW</span><span>NOT TO SCALE</span></figcaption>
  </figure></section>
  <section class="ed-manifesto"><div class="wrap"><p class="ed-kicker">01 <b>/</b> DESIGN PRINCIPLE</p><p class="ed-quote">A shell should be there<br class="ed-desktop"/> when you reach for it.<br/><em>Not when you don’t.</em></p></div></section>
- <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">02</span> ARCHITECTURE</p><h2>Three roles.<br/>Clear edges.</h2><p class="ed-note">The Windows 11 shell is modular by design. Its everyday surfaces stay independent of the future companion layer.</p></div>
+ <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">02</span> ARCHITECTURE</p><h2>Three layers.<br/>Clear edges.</h2><p class="ed-note">The Windows 11 suite is modular by design: six skinnable desktop surfaces, five local power tools, and an encrypted local phone bridge.</p></div>
  <div class="ed-module-list">{modules.map(m=><article><span class="ed-reg">/{m.id}</span><div><small class="ed-reg">{m.scope}</small><h3>{m.name}</h3><p>{m.text}</p></div></article>)}</div></section>
  <section class="ed-mist"><div class="wrap ed-section"><p class="ed-kicker"><span class="ed-numeral">03</span> BUILD NOTES</p><h2>Keep the boundaries small.</h2><div class="ed-steps ed-principles">
- <article><small>I / RENDER</small><h3>Draw less.</h3><p>The desktop app does not use WebGL. Native window behavior and a small local web surface do the work. The atmospheric 3D study lives on this website’s home page only.</p></article>
- <article><small>II / PRIVACY</small><h3>Stay local first.</h3><p>The desktop shell’s core presentation uses local assets, not an external CDN. On this website, preview profiles and drafts stay in this browser; they are not published or synchronized.</p></article>
- <article><small>III / TRUST</small><h3>Limit the inputs.</h3><p>The website serves scripts and fonts from its own origin under a strict content security policy. Sample packs contain validated metadata, not executable behavior.</p></article>
+ <article><small>I / RENDER</small><h3>Draw less.</h3><p>The desktop app uses zero WebGL or WebGPU. Native Win32 DWM transparency and a single lightweight WebView layer keep memory and GPU impact low.</p></article>
+ <article><small>II / PRIVACY</small><h3>Stay local first.</h3><p>All fonts, assets, power tools, and Android Companion transfers stay strictly on your devices. Zero cloud relays, zero external CDNs, zero telemetry.</p></article>
+ <article><small>III / TRUST</small><h3>Declarative skins only.</h3><p>Every <code>.startskin</code> archive is 100% declarative and sandboxed — zero JavaScript, CSS, HTML, or active SVG execution, validated atomically on import.</p></article>
  </div></div></section>
- <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">04</span> ROADMAP</p><h2>From here.</h2></div><ol class="ed-roadmap">
- <li><span class="ed-status-dot"></span><div><small class="ed-reg">DEVELOPMENT BUILD</small><h3>Get the shell right.</h3><p>Independent surfaces, tray recovery, settings, styling and local video.</p></div></li>
- <li><span></span><div><small class="ed-reg">WEBSITE PREVIEW</small><h3>Share a common language.</h3><p>A curated sample library, a documented file format and a local submission workspace.</p></div></li>
- <li><span></span><div><small class="ed-reg">FUTURE / NO RELEASE DATE</small><h3>Open the collection.</h3><p>Real accounts, moderated community publishing and companion workflows come later.</p></div></li></ol></section>
+ <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">04</span> MILESTONES</p><h2>From here.</h2></div><ol class="ed-roadmap">
+ <li><span class="ed-status-dot"></span><div><small class="ed-reg">SHIPPED IN SUITE V1</small><h3>Six surfaces, five tools &amp; .startskin packs.</h3><p>Notch, Radial Dock, Living-Glass Settings, 24H2-safe Live Wallpaper, Single-WebView Widgets, Island Taskbar + Start Menu, and curated <code>.startskin</code> downloads.</p></div></li>
+ <li><span class="ed-status-dot"></span><div><small class="ed-reg">SHIPPED / LOCAL BRIDGE</small><h3>Android Companion (ECDH-P256 + AES-256-GCM).</h3><p>~394 KB R8 Android 14/15 Companion with Wi-Fi, Bluetooth, and USB failover. <a href="/companion/">Visit the Companion Hub</a>.</p></div></li>
+ <li><span></span><div><small class="ed-reg">UPCOMING</small><h3>Public signed installers &amp; community add-ons.</h3><p>Signed Windows 11 installer, signed Android APK release, and modular companion tools like Bluetooth audio/device bridge utilities.</p></div></li></ol></section>
  <section class="ed-mist"><div class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">05</span> FIELD NOTES</p><h2>Questions.</h2></div><div>
- <Disclosure title="Is the desktop app available to download?"><p>Not publicly yet. The <a href="/download/">download page</a> lists the target system and the current release status; the channel-notes sample is not an installer.</p></Disclosure>
- <Disclosure title="Do I need an account to try a skin?"><p>No. Browse the gallery and download sample manifests without signing in. A local preview profile is used for favorites and saved upload drafts in this browser.</p></Disclosure>
- <Disclosure title="Does the website change my desktop?"><p>No. The interactive shells and widgets here are browser studies. They do not install an application, change native settings, or read the desktop app’s files.</p></Disclosure>
- <Disclosure title="Can I publish my own skin now?"><p>You can validate a pack and keep a local draft. Global publishing and moderation are not connected. <a href="/skins/upload/">Open the local upload workspace</a>.</p></Disclosure>
+ <Disclosure title="Are .startskin packs safe to import?"><p>Yes. Every <code>.startskin</code> pack is 100% declarative and sandboxed with zero JavaScript, CSS, HTML, or SVG execution. Browse verified packs with SHA-256 checksums on the <a href="/skins/">Skins gallery</a>.</p></Disclosure>
+ <Disclosure title="How does the Android Companion connect?"><p>Locally over Wi-Fi LAN, Bluetooth RFCOMM, or USB ADB with automatic failover — encrypted end-to-end with ECDH-P256 OTP v3 + AES-256-GCM and zero cloud servers. See the <a href="/companion/">Companion Hub</a>.</p></Disclosure>
+ <Disclosure title="Do I need an account to download skins?"><p>No. Download any curated <code>.startskin</code> pack or sample manifest without signing in. Local preview profiles are only for saving browser favorites and upload drafts.</p></Disclosure>
+ <Disclosure title="Can I validate my own skin archive here?"><p>Yes. You can validate a manifest or ZIP archive and keep a local draft in your browser. <a href="/skins/upload/">Open the local upload workspace</a>.</p></Disclosure>
  </div></div></section>
- <section class="wrap ed-end"><div><p class="ed-kicker">CONTINUE EXPLORING</p><h2>See it in miniature.</h2></div><a class="btn ed-link" href="/widgets/">Visit the widget studies <ArrowUpRight size={16} strokeWidth={1.6}/></a></section>
+ <section class="wrap ed-end"><div><p class="ed-kicker">CONTINUE EXPLORING</p><h2>See the widgets &amp; tools.</h2></div><a class="btn ed-link" href="/widgets/">Visit Widgets &amp; Tools <ArrowUpRight size={16} strokeWidth={1.6}/></a></section>
 </div></SiteLayout>

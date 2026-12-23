@@ -21,14 +21,25 @@ The download page’s example checksum is for the actual channel-notes text file
 
 | Page | Useful first action |
 |---|---|
-| `/` | Switch Notch → Island → Dock and change a finish. |
-| `/download/` | Download the channel notes and compare their hash in PowerShell. |
-| `/skins/` | Search the curated collection or filter by target. |
+| `/` | Explore the 6 skinnable surfaces, 5 built-in power tools, and interactive shell playground. |
+| `/download/` | Explore Windows 11 requirements, optional offline engines (FFmpeg, LibreOffice), and SHA-256 verification. |
+| `/companion/` | Android Companion Hub (synced with the desktop app's QR link `/companion`). |
+| `/skins/` | Download curated `.startskin` packs with SHA-256 checksums, filter by category/surface, or inspect material studies. |
 | `/skins/[slug]/` | Switch preview shape, inspect the manifest, and download a sample. |
 | `/skins/upload/` | Validate the JSON you just downloaded. Sign in locally to save a draft. |
-| `/widgets/` | Hold one of the four pet poses; resume the sequence with Play. |
-| `/about/` | Compare the currently built shells with the planned companion layer. |
+| `/widgets/` | Explore Single-WebView desktop widgets, 5 built-in power tools, and interactive pet/strip previews. |
+| `/about/` | Review the 6-surface architecture, declarative `.startskin` security contract, and Android Companion bridge. |
 | `/login/`, `/account/` | Try a preview profile and manage that browser’s favorites and drafts. |
+
+## Publishing the Signed Android Companion APK
+
+The `/companion/` route automatically detects whether a signed APK is present at build time:
+
+1. Place the signed release APK at `public/downloads/companion/startup-companion-latest.apk`.
+2. Run `npm run build`.
+3. `/companion/` automatically switches its primary CTA to a direct 1-click `.apk` download and publishes the exact SHA-256 checksum of the APK file. When the APK is not yet present, `/companion/` serves `public/downloads/companion/release-notes.txt` with an honest pre-launch status note so there are zero broken links.
+
+Curated `.startskin` community packs live in `public/downloads/skins/` (`apex-gt.startskin`, `solar-ki.startskin`, `chrono-core.startskin`, `neon-cyber.startskin`, `nord-frost.startskin`) and are verified by `scripts/secure-build.mjs`.
 
 ## Project map
 

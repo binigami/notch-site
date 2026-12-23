@@ -2,10 +2,13 @@
 export const site = {
   name: 'START-UP',
   skinTerm: 'Skins',
-  version: 'Preview 01',
+  version: 'Suite v1',
   nav: [
-    { label: 'Home', href: '/' }, { label: 'Download', href: '/download/' },
-    { label: 'Skins', href: '/skins/' }, { label: 'Widgets', href: '/widgets/' },
+    { label: 'Home', href: '/' },
+    { label: 'Download', href: '/download/' },
+    { label: 'Skins', href: '/skins/' },
+    { label: 'Companion', href: '/companion/' },
+    { label: 'Widgets', href: '/widgets/' },
     { label: 'About', href: '/about/' },
   ],
 } as const;

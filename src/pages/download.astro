@@ -1,57 +1,123 @@
 ---
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { ArrowDownToLine, ArrowUpRight, Check, Copy, Fingerprint, Layers, Monitor } from 'lucide-react';
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  Bluetooth,
+  Check,
+  Copy,
+  FileSpreadsheet,
+  Film,
+  Fingerprint,
+  Layers,
+  Monitor,
+  Smartphone,
+} from 'lucide-react';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Disclosure from '../components/editorial/Disclosure.astro';
 import ReleasePlate from '../components/editorial/ReleasePlate.astro';
-import {site} from '../config/site';
 import '../components/editorial/editorial.css';
 
 const artifactPath='/release/channel-notes.txt';
 const checksum = createHash('sha256').update(readFileSync('public'+artifactPath)).digest('hex');
+
+const optionalEngines = [
+  {
+    icon: Film,
+    badge: 'Optional Offline Engine',
+    title: 'FFmpeg Media Engine',
+    body: 'Unlocks local video & audio transcoding, trimming, and compression directly from the Notch File Shelf — zero cloud uploads, zero watermarks.',
+    metaLeft: 'LOCAL BINARY · CLI BRIDGE',
+    metaRight: 'ON-DEMAND',
+  },
+  {
+    icon: FileSpreadsheet,
+    badge: 'Optional Offline Engine',
+    title: 'LibreOffice Document Engine',
+    body: 'Adds offline PDF, DOCX, PPTX, and spreadsheet conversion straight inside the File Shelf workflow without sending documents to remote servers.',
+    metaLeft: 'LOCAL HEADLESS · OFFLINE',
+    metaRight: 'ON-DEMAND',
+  },
+  {
+    icon: Bluetooth,
+    badge: 'Extensible Add-On Slot',
+    title: 'Companion Tools & Device Bridges',
+    body: 'Modular slot reserved for upcoming local companion utilities — including Bluetooth audio codec / device bridge controls and hardware telemetry plugins.',
+    metaLeft: 'MODULAR ADD-ON ARCHITECTURE',
+    metaRight: 'UPCOMING',
+  },
+];
 ---
-<SiteLayout title="Download" description="Windows 11 release notes, requirements and a hands-on checksum guide.">
+<SiteLayout title="Download" description="Windows 11 desktop suite requirements, optional offline engines (FFmpeg, LibreOffice), Android Companion link, and SHA-256 checksum verification.">
 <div class="editorial ed-download">
  <section class="wrap ed-lead release-lead">
-  <div class="release-intro"><p class="ed-kicker"><span class="ed-mark"></span> DISTRIBUTION <b>/</b> WINDOWS</p>
+  <div class="release-intro"><p class="ed-kicker"><span class="ed-mark"></span> DISTRIBUTION <b>/</b> WINDOWS 11</p>
    <h1>The Windows<br/><em>edition.</em></h1>
-   <p class="ed-intro-copy">The desktop shell is in development for Windows 11. There’s no public installer yet. Start with the channel notes and see what’s inside.</p>
-   <a class="btn btn-primary ed-link" href={artifactPath} download="channel-notes.txt"><ArrowDownToLine size={16} strokeWidth={1.6}/> Download channel notes</a>
+   <p class="ed-intro-copy">Start Up brings six skinnable Windows 11 surfaces, five built-in power tools, declarative <code>.startskin</code> packs, and a zero-cloud Android Companion. Public installer signing is in final prep — start with the channel notes or grab the Android Companion hub.</p>
+   <div class="comp-actions">
+     <a class="btn btn-primary ed-link" href={artifactPath} download="channel-notes.txt"><ArrowDownToLine size={16} strokeWidth={1.6}/> Download channel notes</a>
+     <a class="btn ed-link" href="/companion/"><Smartphone size={15} strokeWidth={1.6}/> Android Companion Hub <ArrowUpRight size={15} strokeWidth={1.6}/></a>
+   </div>
   </div>
   <ReleasePlate />
  </section>
  <div class="wrap ed-specstrip" aria-label="Release specifications">
-  <div><Monitor size={19} strokeWidth={1.6}/><p><small>Target OS</small><strong>Windows 11</strong></p></div>
-  <div><Layers size={19} strokeWidth={1.6}/><p><small>Architecture</small><strong>x64 · 64-bit</strong></p></div>
-  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>Pre-release</strong></p></div>
+  <div><Monitor size={19} strokeWidth={1.6}/><p><small>Target OS</small><strong>Windows 11 (24H2-ready)</strong></p></div>
+  <div><Layers size={19} strokeWidth={1.6}/><p><small>Architecture</small><strong>x64 · 6 Surfaces · 5 Power Tools</strong></p></div>
+  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>Suite v1 · Pre-release</strong></p></div>
  </div>
+
  <section class="wrap ed-section ed-split">
-  <div><p class="ed-kicker"><span class="ed-numeral">01</span> CHANGELOG</p><h2>On the<br class="ed-desktop"/> bench.</h2><p class="ed-note">A development timeline, not a list of public releases. Open an entry for its scope.</p></div>
+  <div><p class="ed-kicker"><span class="ed-numeral">01</span> SUITE MILESTONES</p><h2>What’s inside<br class="ed-desktop"/> the suite.</h2><p class="ed-note">The full desktop architecture shipped in the Windows 11 development build. Open an entry for its scope.</p></div>
   <div class="ed-timeline">
-   <Disclosure title="Reliability & menus" meta="08.2 / LATEST PROJECT MILESTONE" open><p>Bar and dock menus can show or hide each shell independently. Settings recovery, keyboard focus and live-video tint handling also received a reliability pass.</p></Disclosure>
-   <Disclosure title="Surfaces & motion" meta="08.1 / VISUAL SYSTEM"><p>Two sculpted dock skins and local video surfaces joined the gallery. The closed shell can pick up colors from a selected clip without continuously playing it.</p></Disclosure>
-   <Disclosure title="Shell foundations" meta="05–08 / INTERACTION"><p>Saved preferences, separate bar and dock controls, and a slim hover target established the foundation. Notch and Island are two shapes of the same bar.</p></Disclosure>
+   <Disclosure title="6-Surface Skinning & .startskin Schema v1" meta="LATEST / DECLARATIVE PACKS" open><p>Independent Mix &amp; Match skin slots across Dynamic Island Notch, Radial Dock, Living-Glass Settings, 24H2-safe Native Live Wallpaper, Single-WebView Desktop Widgets, and Floating/Docked Island Taskbar + Frosted Start Menu — with 1-click pack and Mix export.</p></Disclosure>
+   <Disclosure title="Android Companion & Tri-Transport Bridge" meta="LOCAL-FIRST / ZERO CLOUD"><p>~394 KB R8 Android 14/15 Companion paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB failover for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone. <a href="/companion/">Open Companion Hub</a>.</p></Disclosure>
+   <Disclosure title="Built-In Power Tools & Offline Engines" meta="UTILITIES / MODULAR"><p>File Shelf with local conversion and compression, Per-App Volume Mixer, Screen Eyedropper (9×9 Loupe), Pixel Ruler, and 2-Click Markup Snip — extensible with optional local FFmpeg and LibreOffice engines.</p></Disclosure>
   </div>
  </section>
- <section class="ed-mist"><div class="wrap ed-section ed-split">
-  <div><p class="ed-kicker"><span class="ed-numeral">02</span> FILE INTEGRITY</p><h2>Verify the bytes.</h2><p class="ed-note">A checksum identifies one exact file. Try the process on the real channel notes while the installer is in development.</p></div>
+
+ <section class="ed-mist" aria-labelledby="addons-heading"><div class="wrap ed-section">
+  <p class="ed-kicker"><span class="ed-numeral">02</span> OPTIONAL ENGINES &amp; ADD-ONS HUB</p>
+  <h2 id="addons-heading">Modular offline power.</h2>
+  <p class="ed-note">Keep the core installer small and add heavy offline conversion engines or upcoming device utilities only when you want them.</p>
+  <div class="addon-grid">
+   {optionalEngines.map((engine) => (
+    <article class="addon-card">
+     <div class="addon-card-top">
+      <engine.icon size={22} strokeWidth={1.55} />
+      <span class="ed-badge">{engine.badge}</span>
+     </div>
+     <h3>{engine.title}</h3>
+     <p>{engine.body}</p>
+     <div class="addon-meta">
+      <span>{engine.metaLeft}</span>
+      <span>{engine.metaRight}</span>
+     </div>
+    </article>
+   ))}
+  </div>
+ </div></section>
+
+ <section class="wrap ed-section ed-split">
+  <div><p class="ed-kicker"><span class="ed-numeral">03</span> FILE INTEGRITY</p><h2>Verify the bytes.</h2><p class="ed-note">A checksum identifies one exact file. Try the process on the real channel notes while the signed installer is prepared.</p></div>
   <div class="ed-check"><Fingerprint size={28} strokeWidth={1.55}/>
    <Disclosure title="SHA-256 checksum" meta="CHANNEL-NOTES.TXT">
     <p>This digest is for the notes, <strong>not an installer</strong>.</p><code class="ed-hash">{checksum}</code>
     <button class="btn ed-link ed-copy" type="button" data-copy={checksum} aria-label="Copy SHA-256 checksum"><span class="ed-copy-icon"><Copy size={15} strokeWidth={1.65}/><Check size={15} strokeWidth={1.65}/></span><span aria-live="polite">Copy checksum</span></button>
    </Disclosure>
   </div>
- </div></section>
- <section class="wrap ed-section">
-  <p class="ed-kicker"><span class="ed-numeral">03</span> FIELD GUIDE</p><h2>Install with confidence.</h2>
+ </section>
+
+ <section class="ed-mist"><div class="wrap ed-section">
+  <p class="ed-kicker"><span class="ed-numeral">04</span> FIELD GUIDE</p><h2>Install with confidence.</h2>
   <ol class="ed-steps">
-   <li><small>01 / OBTAIN</small><h3>Get the official file.</h3><p>Today’s download is a text sample. Once a public build is available here, choose the Windows x64 installer and its matching published digest.</p></li>
+   <li><small>01 / OBTAIN</small><h3>Get the official file.</h3><p>Today’s download is a text sample. Once the public build is published here, choose the Windows x64 installer and its matching published digest.</p></li>
    <li><small>02 / VERIFY</small><h3>Compare its checksum.</h3><p>In PowerShell, open your download folder and hash the file. Compare all 64 hexadecimal characters, not just the first few.</p><code>Get-FileHash -Algorithm SHA256 .\channel-notes.txt</code></li>
    <li><small>03 / INSTALL</small><h3>Check the publisher.</h3><p>For a future installer, confirm its publisher and signature in Properties before running it. Don’t run anything with an unexpected publisher or mismatched digest.</p></li>
   </ol>
-  <a class="ed-inline-link" href="/skins/">Explore {site.skinTerm.toLowerCase()} instead <ArrowUpRight size={16} strokeWidth={1.6}/></a>
- </section>
+  <a class="ed-inline-link" href="/skins/">Download curated .startskin packs <ArrowUpRight size={16} strokeWidth={1.6}/></a>
+ </div></section>
 </div>
 </SiteLayout>
 <script>

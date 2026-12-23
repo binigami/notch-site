@@ -1,0 +1,24 @@
+START-UP COMPANION (ANDROID) — RELEASE NOTES
+============================================
+
+Target platform : Android 14 / 15 ready (minSdk 26+)
+Release build   : ~394 KB R8 minified release APK
+Cryptography    : ECDH-P256 OTP v3 + AES-256-GCM end-to-end local encryption
+Transports      : Wi-Fi LAN · Bluetooth RFCOMM · USB (ADB) automatic failover
+Privacy         : Zero cloud, zero telemetry, 100% local peer-to-peer
+
+FEATURES
+--------
+- Instant Clipboard Vault (text & screenshots, bidirectional)
+- 100 MiB File Beam between phone and Windows 11 desktop
+- Link Handoff (open phone URLs on desktop or push desktop links to phone)
+- Call Auto-Pause (automatically pauses PC media when an incoming call arrives)
+- Ring My Phone (trigger audible ring from the desktop Notch or Settings)
+
+HOSTING THE SIGNED APK
+----------------------
+When publishing the signed release APK, place it at:
+  public/downloads/companion/startup-companion-latest.apk
+
+Re-running `npm run build` automatically activates the direct 1-click APK
+download button and publishes its exact SHA-256 digest on /companion/.

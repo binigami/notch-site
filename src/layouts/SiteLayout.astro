@@ -6,11 +6,11 @@ import Brand from '../components/ui/Brand.astro';
 import {Sun,Moon,Menu,X,ArrowUpRight} from 'lucide-react';
 import {site} from '../config/site';
 interface Props { title:string; description?:string }
-const {title,description='An independent Windows 11 desktop shell. Explore the Notch, Island and Floating Dock, try sample skins, and follow the release.'}=Astro.props;
+const {title,description='An independent Windows 11 desktop shell with 6 skinnable surfaces, built-in power tools, declarative .startskin packs, and a zero-cloud Android Companion.'}=Astro.props;
 const path=Astro.url.pathname.replace(/\/$/,'')||'/';
 const selected=(href:string)=>href==='/'?path==='/':(path===href.slice(0,-1)||path.startsWith(href));
 const columns=[
-  {heading:'Product',items:[['Download','/download/'],['Widgets','/widgets/'],['Project notes','/about/']]},
+  {heading:'Product',items:[['Download','/download/'],['Android Companion','/companion/'],['Widgets & Tools','/widgets/']]},
   {heading:'Library',items:[[site.skinTerm,'/skins/'],['Submit a skin','/skins/upload/'],['Your account','/account/']]},
   {heading:'Studio',items:[['About the project','/about/'],['Release channel','/download/'],['Local preview','/login/']]},
 ];

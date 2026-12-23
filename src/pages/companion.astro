@@ -1,0 +1,315 @@
+---
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  BellRing,
+  Check,
+  ClipboardCopy,
+  Copy,
+  FileUp,
+  Fingerprint,
+  Link2,
+  PhoneOff,
+  Radio,
+  ShieldCheck,
+  Smartphone,
+  Wifi,
+} from 'lucide-react';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Disclosure from '../components/editorial/Disclosure.astro';
+import '../components/editorial/editorial.css';
+
+const apkPublicPath = '/downloads/companion/startup-companion-latest.apk';
+const apkDiskPath = 'public' + apkPublicPath;
+const hasSignedApk = existsSync(apkDiskPath);
+const notesPublicPath = '/downloads/companion/release-notes.txt';
+const activeArtifactPath = hasSignedApk ? apkPublicPath : notesPublicPath;
+const activeDownloadName = hasSignedApk
+  ? 'startup-companion-latest.apk'
+  : 'startup-companion-release-notes.txt';
+const activeBytes = statSync('public' + activeArtifactPath).size;
+const activeChecksum = createHash('sha256')
+  .update(readFileSync('public' + activeArtifactPath))
+  .digest('hex');
+
+const badges = [
+  'Android 14/15 Ready',
+  '~394 KB R8 Release',
+  'ECDH-P256 OTP v3 + AES-256-GCM',
+  'Wi-Fi · Bluetooth · USB Failover',
+  'Zero Cloud / 100% Local',
+];
+
+const capabilities = [
+  {
+    icon: ClipboardCopy,
+    code: 'C / 01',
+    title: 'Instant Clipboard Vault',
+    body: 'Copy text or screenshots on your phone and paste directly on Windows 11, or push desktop clipboard items back over the encrypted local tunnel.',
+  },
+  {
+    icon: FileUp,
+    code: 'C / 02',
+    title: '100 MiB File Beam',
+    body: 'Transfer photos, videos, and documents up to 100 MiB directly over LAN or USB without cloud uploads, accounts, or file compression.',
+  },
+  {
+    icon: Link2,
+    code: 'C / 03',
+    title: 'Link Handoff',
+    body: 'Send open URLs from your phone straight into your Windows browser — or beam a desktop tab to your phone in one click.',
+  },
+  {
+    icon: PhoneOff,
+    code: 'C / 04',
+    title: 'Call Auto-Pause',
+    body: 'Automatically pauses PC media playback when an incoming phone call arrives, then stays quiet until you hang up.',
+  },
+  {
+    icon: BellRing,
+    code: 'C / 05',
+    title: 'Ring My Phone',
+    body: 'Trigger an audible ring directly from the Windows Notch or Settings whenever your phone disappears under a cushion.',
+  },
+  {
+    icon: Radio,
+    code: 'C / 06',
+    title: 'Tri-Transport Failover',
+    body: 'Connects over Wi-Fi LAN by default, and seamlessly fails over to Bluetooth RFCOMM or USB ADB when networks change.',
+  },
+];
+---
+<SiteLayout
+  title="Android Companion"
+  description="Start Up Companion for Android: ~394 KB local-first bridge with ECDH-P256 OTP v3 + AES-256-GCM encryption, Wi-Fi/Bluetooth/USB failover, Clipboard Vault, 100 MiB File Beam, and Ring My Phone."
+>
+  <div class="editorial ed-companion">
+    <section class="wrap ed-lead release-lead">
+      <div class="release-intro">
+        <p class="ed-kicker">
+          <span class="ed-mark"></span> COMPANION <b>/</b> ANDROID
+        </p>
+        <h1>Start Up<br /><em>Companion.</em></h1>
+        <p class="ed-intro-copy">
+          A featherweight, zero-cloud Android bridge built for Start Up on Windows 11. Pair once over local QR or
+          6-digit OTP for encrypted Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My
+          Phone.
+        </p>
+
+        <div class="comp-badges" aria-label="Companion highlights">
+          {badges.map((b) => <span class="comp-badge">{b}</span>)}
+        </div>
+
+        <div class="comp-actions">
+          {hasSignedApk ? (
+            <a class="btn btn-primary ed-link" href={apkPublicPath} download={activeDownloadName}>
+              <ArrowDownToLine size={16} strokeWidth={1.6} /> Download Latest Release APK ({Math.round(activeBytes / 1024)} KB)
+            </a>
+          ) : (
+            <a class="btn btn-primary ed-link" href={notesPublicPath} download={activeDownloadName}>
+              <ArrowDownToLine size={16} strokeWidth={1.6} /> Download Companion Release Notes
+            </a>
+          )}
+          <a class="btn ed-link" href="/download/">
+            Windows 11 Desktop Suite <ArrowUpRight size={15} strokeWidth={1.6} />
+          </a>
+        </div>
+
+        {!hasSignedApk && (
+          <p class="comp-launch-note">
+            <strong>Latest Release Build:</strong> Signed APK publishing at public launch. Drop a local signed build at{' '}
+            <code>public/downloads/companion/startup-companion-latest.apk</code> to activate direct 1-click APK
+            downloads automatically.
+          </p>
+        )}
+      </div>
+
+      <figure class="release-instrument comp-plate" aria-label="Encrypted local bridge diagram between Android and Windows 11">
+        <div class="plate-register">
+          <span><i></i> LOCAL BRIDGE / OTP V3</span>
+          <span>FIG. 03</span>
+        </div>
+        <svg viewBox="0 0 420 260" fill="none" class="release-plot" aria-hidden="true">
+          <defs>
+            <linearGradient id="comp-beam" x1="120" y1="130" x2="300" y2="130" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2997ff" stop-opacity="0.15" />
+              <stop offset="50%" stop-color="#2997ff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#3df58a" stop-opacity="0.35" />
+            </linearGradient>
+          </defs>
+          <rect x="26" y="48" width="96" height="164" rx="18" fill="#111216" stroke="currentColor" stroke-opacity="0.7" />
+          <rect x="34" y="64" width="80" height="132" rx="10" fill="#1a1c22" stroke="currentColor" stroke-opacity="0.25" />
+          <rect x="58" y="54" width="32" height="4" rx="2" fill="currentColor" fill-opacity="0.45" />
+          <rect x="44" y="80" width="60" height="10" rx="5" fill="#2997ff" fill-opacity="0.32" />
+          <rect x="44" y="98" width="44" height="6" rx="3" fill="currentColor" fill-opacity="0.3" />
+          <rect x="44" y="114" width="60" height="36" rx="7" fill="#0d1016" stroke="#2997ff" stroke-opacity="0.45" />
+          <circle cx="74" cy="132" r="9" stroke="#2997ff" stroke-width="1.5" />
+          <rect x="44" y="162" width="60" height="22" rx="11" fill="#2997ff" fill-opacity="0.22" stroke="#2997ff" stroke-opacity="0.55" />
+
+          <path d="M122 130H270" stroke="url(#comp-beam)" stroke-width="2" stroke-dasharray="5 5" />
+          <circle cx="196" cy="130" r="22" fill="#0e1117" stroke="#2997ff" stroke-opacity="0.75" />
+          <path d="M196 119v22M187 130h18" stroke="#2997ff" stroke-width="1.6" stroke-linecap="round" />
+
+          <rect x="270" y="66" width="124" height="128" rx="16" fill="#111216" stroke="currentColor" stroke-opacity="0.7" />
+          <rect x="302" y="74" width="60" height="16" rx="8" fill="#07080a" stroke="#2997ff" stroke-opacity="0.7" />
+          <circle cx="314" cy="82" r="3" fill="#3df58a" />
+          <rect x="284" y="106" width="96" height="34" rx="8" fill="#1a1c22" stroke="currentColor" stroke-opacity="0.25" />
+          <rect x="284" y="148" width="44" height="30" rx="8" fill="#1a1c22" stroke="currentColor" stroke-opacity="0.25" />
+          <rect x="336" y="148" width="44" height="30" rx="8" fill="#1a1c22" stroke="currentColor" stroke-opacity="0.25" />
+
+          <g font-family="monospace" font-size="9" fill="currentColor" fill-opacity="0.75">
+            <text x="42" y="232">ANDROID 14/15</text>
+            <text x="160" y="172">AES-256-GCM</text>
+            <text x="294" y="214">WINDOWS 11 SHELL</text>
+          </g>
+        </svg>
+        <figcaption class="plate-register">
+          <span>ECDH-P256 HANDSHAKE</span>
+          <span>ZERO CLOUD RELAY</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="wrap ed-specstrip" aria-label="Companion specifications">
+      <div>
+        <Smartphone size={19} strokeWidth={1.6} />
+        <p>
+          <small>Android Target</small>
+          <strong>Android 14/15 Ready · ~394 KB R8</strong>
+        </p>
+      </div>
+      <div>
+        <ShieldCheck size={19} strokeWidth={1.6} />
+        <p>
+          <small>Encryption</small>
+          <strong>ECDH-P256 OTP v3 + AES-256-GCM</strong>
+        </p>
+      </div>
+      <div>
+        <Wifi size={19} strokeWidth={1.6} />
+        <p>
+          <small>Transports</small>
+          <strong>Wi-Fi · Bluetooth · USB Failover</strong>
+        </p>
+      </div>
+    </div>
+
+    <section class="wrap ed-section" aria-labelledby="pairing-guide-title">
+      <p class="ed-kicker">
+        <span class="ed-numeral">01</span> 3-STEP PAIRING GUIDE
+      </p>
+      <h2 id="pairing-guide-title">Paired in ten seconds.</h2>
+      <ol class="ed-steps">
+        <li>
+          <small>01 / INSTALL APK</small>
+          <h3>Install Start Up Companion.</h3>
+          <p>
+            Install the ~394 KB R8 release APK on your Android phone. No sign-in, no Google Play Services dependency,
+            and zero background cloud sync.
+          </p>
+        </li>
+        <li>
+          <small>02 / PAIR LOCALLY</small>
+          <h3>Scan QR or enter 6-digit OTP.</h3>
+          <p>
+            Open <strong>Start Up Settings → Phone</strong> on Windows 11. Scan the local pairing QR code or enter the
+            expiring 6-digit ECDH-P256 OTP code.
+          </p>
+        </li>
+        <li>
+          <small>03 / INSTANT SYNC</small>
+          <h3>Clipboard, files, links &amp; calls.</h3>
+          <p>
+            Unlock instant Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone over
+            your local Wi-Fi, Bluetooth, or USB link.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="ed-mist">
+      <div class="wrap ed-section">
+        <p class="ed-kicker">
+          <span class="ed-numeral">02</span> CAPABILITIES
+        </p>
+        <h2>Everything local.<br />Nothing in the cloud.</h2>
+        <div class="ed-widget-grid comp-cap-grid">
+          {capabilities.map((cap) => (
+            <article class="ed-widget-card">
+              <div class="ed-widget-top">
+                <cap.icon size={20} strokeWidth={1.6} />
+                <span class="ed-reg">{cap.code}</span>
+              </div>
+              <h3>{cap.title}</h3>
+              <p>{cap.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap ed-section ed-split" aria-labelledby="companion-checksum-title">
+      <div>
+        <p class="ed-kicker">
+          <span class="ed-numeral">03</span> ARTIFACT INTEGRITY
+        </p>
+        <h2 id="companion-checksum-title">Verify the download.</h2>
+        <p class="ed-note">
+          Every published Companion build ships with a matching SHA-256 checksum so you can verify the exact bytes on
+          Windows or Android before installing.
+        </p>
+      </div>
+      <div class="ed-check">
+        <Fingerprint size={28} strokeWidth={1.55} />
+        <Disclosure
+          title="SHA-256 checksum"
+          meta={hasSignedApk ? 'STARTUP-COMPANION-LATEST.APK' : 'COMPANION RELEASE-NOTES.TXT'}
+          open
+        >
+          <p>
+            {hasSignedApk
+              ? 'Published SHA-256 digest for the signed Android Companion APK.'
+              : 'Digest for the current Companion release notes file. When the signed APK is uploaded at launch, its exact APK hash appears here automatically.'}
+          </p>
+          <code class="ed-hash">{activeChecksum}</code>
+          <button
+            class="btn ed-link ed-copy"
+            type="button"
+            data-copy={activeChecksum}
+            aria-label="Copy Companion SHA-256 checksum"
+          >
+            <span class="ed-copy-icon">
+              <Copy size={15} strokeWidth={1.65} />
+              <Check size={15} strokeWidth={1.65} />
+            </span>
+            <span aria-live="polite">Copy checksum</span>
+          </button>
+        </Disclosure>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.ed-copy').forEach((button) => {
+    const label = button.querySelector<HTMLSpanElement>('[aria-live]');
+    let timer: ReturnType<typeof setTimeout>;
+    button.addEventListener('click', async () => {
+      if (!label || !button.dataset.copy) return;
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.dataset.copied = 'true';
+        label.textContent = 'Copied';
+      } catch {
+        button.dataset.copied = 'false';
+        label.textContent = 'Select the digest above to copy';
+      }
+      timer = setTimeout(() => {
+        delete button.dataset.copied;
+        label.textContent = 'Copy checksum';
+      }, 2400);
+    });
+  });
+</script>

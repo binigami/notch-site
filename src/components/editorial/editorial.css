@@ -111,3 +111,19 @@ a.ed-link,.ed-link{display:inline-flex;gap:9px;align-self:start}
 @media(prefers-reduced-motion:reduce){
  .editorial *, .editorial *::before, .editorial *::after, .ed-disclosure::details-content{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Android Companion Hub & Modular Add-Ons Extensions */
+.comp-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.comp-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:550 10.5px/1.3 var(--mono);letter-spacing:.03em}
+.comp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.comp-launch-note{margin-top:16px!important;font-size:13px;line-height:1.58;color:var(--muted);max-width:52ch}
+.comp-launch-note code{font-family:var(--mono);font-size:.9em;padding:1px 5px;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.comp-cap-grid .ed-widget-top{margin-bottom:20px}
+.addon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.addon-card{display:flex;flex-direction:column;gap:12px;padding:clamp(18px,2vw,26px);border-radius:22px;border:1px solid var(--line);background:var(--bg)}
+.addon-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.addon-card h3{margin:2px 0 0}
+.addon-card p{color:var(--muted);font-size:14px;line-height:1.58}
+.addon-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font:500 10.5px/1.4 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:870px){.addon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.addon-grid{grid-template-columns:1fr}.addon-card{border-radius:18px}}
