@@ -37,7 +37,7 @@ export default function Account(){
     <header className="studio-heading"><div><p className="studio-label">COLLECTOR TOOLS <i>/</i> ACCOUNT</p><h1>Your collection.</h1></div>
       <button className="studio-button studio-secondary" type="button" onClick={()=>void signOut()} disabled={loggingOut}><LogOut size={16}/>Sign out</button></header>
     <div className="profile-strip">
-      <div className="profile-monogram" aria-hidden="true">{profile.name.slice(0,1).toUpperCase()}</div><div className="profile-names"><p className="studio-label">LOCAL PROFILE</p><h2>{profile.name}</h2><p>{profile.email||((profile.provider==='google'?'Google':'GitHub')+' preview · no OAuth connection')}</p></div>
+      <div className="profile-monogram" aria-hidden="true">{profile.name.slice(0,1).toUpperCase()}</div><div className="profile-names"><p className="studio-label">LOCAL PROFILE</p><h2>{profile.name}</h2><p>{profile.email || 'Stored in this browser only'}</p></div>
       <dl className="profile-stats"><div><dt>Saved skins</dt><dd>{loaded?number(saved.length):'··'}</dd></div><div><dt>Local drafts</dt><dd>{loaded?number(drafts.length):'··'}</dd></div></dl>
     </div>
     <p className="studio-local"><Monitor size={15}/>Preview mode — OAuth &amp; database not linked yet. This collection stays in this browser.</p>

@@ -67,8 +67,7 @@ export function generatedRoutes(dir = join(process.cwd(), 'dist')): string[] {
 
 export async function signInPreview(page: Page) {
   await page.goto('/login/');
-  await page.getByRole('button', { name: 'Continue with Google' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Continue in local preview mode' }).click();
+  await page.getByRole('button',{name:'Continue as guest'}).click();
   await expect(page).toHaveURL(/\/account\/?$/);
   await page.waitForLoadState('networkidle');
 }

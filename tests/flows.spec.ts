@@ -67,21 +67,15 @@ test('mobile navigation: keyboard open, trapped focus, Escape and return', async
   await checkFrame(page,'mobile drawer');
 });
 
-test('OAuth preview cancellation, email validation, ephemeral password, sign-out and account guard', async ({page})=>{
-  await page.goto('/account/');await expect(page).toHaveURL(/\/login\/?(?:\?|$)/);await page.waitForLoadState('networkidle');
-  const gh=page.getByRole('button',{name:'Continue with GitHub'});await gh.click();
-  await expect(page.getByRole('dialog')).toContainText(/isn.t connected/i);
-  await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).not.toBeVisible();await expect(gh).toBeFocused();
-  await page.getByRole('button',{name:'Sign in to preview'}).click();
-  await expect(page.getByLabel('Email address')).toHaveAttribute('aria-invalid','true');
-  await page.getByRole('button',{name:'Create account',exact:true}).click();
-  const email='preview@example.test'; // Synthetic, local browser fixture.
-  const demoPassword='Demonstration-42!';
-  await page.getByLabel('Email address').fill(email);await page.getByLabel('Demo password',{exact:true}).fill(demoPassword);
-  await page.getByRole('button',{name:'Show password'}).click();await expect(page.getByLabel('Demo password',{exact:true})).toHaveAttribute('type','text');
-  await expect(page.getByLabel(/demo password strength/i)).toBeVisible();
-  await page.getByRole('button',{name:'Create preview profile'}).click();await expect(page).toHaveURL(/\/account\/?$/);
-  expect(await page.evaluate(()=>JSON.stringify({...localStorage}))).not.toContain(demoPassword);
+test('local display name, sign-out and account guard', async ({page})=>{
+  await page.goto('/account/');
+  await expect(page).toHaveURL(/\/login\/?(?:\?|$)/);
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('input[type=password],input[type=email]')).toHaveCount(0);
+  await page.getByLabel('Local Display Name').fill('Collector');
+  await page.getByRole('button',{name:'Open local profile'}).click();
+  await expect(page.getByRole('heading',{name:'Collector'})).toBeVisible();
+  await page.waitForLoadState('networkidle');
   await page.getByRole('button',{name:'Sign out'}).click();await expect(page).toHaveURL(/\/login\/?$/);await page.waitForLoadState('networkidle');
   await page.goto('/account/');await expect(page).toHaveURL(/\/login\/?(?:\?|$)/);await page.waitForLoadState('networkidle');
 });
@@ -209,13 +203,14 @@ test('upload return path preserves validated fields; another preview profile has
   await image.setInputFiles({name:'tiny-proof.png',mimeType:'image/png',buffer:Buffer.from(tinyPng,'base64')});
   await expect(page.getByRole('button',{name:'Remove preview image'})).toBeVisible();
   await page.getByRole('button',{name:'Sign in to save draft'}).click();await expect(page).toHaveURL(/\/login\/\?next=/);
-  await page.getByRole('button',{name:'Continue with Google'}).click();await page.getByRole('dialog').getByRole('button',{name:'Continue in local preview mode'}).click();
+  await page.getByRole('button',{name:'Continue as guest'}).click();
   await expect(page).toHaveURL(/\/skins\/upload\/$/);
   await expect(page.getByLabel('Title',{exact:true})).toHaveValue('Vector Dial');
   await page.getByRole('button',{name:'Save to local queue'}).click();await expect(page.getByText(/Saved to local queue/i).first()).toBeVisible();
   await page.goto('/account/',{waitUntil:'networkidle'});await expect(page.getByRole('button',{name:'Export manifest: Vector Dial'})).toBeVisible();
   await page.getByRole('button',{name:'Sign out'}).click();await expect(page).toHaveURL(/\/login\/?$/);await page.waitForLoadState('networkidle');
-  await page.getByRole('button',{name:'Continue with GitHub'}).click();await page.getByRole('dialog').getByRole('button',{name:'Continue in local preview mode'}).click();
+  await page.getByLabel('Local Display Name').fill('Second');
+  await page.getByRole('button',{name:'Open local profile'}).click();
   await expect(page).toHaveURL(/\/account\/?$/);await expect(page.getByRole('button',{name:'Sign out'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Export manifest: Vector Dial'})).toHaveCount(0);
 });

@@ -23,7 +23,13 @@ import '../components/editorial/editorial.css';
 
 const apkPublicPath = '/downloads/companion/startup-companion-latest.apk';
 const apkDiskPath = 'public' + apkPublicPath;
-const hasSignedApk = existsSync(apkDiskPath);
+// Require a reviewed release record kept outside the public download directory.
+const recordPath = 'src/config/companion-release.json';
+const record = existsSync(recordPath) ? JSON.parse(readFileSync(recordPath, 'utf8')) : null;
+const hasSignedApk = record?.signed === true && record.verified === true &&
+  record.filename === 'startup-companion-latest.apk' && existsSync(apkDiskPath) &&
+  record.bytes === statSync(apkDiskPath).size &&
+  record.sha256 === createHash('sha256').update(readFileSync(apkDiskPath)).digest('hex');
 const notesPublicPath = '/downloads/companion/release-notes.txt';
 const activeArtifactPath = hasSignedApk ? apkPublicPath : notesPublicPath;
 const activeDownloadName = hasSignedApk
@@ -36,9 +42,9 @@ const activeChecksum = createHash('sha256')
 
 const badges = [
   'Android 14/15 Ready',
-  '~394 KB R8 Release',
+  hasSignedApk ? 'Signed Release' : 'Beta upcoming',
   'ECDH-P256 OTP v3 + AES-256-GCM',
-  'Wi-Fi · Bluetooth · USB Failover',
+  'Wi-Fi · Bluetooth · USB',
   'Zero Cloud / 100% Local',
 ];
 
@@ -76,14 +82,14 @@ const capabilities = [
   {
     icon: Radio,
     code: 'C / 06',
-    title: 'Tri-Transport Failover',
-    body: 'Connects over Wi-Fi LAN by default, and seamlessly fails over to Bluetooth RFCOMM or USB ADB when networks change.',
+    title: 'Connection requirements',
+    body: 'Wi-Fi requires both devices on the same LAN. Bluetooth requires OS pairing (bonding). Optional USB requires a data cable, USB debugging and an authorized ADB connection.',
   },
 ];
 ---
 <SiteLayout
   title="Android Companion"
-  description="Start Up Companion for Android: ~394 KB local-first bridge with ECDH-P256 OTP v3 + AES-256-GCM encryption, Wi-Fi/Bluetooth/USB failover, Clipboard Vault, 100 MiB File Beam, and Ring My Phone."
+  description="Start Up Companion for Android: ~394 KB local-first bridge with ECDH-P256 OTP v3 + AES-256-GCM encryption, Wi-Fi/Bluetooth/USB, Clipboard Vault, 100 MiB File Beam, and Ring My Phone."
 >
   <div class="editorial ed-companion">
     <section class="wrap ed-lead release-lead">
@@ -119,9 +125,7 @@ const capabilities = [
 
         {!hasSignedApk && (
           <p class="comp-launch-note">
-            <strong>Latest Release Build:</strong> Signed APK publishing at public launch. Drop a local signed build at{' '}
-            <code>public/downloads/companion/startup-companion-latest.apk</code> to activate direct 1-click APK
-            downloads automatically.
+            Signed Android release APK will be published with the beta release — <a href={notesPublicPath}>view release notes</a>.
           </p>
         )}
       </div>
@@ -191,7 +195,7 @@ const capabilities = [
         <Wifi size={19} strokeWidth={1.6} />
         <p>
           <small>Transports</small>
-          <strong>Wi-Fi · Bluetooth · USB Failover</strong>
+          <strong>Wi-Fi · Bluetooth · USB</strong>
         </p>
       </div>
     </div>
@@ -206,7 +210,7 @@ const capabilities = [
           <small>01 / INSTALL APK</small>
           <h3>Install Start Up Companion.</h3>
           <p>
-            Install the ~394 KB R8 release APK on your Android phone. No sign-in, no Google Play Services dependency,
+            When the beta is available, install the signed APK on your Android phone. No sign-in, no Google Play Services dependency,
             and zero background cloud sync.
           </p>
         </li>
@@ -271,7 +275,7 @@ const capabilities = [
           <p>
             {hasSignedApk
               ? 'Published SHA-256 digest for the signed Android Companion APK.'
-              : 'Digest for the current Companion release notes file. When the signed APK is uploaded at launch, its exact APK hash appears here automatically.'}
+              : 'Digest for the current Companion release notes file. The APK digest will appear once the release is verified.'}
           </p>
           <code class="ed-hash">{activeChecksum}</code>
           <button

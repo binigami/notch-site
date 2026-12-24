@@ -11,7 +11,7 @@ const skins=await skinRepository.list();
 <SiteLayout title={site.skinTerm} description="Download curated .startskin packs for all six Windows 11 desktop surfaces, explore material studies, and validate your own declarative skin archive.">
  <div class="wrap skin-page">
    <header class="skin-archive-hero"><div><p class="eyebrow"><i class="skin-mark"></i> {site.skinTerm} / .startskin Gallery</p><h1>The skin archive<span>.</span></h1><p>Download curated <code>.startskin</code> packs across all six desktop surfaces — Notch, Dock, Settings, Wallpaper, Widgets, and Taskbar — or inspect interactive material studies below.</p></div>
-   <a class="btn skin-upload-cta" href="/skins/upload/">Upload a Skin <ArrowUpRight size={16}/></a></header>
+   <div style="max-width:24rem"><a class="btn skin-upload-cta" style="white-space:normal;height:auto;padding-block:12px" href="/skins/upload/">Draft a Browser Material Study (JSON) <ArrowUpRight size={16}/></a><p>This local browser preview uses JSON. Import downloaded .startskin packs in Start Up Settings → Skins.</p></div></header>
    <CommunitySkinsGallery client:load/>
    <div class="skin-studies-head">
      <p class="eyebrow"><i class="skin-mark"></i> INTERACTIVE MATERIAL STUDIES / BROWSER PREVIEW</p>

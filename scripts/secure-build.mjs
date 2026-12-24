@@ -13,7 +13,7 @@ await mkdir(assets, {recursive: true});
 const hashes = new Set();
 const pages = [];
 const references = [];
-const origin = 'https://local.invalid';
+const origin = 'https://startupnotch.app';
 const scripts = new Set(['', 'module', 'text/javascript', 'application/javascript']);
 function walk(node, visit) {
   visit(node);
@@ -77,17 +77,37 @@ for (const [route,ref,tag] of references) {
   } catch { broken.push(`${route} → ${ref}`); }
 }
 if (broken.length) throw new Error('Broken build references:\n'+[...new Set(broken)].join('\n'));
-for (const required of ['/', '/download/', '/companion/', '/skins/', '/skins/upload/', '/widgets/', '/about/', '/login/', '/account/']) {
+for (const required of ['/', '/download/', '/tools/', '/companion/', '/skins/', '/skins/upload/', '/widgets/', '/about/', '/login/', '/account/']) {
   if (!pages.includes(required)) throw new Error(`Missing route: ${required}`);
 }
 if (pages.some(path=>/\/admin(?:\/|$)/u.test(path))) throw new Error('Unexpected admin route');
 for (const name of ['theme-init.js','_headers','schemas/skin-manifest.schema.json']) await stat(join(root,name));
 const packs = await readdir(join(root,'sample-packs'));
 if (!packs.some(name=>/\.(zip|json)$/u.test(name))) throw new Error('No downloadable sample packs');
-const skinPacks = await readdir(join(root,'downloads','skins'));
-for (const expected of ['apex-gt.startskin','solar-ki.startskin','chrono-core.startskin','neon-cyber.startskin','nord-frost.startskin']) {
-  if (!skinPacks.includes(expected)) throw new Error(`Missing .startskin pack in build output: ${expected}`);
+const { COMMUNITY_SKIN_PACKS: catalog } = await import('../src/lib/skins/communityPacks.ts');
+const skinDir = join(root, 'downloads', 'skins');
+const skinPacks = (await readdir(skinDir)).filter(name => name.endsWith('.startskin'));
+const manifestPath = 'D:/Projects/First Startup/docs/COMMUNITY_SKINS_MANIFEST.json';
+let desktop;
+try {
+  desktop = JSON.parse(await readFile(manifestPath, 'utf8')).packs;
+  if (!Array.isArray(desktop)) throw new Error('Invalid desktop pack manifest');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
 }
+if (skinPacks.length !== 5 || catalog.length !== 5 || (desktop && desktop.length !== 5))
+  throw new Error('Expected exactly five community packs in each source');
+for (const filename of skinPacks) {
+  const bytes = await readFile(join(skinDir, filename));
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  for (const [source, entries] of [['communityPacks.ts', catalog], ['desktop manifest', desktop]]) {
+    if (!entries) continue;
+    const entry = entries.find(pack => pack.filename === filename);
+    if (entry?.bytes !== bytes.length || entry.sha256 !== digest)
+      throw new Error(filename + ': size or SHA-256 mismatch against ' + source);
+  }
+}
+console.log('Verified five pack sizes and SHA-256 digests against catalog' + (desktop ? ' and desktop manifest' : ''));
 console.log(`Secure build: ${pages.length} HTML pages, ${references.length} link and asset references checked, ${hashes.size} external Astro runtime asset(s), ${packs.length} sample(s), ${skinPacks.length} .startskin pack(s).`);
 
 const scriptDir = join(root,'_astro');

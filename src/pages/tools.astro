@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import {Film, Files, Smartphone, PackagePlus} from 'lucide-react';
+const tools = [
+  {icon: Film, status:'Optional engine', name:'FFmpeg Media Engine', body:'Trim, compress and convert video and audio on your PC.', credit:'FFmpeg contributors · LGPL by default. Builds with GPL components use the GPL.'},
+  {icon: Files, status:'Optional engine', name:'LibreOffice Document Engine', body:'Convert documents, spreadsheets and presentations locally, including exports to PDF.', credit:'The Document Foundation and LibreOffice contributors · MPL-2.0'},
+  {icon: Smartphone, status:'Device bridge', name:'Android Companion Bridge', body:'Pair your phone to share files, clipboard items and links.', href:'/companion/'},
+  {icon: PackagePlus, status:'Upcoming add-on', name:'Converter Pack', body:'Reserved for additional conversion tools. This pack is still in development.'},
+];
+---
+<SiteLayout title="Tools & Engines" description="Set up local media and document conversion in Start Up and connect the Android Companion Bridge.">
+<section class="wrap hub">
+  <p class="eyebrow">Windows 11 / Start Up</p>
+  <h1>Modular Tools &amp; Optional Engines Hub</h1>
+  <p>Install in 1 click inside Start Up → Settings → Features → Conversion → Engines</p>
+  <div class="cards">{tools.map(({icon:Icon,status,name,body,credit,href})=>
+    <article><Icon size={26}/><small>{status}</small><h2>{name}</h2><p>{body}</p>
+      {credit && <p class="credit">{credit}</p>}
+      {href && <a class="btn" href={href}>Check connection requirements →</a>}
+    </article>)}</div>
+</section>
+</SiteLayout>
+<style>
+.hub{padding-block:clamp(48px,7vw,108px);line-height:1.6}
+h1{font-size:clamp(2.3rem,5vw,5rem);line-height:1.03;letter-spacing:-.055em;max-width:19ch;margin:20px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:18px;margin-top:42px}
+article{border-radius:24px;background:linear-gradient(135deg,var(--line),transparent);border:1px solid var(--line);padding:clamp(21px,3vw,40px)}
+small{margin-left:12px;vertical-align:top;color:var(--link)}
+h2{font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.04em;line-height:1.15;margin:24px 0 10px}
+.credit,a{margin-top:20px}.credit{font-size:.875rem;color:var(--muted)}
+</style>

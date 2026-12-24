@@ -28,7 +28,9 @@ export default function Upload(){
   useEffect(()=>{if(!image){setImageUrl('');return;}const u=URL.createObjectURL(image);setImageUrl(u);return ()=>URL.revokeObjectURL(u);},[image]);
   const importPack=async(file:File)=>{
     const rev=++packRevision.current, ir=++imgRevision.current;fieldsRevision.current++;setFileState('checking');setFilename(safeLabel(file.name));setFileError('');setSaveError('');setSaved(false);setAttempt(false);setImageBusy(false);
-    try{const pack=await readPack(file);if(rev!==packRevision.current)return;setV(mapFields(pack.manifest));setFileState('ok');if(ir===imgRevision.current){setImage(pack.image??null);setImageMsg('');}}
+    try{
+      if(file.name.toLowerCase().endsWith('.startskin')) throw new Error('Open this desktop pack in Start Up Settings → Skins.');
+      const pack=await readPack(file);if(rev!==packRevision.current)return;setV(mapFields(pack.manifest));setFileState('ok');if(ir===imgRevision.current){setImage(pack.image??null);setImageMsg('');}}
     catch(e){if(rev!==packRevision.current)return;setFileState('bad');setFileError(e instanceof Error?e.message:'This file could not be read.');}
   };
   const importImage=async(file:File)=>{
@@ -51,11 +53,11 @@ export default function Upload(){
   const aria=(key:string)=>({'aria-invalid':attempt&&!!fieldErrors[key],'aria-describedby':attempt&&fieldErrors[key]?'err-'+key:undefined});
   return <div className="studio studio-upload wrap">
     <nav className="studio-crumb" aria-label="Breadcrumb"><a href="/skins/">Skins</a><span>/</span><span>Submission studio</span></nav>
-    <header className="studio-heading"><div><p className="studio-label">CREATOR TOOLS <i>/</i> 01</p><h1>Upload a skin.</h1></div><p>Bring your manifest. See the finish.<br/>Keep the draft in your own collection.</p></header>
+    <header className="studio-heading"><div><p className="studio-label">CREATOR TOOLS <i>/</i> 01</p><h1>Draft a Browser Material Study (JSON)</h1></div><p>This local browser preview uses JSON. Import downloaded .startskin packs in Start Up Settings → Skins.</p></header>
     <a className="studio-mobile-jump studio-inline" href="#gallery-proof">View live proof <ArrowRight size={14}/></a>
     <div className="upload-layout">
       <form id="manifest-workspace" className="studio-form upload-form" onSubmit={submit} noValidate>
-        <div className="studio-rule"><span>01</span><h2>Source pack</h2><span>OPTIONAL</span></div>
+        <div className="studio-rule"><span>01</span><h2>Study manifest</h2><span>OPTIONAL</span></div>
         <div className={'drop-zone '+(drag?'is-over ':'')+(fileState==='checking'?'is-busy':'')}
           onDragOver={e=>{e.preventDefault();setDrag(true);}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);const files=e.dataTransfer.files;if(files.length!==1){++packRevision.current;setFileState('bad');setFileError('Drop one manifest or pack at a time.');return;}if(files[0])void importPack(files[0]);}}>
           <span className="source-icon">{fileState==='checking'?<LoaderCircle className="studio-spin"/>:fileState==='ok'?<Check/>:<UploadIcon/>}</span>
@@ -90,7 +92,7 @@ export default function Upload(){
           <span className="proof-corner">FIG. 01</span><span className="proof-register">+</span></div>
           <div className="proof-caption"><span className="studio-label">{TARGET_LABELS[v.target]} <i>/</i> SAMPLE MANIFEST</span><h2>{v.title.trim()||'Untitled study'}</h2><p>{v.description.trim()||'Your description will appear here as you edit.'}</p><div><span><Layers2 size={14}/>Shell API 1</span><span>v{v.version||'—'}</span></div></div>
         </div>
-        <div className="studio-preview-note"><Monitor size={17}/><div><strong>Local Preview — Connect backend to publish globally</strong><p>No files leave this device. Drafts are kept in this browser, not a public marketplace.</p></div></div>
+        <div className="studio-preview-note"><Monitor size={17}/><div><strong>Local browser preview</strong><p>No files leave this device. Drafts are kept in this browser, not a public marketplace.</p></div></div>
         <a className="studio-mobile-jump studio-inline" href="#manifest-workspace">Back to editor <ArrowUpRight size={14}/></a><a className="studio-inline" href="/skins/"><FolderOpen size={15}/>Browse the sample gallery <ArrowRight size={14}/></a>
       </aside>
     </div>

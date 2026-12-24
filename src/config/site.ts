@@ -8,6 +8,7 @@ export const site = {
     { label: 'Download', href: '/download/' },
     { label: 'Skins', href: '/skins/' },
     { label: 'Companion', href: '/companion/' },
+    { label: 'Tools', href: '/tools/' },
     { label: 'Widgets', href: '/widgets/' },
     { label: 'About', href: '/about/' },
   ],

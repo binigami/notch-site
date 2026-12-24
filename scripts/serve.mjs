@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 
 const dist = await realpath(resolve(dirname(fileURLToPath(import.meta.url)), '../dist'));
 const headers = Object.fromEntries((await readFile(join(dist,'_headers'),'utf8')).split(/\r?\n/u).map(line=>line.trim()).filter(line=>line.includes(':')).map(line=>{const split=line.indexOf(':');return [line.slice(0,split),line.slice(split+1).trim()]}));
-const contentTypes = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.woff2':'font/woff2','.woff':'font/woff','.ico':'image/x-icon','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.avif':'image/avif','.jpg':'image/jpeg','.zip':'application/zip','.txt':'text/plain; charset=utf-8','.mp4':'video/mp4','.webm':'video/webm'};
+const contentTypes = {'.xml':'application/xml','.apk':'application/vnd.android.package-archive','.startskin':'application/zip','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.woff2':'font/woff2','.woff':'font/woff','.ico':'image/x-icon','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.avif':'image/avif','.jpg':'image/jpeg','.zip':'application/zip','.txt':'text/plain; charset=utf-8','.mp4':'video/mp4','.webm':'video/webm'};
 const port = Number(process.env.PORT ?? '4173');
 function deny(res,status,message){
   res.writeHead(status,{'Content-Type':'text/plain; charset=utf-8'});
@@ -35,6 +35,7 @@ createServer(async (req,res)=>{
     createReadStream(file).on('error',()=>res.destroy()).pipe(res);
   } catch {
     if (res.headersSent) return res.destroy();
-    return deny(res,404,'Not found');
+    res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});
+    createReadStream(join(dist,'404.html')).on('error',()=>res.destroy()).pipe(res);
   }
 }).listen(port,'127.0.0.1',()=>console.log(`Strict CSP preview: http://127.0.0.1:${port}/`));

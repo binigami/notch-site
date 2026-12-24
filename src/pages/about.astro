@@ -7,7 +7,7 @@ import '../components/editorial/editorial.css';
 const modules=[
  {id:'01',name:'Six Skinnable Surfaces',scope:'DESKTOP SHELL',text:'Dynamic Island Notch, Radial Dock, Living-Glass Settings, 24H2-safe Native Live Wallpaper, Single-WebView Desktop Widgets, and Floating/Docked Island Taskbar + Frosted Start Menu — all independently Mix & Match skinnable.'},
  {id:'02',name:'Built-In Power Tools',scope:'DAILY UTILITIES',text:'File Shelf with local conversion & compression, Per-App Volume Mixer, Screen Eyedropper (9×9 Loupe), Pixel Ruler, and 2-Click Markup Snip — extendable with optional offline FFmpeg and LibreOffice engines.'},
- {id:'03',name:'Android Companion Bridge',scope:'LOCAL-FIRST / ZERO CLOUD',text:'A ~394 KB R8 Android 14/15 app paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB failover for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone.'},
+ {id:'03',name:'Android Companion Bridge',scope:'LOCAL-FIRST / ZERO CLOUD',text:'A ~394 KB R8 Android 14/15 app paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB after setup for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone.'},
 ];
 ---
 <SiteLayout title="About" description={`An inside look at the thinking behind ${site.name}: six skinnable Windows 11 surfaces, declarative .startskin packs, and a zero-cloud Android Companion.`}>
@@ -40,11 +40,11 @@ const modules=[
  </div></div></section>
  <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">04</span> MILESTONES</p><h2>From here.</h2></div><ol class="ed-roadmap">
  <li><span class="ed-status-dot"></span><div><small class="ed-reg">SHIPPED IN SUITE V1</small><h3>Six surfaces, five tools &amp; .startskin packs.</h3><p>Notch, Radial Dock, Living-Glass Settings, 24H2-safe Live Wallpaper, Single-WebView Widgets, Island Taskbar + Start Menu, and curated <code>.startskin</code> downloads.</p></div></li>
- <li><span class="ed-status-dot"></span><div><small class="ed-reg">SHIPPED / LOCAL BRIDGE</small><h3>Android Companion (ECDH-P256 + AES-256-GCM).</h3><p>~394 KB R8 Android 14/15 Companion with Wi-Fi, Bluetooth, and USB failover. <a href="/companion/">Visit the Companion Hub</a>.</p></div></li>
+ <li><span class="ed-status-dot"></span><div><small class="ed-reg">UPCOMING BETA / LOCAL BRIDGE</small><h3>Android Companion (ECDH-P256 + AES-256-GCM).</h3><p>~394 KB R8 Android 14/15 Companion with Wi-Fi, Bluetooth, and USB after setup. <a href="/companion/">Visit the Companion Hub</a>.</p></div></li>
  <li><span></span><div><small class="ed-reg">UPCOMING</small><h3>Public signed installers &amp; community add-ons.</h3><p>Signed Windows 11 installer, signed Android APK release, and modular companion tools like Bluetooth audio/device bridge utilities.</p></div></li></ol></section>
  <section class="ed-mist"><div class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">05</span> FIELD NOTES</p><h2>Questions.</h2></div><div>
  <Disclosure title="Are .startskin packs safe to import?"><p>Yes. Every <code>.startskin</code> pack is 100% declarative and sandboxed with zero JavaScript, CSS, HTML, or SVG execution. Browse verified packs with SHA-256 checksums on the <a href="/skins/">Skins gallery</a>.</p></Disclosure>
- <Disclosure title="How does the Android Companion connect?"><p>Locally over Wi-Fi LAN, Bluetooth RFCOMM, or USB ADB with automatic failover — encrypted end-to-end with ECDH-P256 OTP v3 + AES-256-GCM and zero cloud servers. See the <a href="/companion/">Companion Hub</a>.</p></Disclosure>
+ <Disclosure title="How does the Android Companion connect?"><p>Locally over the same Wi-Fi LAN, paired Bluetooth, or USB with debugging and ADB enabled — encrypted end-to-end with ECDH-P256 OTP v3 + AES-256-GCM and zero cloud servers. See the <a href="/companion/">Companion Hub</a>.</p></Disclosure>
  <Disclosure title="Do I need an account to download skins?"><p>No. Download any curated <code>.startskin</code> pack or sample manifest without signing in. Local preview profiles are only for saving browser favorites and upload drafts.</p></Disclosure>
  <Disclosure title="Can I validate my own skin archive here?"><p>Yes. You can validate a manifest or ZIP archive and keep a local draft in your browser. <a href="/skins/upload/">Open the local upload workspace</a>.</p></Disclosure>
  </div></div></section>

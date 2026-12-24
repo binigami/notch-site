@@ -54,7 +54,7 @@ const optionalEngines = [
  <section class="wrap ed-lead release-lead">
   <div class="release-intro"><p class="ed-kicker"><span class="ed-mark"></span> DISTRIBUTION <b>/</b> WINDOWS 11</p>
    <h1>The Windows<br/><em>edition.</em></h1>
-   <p class="ed-intro-copy">Start Up brings six skinnable Windows 11 surfaces, five built-in power tools, declarative <code>.startskin</code> packs, and a zero-cloud Android Companion. Public installer signing is in final prep — start with the channel notes or grab the Android Companion hub.</p>
+   <p class="ed-intro-copy">Start Up brings six skinnable Windows 11 surfaces, five built-in power tools, declarative <code>.startskin</code> packs, and a zero-cloud Android Companion. The Windows installer and Android APK are planned for the upcoming beta — start with the channel notes or grab the Android Companion hub.</p>
    <div class="comp-actions">
      <a class="btn btn-primary ed-link" href={artifactPath} download="channel-notes.txt"><ArrowDownToLine size={16} strokeWidth={1.6}/> Download channel notes</a>
      <a class="btn ed-link" href="/companion/"><Smartphone size={15} strokeWidth={1.6}/> Android Companion Hub <ArrowUpRight size={15} strokeWidth={1.6}/></a>
@@ -65,21 +65,21 @@ const optionalEngines = [
  <div class="wrap ed-specstrip" aria-label="Release specifications">
   <div><Monitor size={19} strokeWidth={1.6}/><p><small>Target OS</small><strong>Windows 11 (24H2-ready)</strong></p></div>
   <div><Layers size={19} strokeWidth={1.6}/><p><small>Architecture</small><strong>x64 · 6 Surfaces · 5 Power Tools</strong></p></div>
-  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>Suite v1 · Pre-release</strong></p></div>
+  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>Windows + Android beta coming soon</strong></p></div>
  </div>
 
  <section class="wrap ed-section ed-split">
   <div><p class="ed-kicker"><span class="ed-numeral">01</span> SUITE MILESTONES</p><h2>What’s inside<br class="ed-desktop"/> the suite.</h2><p class="ed-note">The full desktop architecture shipped in the Windows 11 development build. Open an entry for its scope.</p></div>
   <div class="ed-timeline">
    <Disclosure title="6-Surface Skinning & .startskin Schema v1" meta="LATEST / DECLARATIVE PACKS" open><p>Independent Mix &amp; Match skin slots across Dynamic Island Notch, Radial Dock, Living-Glass Settings, 24H2-safe Native Live Wallpaper, Single-WebView Desktop Widgets, and Floating/Docked Island Taskbar + Frosted Start Menu — with 1-click pack and Mix export.</p></Disclosure>
-   <Disclosure title="Android Companion & Tri-Transport Bridge" meta="LOCAL-FIRST / ZERO CLOUD"><p>~394 KB R8 Android 14/15 Companion paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB failover for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone. <a href="/companion/">Open Companion Hub</a>.</p></Disclosure>
+   <Disclosure title="Android Companion & Tri-Transport Bridge" meta="LOCAL-FIRST / ZERO CLOUD"><p>~394 KB R8 Android 14/15 Companion paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB after setup for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone. <a href="/companion/">Open Companion Hub</a>.</p></Disclosure>
    <Disclosure title="Built-In Power Tools & Offline Engines" meta="UTILITIES / MODULAR"><p>File Shelf with local conversion and compression, Per-App Volume Mixer, Screen Eyedropper (9×9 Loupe), Pixel Ruler, and 2-Click Markup Snip — extensible with optional local FFmpeg and LibreOffice engines.</p></Disclosure>
   </div>
  </section>
 
  <section class="ed-mist" aria-labelledby="addons-heading"><div class="wrap ed-section">
   <p class="ed-kicker"><span class="ed-numeral">02</span> OPTIONAL ENGINES &amp; ADD-ONS HUB</p>
-  <h2 id="addons-heading">Modular offline power.</h2>
+  <h2 id="addons-heading">Modular offline power.</h2><a class="btn ed-link" href="/tools/">Explore tools and engine setup <ArrowUpRight size={16}/></a>
   <p class="ed-note">Keep the core installer small and add heavy offline conversion engines or upcoming device utilities only when you want them.</p>
   <div class="addon-grid">
    {optionalEngines.map((engine) => (

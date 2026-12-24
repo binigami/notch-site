@@ -8,10 +8,12 @@ import {site} from '../config/site';
 interface Props { title:string; description?:string }
 const {title,description='An independent Windows 11 desktop shell with 6 skinnable surfaces, built-in power tools, declarative .startskin packs, and a zero-cloud Android Companion.'}=Astro.props;
 const path=Astro.url.pathname.replace(/\/$/,'')||'/';
+const pageTitle=title===site.name?title:title+' · '+site.name;
+const canonical=new URL(Astro.url.pathname,'https://startupnotch.app');
 const selected=(href:string)=>href==='/'?path==='/':(path===href.slice(0,-1)||path.startsWith(href));
 const columns=[
-  {heading:'Product',items:[['Download','/download/'],['Android Companion','/companion/'],['Widgets & Tools','/widgets/']]},
-  {heading:'Library',items:[[site.skinTerm,'/skins/'],['Submit a skin','/skins/upload/'],['Your account','/account/']]},
+  {heading:'Product',items:[['Download','/download/'],['Android Companion','/companion/'],['Tools & Engines','/tools/'],['Widgets','/widgets/']]},
+  {heading:'Library',items:[[site.skinTerm,'/skins/'],['Draft a JSON study','/skins/upload/'],['Your account','/account/']]},
   {heading:'Studio',items:[['About the project','/about/'],['Release channel','/download/'],['Local preview','/login/']]},
 ];
 ---
@@ -21,7 +23,15 @@ const columns=[
 <script is:inline src="/theme-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="dark light"/><meta name="description" content={description}/>
-<title>{title===site.name?title:title+' · '+site.name}</title>
+<title>{pageTitle}</title>
+{path.startsWith('/404') ? <meta name="robots" content="noindex"/> : <link rel="canonical" href={canonical}/>}
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:description" content={description}/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content={canonical}/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content={pageTitle}/>
+<meta name="twitter:description" content={description}/>
 <link rel="icon" href="/mark.svg" type="image/svg+xml" />
 </head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>

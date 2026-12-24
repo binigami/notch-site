@@ -13,6 +13,7 @@ import {
 export default function CommunitySkinsGallery() {
   const [category, setCategory] = useState<PackFilterCategory>('all');
   const [surface, setSurface] = useState<'all' | SkinSurface>('all');
+  const [failedId, setFailedId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const visiblePacks = useMemo(() => {
@@ -25,12 +26,14 @@ export default function CommunitySkinsGallery() {
 
   async function copyHash(pack: CommunitySkinPack) {
     try {
+      setFailedId(null);
       await navigator.clipboard.writeText(pack.sha256);
       setCopiedId(pack.id);
       setTimeout(() => {
         setCopiedId((cur) => (cur === pack.id ? null : cur));
       }, 2200);
     } catch {
+      setFailedId(pack.id);
       setCopiedId(null);
     }
   }
@@ -165,6 +168,8 @@ export default function CommunitySkinsGallery() {
                 </p>
 
                 <div className="pack-footer">
+                  <code style={{overflowWrap:'anywhere',userSelect:'all',fontSize:'0.8rem'}}>{pack.sha256}</code>
+                  {failedId === pack.id && <span role="alert">Copy failed. Select the full SHA-256 above and copy it manually.</span>}
                   <button
                     type="button"
                     className="pack-hash-btn"
@@ -173,7 +178,7 @@ export default function CommunitySkinsGallery() {
                     aria-label={`Copy SHA-256 checksum for ${pack.name}`}
                   >
                     <span className="pack-hash-code">
-                      SHA-256 {pack.sha256.slice(0, 12)}…{pack.sha256.slice(-6)}
+                      SHA-256
                     </span>
                     <span className="pack-hash-state">
                       {isCopied ? (

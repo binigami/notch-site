@@ -56,6 +56,7 @@ export const PACK_FILTER_CATEGORIES: readonly { value: PackFilterCategory; label
  * Every archive is 100% declarative (zero JavaScript, zero CSS/HTML/SVG injection) and
  * served directly from `/downloads/skins/`.
  */
+// Imported directly by secure-build.mjs. Keep this catalog independent of browser APIs.
 export const COMMUNITY_SKIN_PACKS: readonly CommunitySkinPack[] = [
   {
     id: 'apex-gt-pack',

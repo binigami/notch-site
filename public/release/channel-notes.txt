@@ -1,6 +1,6 @@
 Windows desktop shell | public channel notes
 
-Status: pre-release.
+Status: Windows + Android beta upcoming. The signed Android APK is pending publication.
 Target: Windows 11 on x64 PCs.
 Public installer: not yet published.
 Installer checksum: not available until a release is published.

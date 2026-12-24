@@ -4,39 +4,24 @@ import { manifestSchema, type SkinManifest } from '../skins/manifestSchema';
 const SESSION = 'startup.preview.profile.v1';
 const DRAFT_PREFIX = 'startup.preview.queue.v1:';
 const SIGNAL = 'startup:preview-account';
-const providerSchema = z.enum(['email', 'google', 'github']);
-const emailAddress = z.string().trim().toLowerCase().max(254).pipe(z.email({error:'Enter an email address, for example name@example.com.'}));
+const providerSchema = z.enum(['email', 'google', 'github', 'local']);
+
 const profileSchema = z.object({
-  id: z.string().regex(/^(?:mail-[a-f0-9]{64}|local-(?:google|github))$/),
+  id: z.string().regex(/^(?:local-guest|name-[a-f0-9]{64}|mail-[a-f0-9]{64}|local-(?:google|github))$/),
   provider: providerSchema,
   name: z.string().min(1).max(48).regex(/^[\p{L}\p{N} ._-]+$/u),
   email: z.string().max(254)
 }).strict();
 export type PreviewProfile = z.infer<typeof profileSchema>;
-const previewIntent = z.discriminatedUnion('provider', [
-  z.object({provider:z.literal('email'), email:emailAddress}).strict(),
-  z.object({provider:z.literal('google')}).strict(),
-  z.object({provider:z.literal('github')}).strict()
-]);
-const credentials = z.object({
-  email: emailAddress,
-  password: z.string().min(8, 'Use at least 8 characters in your demo password.').max(128, 'Use 128 characters or fewer.')
-}).strict();
-export const previewCredentialsSchema = credentials;
+const displayName = z.string().trim().min(1).max(48).regex(/^[\p{L}\p{N} ._-]+$/u);
 const draftSchema = z.object({ id:z.uuid(), savedAt:z.iso.datetime(), manifest:manifestSchema }).strict();
 export type PreviewDraft = z.infer<typeof draftSchema>;
 const draftList = z.array(draftSchema).max(40);
-export type EmailAction='sign-in'|'create';
-export type EmailAuthInput =
-  | {kind:'local-preview'; action:EmailAction; email:string}
-  | {kind:'connected'; action:EmailAction; email:string; password:string};
 export interface AuthAdapter {
-  readonly mode:'local-preview'|'connected';
+  readonly mode:'local-preview';
   ready(): Promise<void>;
-  beginProvider(provider:'google'|'github',returnTo:string): Promise<'preview-consent'|'redirecting'>;
-  authenticateEmail(input:EmailAuthInput): Promise<PreviewProfile>;
   getProfile(): PreviewProfile | null;
-  signInPreview(input:z.input<typeof previewIntent>): Promise<PreviewProfile>;
+  signInPreview(name?:string): Promise<PreviewProfile>;
   signOut(): Promise<void>;
   subscribe(listener:()=>void):()=>void;
   listDrafts(): Promise<PreviewDraft[]>;
@@ -74,28 +59,15 @@ function write(key:string,value:unknown){
 export const authAdapter:AuthAdapter={
   mode:'local-preview',
   async ready(){ /* Local storage is immediately available; a server adapter can await its session here. */ },
-  async beginProvider(provider,returnTo){
-    z.enum(['google','github']).parse(provider);
-    if(returnTo!=='/account/' && afterPreviewSignIn(new URLSearchParams({next:returnTo}).toString())!==returnTo)throw new Error('Invalid continuation.');
-    return 'preview-consent'; // A connected adapter starts the server's OAuth flow and returns 'redirecting'.
-  },
-  async authenticateEmail(input){
-    const v=z.object({kind:z.literal('local-preview'),action:z.enum(['sign-in','create']),email:emailAddress}).strict().parse(input);
-    return authAdapter.signInPreview({provider:'email',email:v.email});
-  },
   getProfile,
   async signInPreview(raw){
-    const data=previewIntent.parse(raw);
-    let profile:PreviewProfile;
-    if(data.provider==='email'){
-      // Stable per-address labels only. This is not credential verification, a token, or a session secret.
-      const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data.email));
-      const id='mail-'+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
-      const name=data.email.split('@')[0]!.replace(/[^\p{L}\p{N} ._-]/gu,' ').trim().slice(0,48)||'Local collector';
-      profile={id,email:data.email,name,provider:'email'};
-    }else{
-      profile={id:'local-'+data.provider,name:'Local collector',email:'',provider:data.provider};
+    const name = raw === undefined ? 'Guest' : displayName.parse(raw);
+    let id = 'local-guest';
+    if(raw !== undefined){
+      const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(name));
+      id = 'name-' + Array.from(new Uint8Array(hash), b=>b.toString(16).padStart(2,'0')).join('');
     }
+    const profile:PreviewProfile = {id,name,email:'',provider:'local'};
     write(SESSION,profileSchema.parse(profile)); notify(); return profile;
   },
   async signOut(){localStorage.removeItem(SESSION); notify();},
