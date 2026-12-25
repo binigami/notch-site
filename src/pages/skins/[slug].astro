@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import NotFound from '../404.astro';
 import SkinDetail from '../../components/skins/SkinDetail';
 import { skinRepository, type Skin } from '../../lib/skins/repository';
 import { packMetadata } from '../../lib/skins/packMetadata';
@@ -8,9 +9,14 @@ import { site } from '../../config/site';
 import '../../components/skins/skins.css';
 export async function getStaticPaths(){return (await skinRepository.list()).map(skin=>({params:{slug:skin.slug},props:{skin}}));}
 interface Props {skin:Skin}
-const {skin}=Astro.props;const pack=await packMetadata(skin);
+const slug=Astro.params.slug;
+// Static hosting generates only catalog routes. Keep a defensive route guard
+// too: missing props or an unknown slug never become a disk lookup.
+const skin=slug ? await skinRepository.get(slug) : undefined;
+const pack=await packMetadata(skin);
+if(!skin || !pack) Astro.response.status=404;
 ---
-<SiteLayout title={skin.title+' / '+site.skinTerm} description={skin.manifest.description}>
+{skin && pack ? <SiteLayout title={skin.title+' / '+site.skinTerm} description={skin.manifest.description}>
   <div class="wrap skin-page"><nav aria-label="Breadcrumb" class="skin-breadcrumb"><a href="/skins/"><ArrowLeft size={14}/>{site.skinTerm}</a><span aria-hidden="true">/</span><span>{skin.title}</span></nav>
   <SkinDetail skin={skin} pack={pack} client:load/></div>
-</SiteLayout>
+</SiteLayout> : <NotFound/>}

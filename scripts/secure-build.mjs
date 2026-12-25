@@ -4,10 +4,14 @@ import {join, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {parse} from 'parse5';
+import {readReleaseRecords, enforceReleaseArtifactGate} from '../src/lib/releases/artifacts.ts';
 
 // Astro's compiled hydration runtime and small bundled scripts may be inlined.
 // Relocate only executable, build-authored script text, keeping order and attributes.
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
+const configDir = fileURLToPath(new URL('../src/config/', import.meta.url));
+const releaseCount = await enforceReleaseArtifactGate(root, await readReleaseRecords(configDir));
+console.log(`Release gate: ${releaseCount} approved binary artifact(s) verified.`);
 const assets = join(root, '_runtime');
 await mkdir(assets, {recursive: true});
 const hashes = new Set();
@@ -87,27 +91,40 @@ if (!packs.some(name=>/\.(zip|json)$/u.test(name))) throw new Error('No download
 const { COMMUNITY_SKIN_PACKS: catalog } = await import('../src/lib/skins/communityPacks.ts');
 const skinDir = join(root, 'downloads', 'skins');
 const skinPacks = (await readdir(skinDir)).filter(name => name.endsWith('.startskin'));
-const manifestPath = 'D:/Projects/First Startup/docs/COMMUNITY_SKINS_MANIFEST.json';
+const manifestPath = process.env.DESKTOP_SKIN_MANIFEST?.trim();
 let desktop;
-try {
-  desktop = JSON.parse(await readFile(manifestPath, 'utf8')).packs;
+if (manifestPath) {
+  // An explicitly configured release parity check is mandatory; never silently skip a typo.
+  desktop = JSON.parse(await readFile(resolve(manifestPath), 'utf8')).packs;
   if (!Array.isArray(desktop)) throw new Error('Invalid desktop pack manifest');
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
+} else {
+  console.log('Local preview: DESKTOP_SKIN_MANIFEST is not set; verifying web catalog and bytes only.');
 }
-if (skinPacks.length !== 5 || catalog.length !== 5 || (desktop && desktop.length !== 5))
-  throw new Error('Expected exactly five community packs in each source');
+function indexPacks(entries, source) {
+  const index = new Map();
+  for (const entry of entries) {
+    if (!entry || typeof entry.filename !== 'string' || !/^[a-z0-9_-]+\.startskin$/u.test(entry.filename)
+        || !Number.isSafeInteger(entry.bytes) || entry.bytes <= 0 || !/^[0-9a-f]{64}$/u.test(entry.sha256)
+        || index.has(entry.filename)) throw new Error('Invalid or duplicate pack in ' + source);
+    index.set(entry.filename, entry);
+  }
+  if (index.size !== skinPacks.length || skinPacks.some(name => !index.has(name)))
+    throw new Error('Community pack filenames differ from ' + source);
+  return index;
+}
+if (!skinPacks.length) throw new Error('No community .startskin packs');
+const indexed = [['communityPacks.ts', indexPacks(catalog, 'web catalog')]];
+if (desktop) indexed.push(['desktop manifest', indexPacks(desktop, 'desktop manifest')]);
 for (const filename of skinPacks) {
   const bytes = await readFile(join(skinDir, filename));
   const digest = createHash('sha256').update(bytes).digest('hex');
-  for (const [source, entries] of [['communityPacks.ts', catalog], ['desktop manifest', desktop]]) {
-    if (!entries) continue;
-    const entry = entries.find(pack => pack.filename === filename);
-    if (entry?.bytes !== bytes.length || entry.sha256 !== digest)
+  for (const [source, entries] of indexed) {
+    const entry = entries.get(filename);
+    if (entry.bytes !== bytes.length || entry.sha256 !== digest)
       throw new Error(filename + ': size or SHA-256 mismatch against ' + source);
   }
 }
-console.log('Verified five pack sizes and SHA-256 digests against catalog' + (desktop ? ' and desktop manifest' : ''));
+console.log(`Verified ${skinPacks.length} pack sizes and SHA-256 digests against catalog` + (desktop ? ' and desktop manifest' : ''));
 console.log(`Secure build: ${pages.length} HTML pages, ${references.length} link and asset references checked, ${hashes.size} external Astro runtime asset(s), ${packs.length} sample(s), ${skinPacks.length} .startskin pack(s).`);
 
 const scriptDir = join(root,'_astro');

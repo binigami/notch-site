@@ -1,6 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import {approvedPublicArtifacts} from '../lib/releases/artifacts';
 import {
   ArrowDownToLine,
   ArrowUpRight,
@@ -21,6 +22,8 @@ import '../components/editorial/editorial.css';
 
 const artifactPath='/release/channel-notes.txt';
 const checksum = createHash('sha256').update(readFileSync('public'+artifactPath)).digest('hex');
+const windowsArtifacts = (await approvedPublicArtifacts('public', 'src/config')).filter(record => /\.(exe|msi)$/i.test(record.path));
+const windowsAvailable = windowsArtifacts.length > 0;
 
 const optionalEngines = [
   {
@@ -54,25 +57,26 @@ const optionalEngines = [
  <section class="wrap ed-lead release-lead">
   <div class="release-intro"><p class="ed-kicker"><span class="ed-mark"></span> DISTRIBUTION <b>/</b> WINDOWS 11</p>
    <h1>The Windows<br/><em>edition.</em></h1>
-   <p class="ed-intro-copy">Start Up brings six skinnable Windows 11 surfaces, five built-in power tools, declarative <code>.startskin</code> packs, and a zero-cloud Android Companion. The Windows installer and Android APK are planned for the upcoming beta — start with the channel notes or grab the Android Companion hub.</p>
+   <p class="ed-intro-copy">Start Up brings six skinnable Windows 11 surfaces, five built-in power tools, declarative <code>.startskin</code> packs, and a zero-cloud Android Companion. {windowsAvailable ? 'Reviewed Windows installer files are available below; check the Companion Hub for Android release status.' : 'The Windows installer and Android APK are planned for the upcoming beta — start with the channel notes or visit the Android Companion Hub.'}</p>
    <div class="comp-actions">
-     <a class="btn btn-primary ed-link" href={artifactPath} download="channel-notes.txt"><ArrowDownToLine size={16} strokeWidth={1.6}/> Download channel notes</a>
+     {windowsArtifacts.map(record => <a class="btn btn-primary ed-link" href={record.path} download={record.path.split('/').pop()}><ArrowDownToLine size={16} strokeWidth={1.6}/> Download {record.path.split('/').pop()}</a>)}
+     <a class:list={['btn ed-link', {'btn-primary': !windowsAvailable}]} href={artifactPath} download="channel-notes.txt"><ArrowDownToLine size={16} strokeWidth={1.6}/> Download channel notes</a>
      <a class="btn ed-link" href="/companion/"><Smartphone size={15} strokeWidth={1.6}/> Android Companion Hub <ArrowUpRight size={15} strokeWidth={1.6}/></a>
    </div>
   </div>
   <ReleasePlate />
  </section>
  <div class="wrap ed-specstrip" aria-label="Release specifications">
-  <div><Monitor size={19} strokeWidth={1.6}/><p><small>Target OS</small><strong>Windows 11 (24H2-ready)</strong></p></div>
+  <div><Monitor size={19} strokeWidth={1.6}/><p><small>Target OS</small><strong>Targets Windows 11 (24H2)</strong></p></div>
   <div><Layers size={19} strokeWidth={1.6}/><p><small>Architecture</small><strong>x64 · 6 Surfaces · 5 Power Tools</strong></p></div>
-  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>Windows + Android beta coming soon</strong></p></div>
+  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>{windowsAvailable ? 'Reviewed Windows release files' : 'Windows + Android beta coming soon'}</strong></p></div>
  </div>
 
  <section class="wrap ed-section ed-split">
   <div><p class="ed-kicker"><span class="ed-numeral">01</span> SUITE MILESTONES</p><h2>What’s inside<br class="ed-desktop"/> the suite.</h2><p class="ed-note">The full desktop architecture shipped in the Windows 11 development build. Open an entry for its scope.</p></div>
   <div class="ed-timeline">
    <Disclosure title="6-Surface Skinning & .startskin Schema v1" meta="LATEST / DECLARATIVE PACKS" open><p>Independent Mix &amp; Match skin slots across Dynamic Island Notch, Radial Dock, Living-Glass Settings, 24H2-safe Native Live Wallpaper, Single-WebView Desktop Widgets, and Floating/Docked Island Taskbar + Frosted Start Menu — with 1-click pack and Mix export.</p></Disclosure>
-   <Disclosure title="Android Companion & Tri-Transport Bridge" meta="LOCAL-FIRST / ZERO CLOUD"><p>~394 KB R8 Android 14/15 Companion paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB after setup for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone. <a href="/companion/">Open Companion Hub</a>.</p></Disclosure>
+   <Disclosure title="Android Companion & Tri-Transport Bridge" meta="LOCAL-FIRST / ZERO CLOUD"><p>Companion targeting Android 13–15 (device acceptance pending), paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB after setup for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone. <a href="/companion/">Open Companion Hub</a>.</p></Disclosure>
    <Disclosure title="Built-In Power Tools & Offline Engines" meta="UTILITIES / MODULAR"><p>File Shelf with local conversion and compression, Per-App Volume Mixer, Screen Eyedropper (9×9 Loupe), Pixel Ruler, and 2-Click Markup Snip — extensible with optional local FFmpeg and LibreOffice engines.</p></Disclosure>
   </div>
  </section>
@@ -100,19 +104,24 @@ const optionalEngines = [
  </div></section>
 
  <section class="wrap ed-section ed-split">
-  <div><p class="ed-kicker"><span class="ed-numeral">03</span> FILE INTEGRITY</p><h2>Verify the bytes.</h2><p class="ed-note">A checksum identifies one exact file. Try the process on the real channel notes while the signed installer is prepared.</p></div>
+  <div><p class="ed-kicker"><span class="ed-numeral">03</span> FILE INTEGRITY</p><h2>Verify the bytes.</h2><p class="ed-note">A checksum identifies one exact file. Compare the complete digest for the exact artifact you downloaded.</p></div>
   <div class="ed-check"><Fingerprint size={28} strokeWidth={1.55}/>
    <Disclosure title="SHA-256 checksum" meta="CHANNEL-NOTES.TXT">
     <p>This digest is for the notes, <strong>not an installer</strong>.</p><code class="ed-hash">{checksum}</code>
     <button class="btn ed-link ed-copy" type="button" data-copy={checksum} aria-label="Copy SHA-256 checksum"><span class="ed-copy-icon"><Copy size={15} strokeWidth={1.65}/><Check size={15} strokeWidth={1.65}/></span><span aria-live="polite">Copy checksum</span></button>
    </Disclosure>
+   {windowsArtifacts.map(record => <Disclosure title="SHA-256 checksum" meta={record.path.split('/').pop()}>
+     <p>Approved installer: {record.bytes.toLocaleString('en-US')} bytes. Verify the expected publisher before running.</p>
+     <code class="ed-hash">{record.sha256}</code>
+     <button class="btn ed-link ed-copy" type="button" data-copy={record.sha256} aria-label={'Copy SHA-256 checksum for '+record.path.split('/').pop()}><span aria-live="polite">Copy checksum</span></button>
+   </Disclosure>)}
   </div>
  </section>
 
  <section class="ed-mist"><div class="wrap ed-section">
   <p class="ed-kicker"><span class="ed-numeral">04</span> FIELD GUIDE</p><h2>Install with confidence.</h2>
   <ol class="ed-steps">
-   <li><small>01 / OBTAIN</small><h3>Get the official file.</h3><p>Today’s download is a text sample. Once the public build is published here, choose the Windows x64 installer and its matching published digest.</p></li>
+   <li><small>01 / OBTAIN</small><h3>Get the official file.</h3><p>{windowsAvailable ? 'Choose the reviewed installer and compare its matching published digest.' : 'Today’s Windows download is a text sample. Once the public build is published here, choose the reviewed installer and its matching published digest.'}</p></li>
    <li><small>02 / VERIFY</small><h3>Compare its checksum.</h3><p>In PowerShell, open your download folder and hash the file. Compare all 64 hexadecimal characters, not just the first few.</p><code>Get-FileHash -Algorithm SHA256 .\channel-notes.txt</code></li>
    <li><small>03 / INSTALL</small><h3>Check the publisher.</h3><p>For a future installer, confirm its publisher and signature in Properties before running it. Don’t run anything with an unexpected publisher or mismatched digest.</p></li>
   </ol>

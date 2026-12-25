@@ -1,6 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
+import {COMPANION_APK, approvedPublicArtifacts} from '../lib/releases/artifacts';
 import {
   ArrowDownToLine,
   ArrowUpRight,
@@ -21,27 +22,21 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Disclosure from '../components/editorial/Disclosure.astro';
 import '../components/editorial/editorial.css';
 
-const apkPublicPath = '/downloads/companion/startup-companion-latest.apk';
-const apkDiskPath = 'public' + apkPublicPath;
-// Require a reviewed release record kept outside the public download directory.
-const recordPath = 'src/config/companion-release.json';
-const record = existsSync(recordPath) ? JSON.parse(readFileSync(recordPath, 'utf8')) : null;
-const hasSignedApk = record?.signed === true && record.verified === true &&
-  record.filename === 'startup-companion-latest.apk' && existsSync(apkDiskPath) &&
-  record.bytes === statSync(apkDiskPath).size &&
-  record.sha256 === createHash('sha256').update(readFileSync(apkDiskPath)).digest('hex');
+const apkPublicPath = COMPANION_APK;
+const approvedApk = (await approvedPublicArtifacts('public', 'src/config')).find(record => record.path === apkPublicPath);
+const hasSignedApk = approvedApk !== undefined;
 const notesPublicPath = '/downloads/companion/release-notes.txt';
 const activeArtifactPath = hasSignedApk ? apkPublicPath : notesPublicPath;
 const activeDownloadName = hasSignedApk
   ? 'startup-companion-latest.apk'
   : 'startup-companion-release-notes.txt';
-const activeBytes = statSync('public' + activeArtifactPath).size;
-const activeChecksum = createHash('sha256')
+const activeBytes = approvedApk?.bytes ?? statSync('public' + activeArtifactPath).size;
+const activeChecksum = approvedApk?.sha256 ?? createHash('sha256')
   .update(readFileSync('public' + activeArtifactPath))
   .digest('hex');
 
 const badges = [
-  'Android 14/15 Ready',
+  'Targets Android 13–15',
   hasSignedApk ? 'Signed Release' : 'Beta upcoming',
   'ECDH-P256 OTP v3 + AES-256-GCM',
   'Wi-Fi · Bluetooth · USB',
@@ -89,7 +84,7 @@ const capabilities = [
 ---
 <SiteLayout
   title="Android Companion"
-  description="Start Up Companion for Android: ~394 KB local-first bridge with ECDH-P256 OTP v3 + AES-256-GCM encryption, Wi-Fi/Bluetooth/USB, Clipboard Vault, 100 MiB File Beam, and Ring My Phone."
+  description="Start Up Companion for Android: local-first bridge targeting Android 13–15 with ECDH-P256 OTP v3 + AES-256-GCM encryption, Wi-Fi/Bluetooth/USB, Clipboard Vault, 100 MiB File Beam, and Ring My Phone."
 >
   <div class="editorial ed-companion">
     <section class="wrap ed-lead release-lead">
@@ -99,7 +94,7 @@ const capabilities = [
         </p>
         <h1>Start Up<br /><em>Companion.</em></h1>
         <p class="ed-intro-copy">
-          A featherweight, zero-cloud Android bridge built for Start Up on Windows 11. Pair once over local QR or
+          A featherweight, zero-cloud Android bridge built for Start Up on Windows 11. Targets Android 13–15; device acceptance testing is pending. Pair over local QR or
           6-digit OTP for encrypted Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My
           Phone.
         </p>
@@ -164,7 +159,7 @@ const capabilities = [
           <rect x="336" y="148" width="44" height="30" rx="8" fill="#1a1c22" stroke="currentColor" stroke-opacity="0.25" />
 
           <g font-family="monospace" font-size="9" fill="currentColor" fill-opacity="0.75">
-            <text x="42" y="232">ANDROID 14/15</text>
+            <text x="42" y="232">ANDROID 13–15</text>
             <text x="160" y="172">AES-256-GCM</text>
             <text x="294" y="214">WINDOWS 11 SHELL</text>
           </g>
@@ -181,7 +176,7 @@ const capabilities = [
         <Smartphone size={19} strokeWidth={1.6} />
         <p>
           <small>Android Target</small>
-          <strong>Android 14/15 Ready · ~394 KB R8</strong>
+          <strong>Targets Android 13–15 · Beta testing pending</strong>
         </p>
       </div>
       <div>
@@ -204,7 +199,7 @@ const capabilities = [
       <p class="ed-kicker">
         <span class="ed-numeral">01</span> 3-STEP PAIRING GUIDE
       </p>
-      <h2 id="pairing-guide-title">Paired in ten seconds.</h2>
+      <h2 id="pairing-guide-title">Pair in three steps.</h2>
       <ol class="ed-steps">
         <li>
           <small>01 / INSTALL APK</small>
@@ -227,7 +222,7 @@ const capabilities = [
           <h3>Clipboard, files, links &amp; calls.</h3>
           <p>
             Unlock instant Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone over
-            your local Wi-Fi, Bluetooth, or USB link.
+            your local Wi-Fi, Bluetooth, or USB link where supported and configured.
           </p>
         </li>
       </ol>

@@ -4,7 +4,7 @@ import {Film, Files, Smartphone, PackagePlus} from 'lucide-react';
 const tools = [
   {icon: Film, status:'Optional engine', name:'FFmpeg Media Engine', body:'Trim, compress and convert video and audio on your PC.', credit:'FFmpeg contributors · LGPL by default. Builds with GPL components use the GPL.'},
   {icon: Files, status:'Optional engine', name:'LibreOffice Document Engine', body:'Convert documents, spreadsheets and presentations locally, including exports to PDF.', credit:'The Document Foundation and LibreOffice contributors · MPL-2.0'},
-  {icon: Smartphone, status:'Device bridge', name:'Android Companion Bridge', body:'Pair your phone to share files, clipboard items and links.', href:'/companion/'},
+  {icon: Smartphone, status:'Device bridge', name:'Android Companion Bridge', body:'The companion targets Android 13–15; device acceptance testing is pending. Pair your phone to share files, clipboard items and links.', href:'/companion/'},
   {icon: PackagePlus, status:'Upcoming add-on', name:'Converter Pack', body:'Reserved for additional conversion tools. This pack is still in development.'},
 ];
 ---
@@ -12,7 +12,7 @@ const tools = [
 <section class="wrap hub">
   <p class="eyebrow">Windows 11 / Start Up</p>
   <h1>Modular Tools &amp; Optional Engines Hub</h1>
-  <p>Install in 1 click inside Start Up → Settings → Features → Conversion → Engines</p>
+  <p>These are optional engine downloads initiated inside Start Up → Settings → Features → Conversion → Engines. FFmpeg can be installed on demand; LibreOffice uses its official installer. Conversion runs locally after setup. Engine availability depends on the installed desktop beta.</p>
   <div class="cards">{tools.map(({icon:Icon,status,name,body,credit,href})=>
     <article><Icon size={26}/><small>{status}</small><h2>{name}</h2><p>{body}</p>
       {credit && <p class="credit">{credit}</p>}

@@ -65,8 +65,15 @@ function unzipManifest(bytes:Uint8Array<ArrayBuffer>):Entry[]{
     const flags=u16(pos+8),method=u16(pos+10),expectedCrc=u32(pos+16),packed=u32(pos+20),plain=u32(pos+24),nl=u16(pos+28),extra=u16(pos+30),comment=u16(pos+32),loc=u32(pos+42);
     const next=pos+46+nl+extra+comment;requireZip(next<=end&&nl<=32&&nl>0);
     const name=byteString(bytes,pos+46,nl);
+    // Reject absolute, drive-qualified, UNC/backslash, and traversal names
+    // explicitly before the allowlist. Reject duplicates after normalization
+    // (including case aliases on Windows) even if their raw names differ.
+    const normalized=name.replace(/\\/g,'/').normalize('NFC').toLowerCase();
+    assert(!/^[\\/]/.test(name)&&!/[\\:]/.test(name)&&
+      !normalized.split('/').some(part=>part==='..'||part==='.'||part===''),
+      'The ZIP contains an absolute or unsafe path.');
+    requireZip(!seen.has(normalized));seen.add(normalized);
     assert(name==='manifest.json'||/^preview\.(png|jpe?g|webp)$/.test(name),'The ZIP may only contain root manifest.json and one optional preview.png, .jpg or .webp.');
-    requireZip(!seen.has(name));seen.add(name);
     const host=bytes[pos+5],mode=(u32(pos+38)>>>16)&0xf000;requireZip(host!==3||mode===0||mode===0x8000);
     requireZip((flags&~0x080e)===0&&(method===0||method===8));
     const limit=name==='manifest.json'?JSON_LIMIT:IMAGE_LIMIT;

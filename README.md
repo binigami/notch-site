@@ -13,7 +13,7 @@ Use **[RUN_STEPS.md](RUN_STEPS.md)** for exact Windows PowerShell commands, the 
 | Static pages, local fonts, responsive light/dark theme, keyboard controls, Home shell playground | Public desktop installer, public release digest |
 | Searchable gallery, interactive detail studies, real JSON downloads, SHA-256 digests for the exact downloadable bytes | Community store, payments, native skin installation |
 | Manifest/ZIP validation, in-browser previews, per-preview-profile favorites and drafts, JSON export | Remote database, public submission, moderation, synchronization |
-| Local preview sign-in, sign-out and account view | Real passwords, OAuth callbacks, secure remote sessions |
+| Local preview sign-in, sign-out and account view | Real authentication, OAuth callbacks, secure remote sessions |
 
 The download page’s example checksum is for the actual channel-notes text file. It is **not** a substitute for an installer signature. The Live Video web study is a CSS interpretation, not a video uploaded from the desktop. “Available” on the Widgets page describes the desktop development build, not a public release.
 
@@ -31,15 +31,19 @@ The download page’s example checksum is for the actual channel-notes text file
 | `/about/` | Review the 6-surface architecture, declarative `.startskin` security contract, and Android Companion bridge. |
 | `/login/`, `/account/` | Try a preview profile and manage that browser’s favorites and drafts. |
 
-## Publishing the Signed Android Companion APK
+## Publishing approved release binaries
 
-The `/companion/` route automatically detects whether a signed APK is present at build time:
+The beta is not publicly released. The Android Companion targets Android 13–15; native acceptance testing is still required. The optional FFmpeg and LibreOffice tools are installed or downloaded on demand from Start Up’s Conversion → Engines settings (LibreOffice uses its official local installer); files are processed locally after setup.
 
-1. Place the signed release APK at `public/downloads/companion/startup-companion-latest.apk`.
-2. Run `npm run build`.
-3. `/companion/` automatically switches its primary CTA to a direct 1-click `.apk` download and publishes the exact SHA-256 checksum of the APK file. When the APK is not yet present, `/companion/` serves `public/downloads/companion/release-notes.txt` with an honest pre-launch status note so there are zero broken links.
+The release gate scans the entire production `dist/` recursively, including files with no links. No `.apk`, `.exe`, or `.msi` may ship without matching an approved, signed, independently verified record. To publish:
 
-Curated `.startskin` community packs live in `public/downloads/skins/` (`apex-gt.startskin`, `solar-ki.startskin`, `chrono-core.startskin`, `neon-cyber.startskin`, `nord-frost.startskin`) and are verified by `scripts/secure-build.mjs`.
+1. Build and sign the release outside the website. Verify the expected signing identity using the appropriate platform tool (e.g. Android `apksigner verify --verbose --print-certs`, or Windows `Get-AuthenticodeSignature`). Record the exact byte size and SHA-256 after signing. Do not mark an unsigned or unverified artifact as approved.
+2. Stage only those reviewed files under `public/`. The canonical Android path is `public/downloads/companion/startup-companion-latest.apk`.
+3. Add a record to the `artifacts` array in `src/config/release-manifest.json`: `path` (exact root-relative URL), `bytes` (integer), `sha256` (64 lowercase hex digits), `approved`, `signed` and `verified` (all true after review). Alternatively for the canonical Android APK only, use one record in `src/config/companion-release.json` with `filename: "startup-companion-latest.apk"` and the same size, hash and approval booleans; do not list the same artifact twice. Approval records are reviewed source, not cryptographic signature checks by the site.
+4. Run `npm run typecheck` and `npm run build`. The build fails for any unapproved, mismatched, duplicate, or missing approved binary, even under an unlinked URL. Only publish a successful build; never publish raw `public/` or a failed/incomplete `dist/`.
+5. `/download/` lists verified Windows records and exact digests; `/companion/` exposes the canonical APK only when approved bytes match. Otherwise the site keeps the honest channel/release notes links. Check the actual hosted bytes, publisher and HTTP headers before announcing a release.
+
+Curated `.startskin` packs live in `public/downloads/skins/`. The build requires exact filename-set, byte-length and SHA-256 parity with the web catalog. For cross-repo parity during a release, set `DESKTOP_SKIN_MANIFEST` to the desktop `docs/COMMUNITY_SKINS_MANIFEST.json` path; the build reads it and fails on any mismatch or missing configured file. When the variable is omitted, the build explicitly reports local-preview mode and verifies web-only parity. The gallery’s Verify downloaded file control compares local bytes using Web Crypto and does not upload anything.
 
 ## Project map
 
@@ -56,6 +60,6 @@ Curated `.startskin` community packs live in `public/downloads/skins/` (`apex-gt
 
 ## Privacy and hosting
 
-Preview data is stored on this browser origin. Sign-out removes the active profile, not the previous profile’s local collection. Another person with access to this browser can select the same preview identity: this is a usability preview, **not authentication**. Use a made-up email and password, never real credentials. Clearing browser site data removes local profiles, favorites and drafts; export important manifests first. Changing hostname or port creates a different storage origin.
+Preview data is stored on this browser origin. Sign-out removes the active profile, not the previous profile’s local collection. Another person with access to this browser can select the same preview identity: this is a usability preview, **not authentication**. Use the local guest preview, never real credentials. Clearing browser site data removes local profiles, favorites and drafts; export important manifests first. Changing hostname or port creates a different storage origin.
 
 Build once; serve the contents of `dist/` at the origin root. On Cloudflare Pages, use `npm run build` and output directory `dist`; its static response-header rules are copied into that directory. On any other host, configure equivalent **HTTP headers** rather than relying on a meta tag. The shipped project does not deploy itself. Its runtime does not require external fonts, analytics or third-party CDNs. Initial dependency/browser setup requires an internet connection.

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { Check, Copy, Download, Layers, ShieldCheck, Sparkles } from 'lucide-react';
 import {
   ALL_SURFACES,
@@ -9,6 +9,41 @@ import {
   type PackFilterCategory,
   type SkinSurface,
 } from '../../lib/skins/communityPacks';
+
+function VerifyDownloadedPack({pack}: {pack: CommunitySkinPack}) {
+  const input=useRef<HTMLInputElement>(null);
+  const generation=useRef(0);
+  const [result,setResult]=useState('');
+  async function verify(event: ChangeEvent<HTMLInputElement>) {
+    const file=event.currentTarget.files?.[0];
+    event.currentTarget.value='';
+    if (!file) return;
+    const request=++generation.current;
+    if (file.size!==pack.bytes) {
+      setResult('Mismatch: this file has a different size. Do not import it as this pack.');
+      return;
+    }
+    setResult('Checking SHA-256…');
+    try {
+      // Size matches the bounded catalog bytes before any file is buffered.
+      // This is strictly local: no upload, CDN, network or executable parsing.
+      if (!globalThis.crypto?.subtle) throw new Error('Secure context required');
+      const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+      const hex=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+      if (request===generation.current) setResult(hex===pack.sha256
+        ? 'Verified: SHA-256 matches the published catalog.'
+        : 'Mismatch: SHA-256 does not match. Do not import this file as this pack.');
+    } catch {
+      if(request===generation.current) setResult('Could not verify locally. Use HTTPS or compare the published digest with your system SHA-256 tool.');
+    }
+  }
+  return <>
+    <input ref={input} type="file" accept=".startskin" hidden onChange={verify}/>
+    <button className="btn pack-verify-btn" type="button" onClick={()=>input.current?.click()}
+      aria-label={`Verify downloaded file for ${pack.name}`}><ShieldCheck size={15} aria-hidden="true"/> Verify downloaded file</button>
+    <span className="pack-verify-result" role="status" aria-live="polite">{result}</span>
+  </>;
+}
 
 export default function CommunitySkinsGallery() {
   const [category, setCategory] = useState<PackFilterCategory>('all');
@@ -200,6 +235,7 @@ export default function CommunitySkinsGallery() {
                   >
                     <Download size={15} aria-hidden="true" /> Download .startskin
                   </a>
+                  <VerifyDownloadedPack pack={pack}/>
                 </div>
               </div>
             </article>
@@ -216,7 +252,7 @@ export default function CommunitySkinsGallery() {
           <li>
             <span className="pack-step-num">01</span>
             <h4>Download <code>.startskin</code></h4>
-            <p>Grab any curated pack above and optionally verify its 64-character SHA-256 digest.</p>
+            <p>Grab any curated pack above, then use Verify downloaded file to compare its SHA-256 locally; no upload needed.</p>
           </li>
           <li>
             <span className="pack-step-num">02</span>
