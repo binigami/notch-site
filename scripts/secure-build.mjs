@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {parse} from 'parse5';
 import {readReleaseRecords, enforceReleaseArtifactGate} from '../src/lib/releases/artifacts.ts';
+import {engineHub} from '../src/config/site.ts';
 
 // Astro's compiled hydration runtime and small bundled scripts may be inlined.
 // Relocate only executable, build-authored script text, keeping order and attributes.
@@ -17,6 +18,9 @@ await mkdir(assets, {recursive: true});
 const hashes = new Set();
 const pages = [];
 const references = [];
+const requiredEngineLinks = new Map([engineHub.ffmpeg, engineHub.libreoffice].map(engine=>[engine.deepLink,engine.id]));
+const engineLinks = new Set();
+const engineAnchors = new Set();
 const origin = 'https://startupnotch.app';
 const scripts = new Set(['', 'module', 'text/javascript', 'application/javascript']);
 function walk(node, visit) {
@@ -37,6 +41,16 @@ async function processFile(file) {
       if (/^on[a-z]/u.test(key)) throw new Error(`Inline event handler ${key} in ${route}`);
     }
     if ('href' in attrs && /^javascript:/iu.test(attrs.href.trim())) throw new Error(`Script link in ${route}`);
+    // Custom schemes are navigation-only, exact, and limited to the engine hub.
+    // Do not grant script/connect privileges to open the desktop settings.
+    if (route === '/tools/' && node.tagName === 'article' && [...requiredEngineLinks.values()].includes(attrs.id)) {
+      if (engineAnchors.has(attrs.id)) throw new Error('Duplicate engine anchor: '+attrs.id);
+      engineAnchors.add(attrs.id);
+    }
+    if (node.tagName === 'a' && attrs.href && new URL(attrs.href,origin + route).protocol === 'jugaados:') {
+      if (route !== '/tools/' || !requiredEngineLinks.has(attrs.href)) throw new Error('Unexpected desktop protocol link in '+route);
+      engineLinks.add(attrs.href);
+    }
     for (const key of ['href','src','poster','component-url','renderer-url','before-hydration-url']) {
       if (attrs[key] && !attrs[key].startsWith('#')) references.push([route,attrs[key],node.tagName]);
     }
@@ -67,6 +81,9 @@ async function scan(dir) {
   }
 }
 await scan(root);
+for (const [link,id] of requiredEngineLinks) {
+  if (!engineLinks.has(link) || !engineAnchors.has(id)) throw new Error('Missing engine deep link or anchor: '+id);
+}
 const broken = [];
 for (const [route,ref,tag] of references) {
   const target = new URL(ref,origin + route);

@@ -112,3 +112,34 @@ test('ZIP studio rejects traversal, absolute, Windows drive and normalized dupli
   const buffer=zipSync({'manifest.json':manifest,'MANIFEST.JSON':manifest});
   await expect(readPack(new File([new Uint8Array(buffer)],'fixture.zip',{type:'application/zip'}))).rejects.toThrow('Invalid ZIP');
 });
+
+test('tools hub exposes only exact engine deep links and original publisher downloads under strict CSP', async ({request}) => {
+  const response=await request.get('/tools/');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-security-policy']).toMatch(/(?:^|;)\s*script-src 'self'\s*(?:;|$)/);
+  const document=parse(await response.text());
+  const anchors=new Set<string>();
+  const customLinks:string[]=[];
+  const downloadLinks=new Map<string,string>();
+  document.childNodes.forEach(function walk(node){
+    if('tagName' in node){
+      const attrs=Object.fromEntries(node.attrs.map(a=>[a.name,a.value]));
+      expect(Object.keys(attrs).filter(name=>/^on[a-z]/i.test(name))).toEqual([]);
+      if(node.tagName==='script' && attrs.type!=='application/ld+json') expect(attrs.src).toBeTruthy();
+      if(node.tagName==='article' && attrs.id) anchors.add(attrs.id);
+      if(node.tagName==='a' && attrs.href?.startsWith('jugaados:')) {
+        customLinks.push(attrs.href);
+        expect(attrs.target).toBeUndefined();
+      }
+      if(node.tagName==='a' && attrs.href?.startsWith('https://') && attrs.target==='_blank'){
+        expect(attrs.rel?.split(/\s+/)).toEqual(expect.arrayContaining(['noopener','noreferrer']));
+        downloadLinks.set(attrs.href,attrs.rel);
+      }
+    }
+    if('childNodes' in node) node.childNodes.forEach(walk);
+  });
+  expect([...anchors].sort()).toEqual(['ffmpeg','libreoffice']);
+  expect(customLinks.sort()).toEqual(['jugaados://engines/ffmpeg','jugaados://engines/libreoffice']);
+  expect(downloadLinks.has('https://www.gyan.dev/ffmpeg/builds/')).toBeTruthy();
+  expect(downloadLinks.has('https://www.libreoffice.org/download/')).toBeTruthy();
+});

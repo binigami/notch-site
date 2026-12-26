@@ -14,3 +14,20 @@ export const site = {
   ],
 } as const;
 export default site;
+
+/** Desktop engine deep links are explicit, never generated from arbitrary input. */
+export const engineHub = {
+  productName: 'JugaadOS',
+  ffmpeg: {
+    id: 'ffmpeg',
+    deepLink: 'jugaados://engines/ffmpeg',
+    download: 'https://www.gyan.dev/ffmpeg/builds/',
+    winget: 'winget install -e --id Gyan.FFmpeg.Essentials',
+  },
+  libreoffice: {
+    id: 'libreoffice',
+    deepLink: 'jugaados://engines/libreoffice',
+    download: 'https://www.libreoffice.org/download/',
+    winget: 'winget install -e --id TheDocumentFoundation.LibreOffice',
+  },
+} as const;

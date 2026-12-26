@@ -214,3 +214,44 @@ test('upload return path preserves validated fields; another preview profile has
   await expect(page).toHaveURL(/\/account\/?$/);await expect(page.getByRole('button',{name:'Sign out'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Export manifest: Vector Dial'})).toHaveCount(0);
 });
+
+
+test('tools hub: keyboard copy, exact commands, anchors and mobile fit', async ({page,context})=>{
+  await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+  await page.goto('/tools/#ffmpeg',{waitUntil:'networkidle'});
+  for(const [id,title,command] of [
+    ['ffmpeg','FFmpeg Media Engine','winget install -e --id Gyan.FFmpeg.Essentials'],
+    ['libreoffice','LibreOffice Document Engine','winget install -e --id TheDocumentFoundation.LibreOffice'],
+  ]){
+    await page.locator(`.engine-jumps a[href="#${id}"]`).click();
+    await expect(page).toHaveURL(new RegExp('#'+id+'$'));
+    const card=page.locator('#'+id);
+    await expect(card.getByRole('heading',{name:title})).toBeVisible();
+    await expect(card.getByRole('link',{name:'Open in JugaadOS Settings'})).toHaveAttribute('href','jugaados://engines/'+id);
+    await expect(card.getByText(command,{exact:true})).toBeVisible();
+    const copy=card.getByRole('button',{name:'Copy '+title+' PowerShell command'});
+    await copy.focus();
+    await page.keyboard.press('Enter');
+    await expect(card.getByRole('status')).toContainText('Command copied.');
+    await expect(copy).toBeFocused();
+    expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(command);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/tools/#libreoffice',{waitUntil:'networkidle'});
+  await checkFrame(page,'tools mobile anchor');
+  await expect(page.locator('#libreoffice')).toBeInViewport();
+});
+
+test('tools hub: clipboard failure still offers manual selectable command', async ({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('Clipboard denied');}},configurable:true});
+  });
+  await page.goto('/tools/',{waitUntil:'networkidle'});
+  const card=page.locator('#ffmpeg');
+  const copy=card.getByRole('button',{name:'Copy FFmpeg Media Engine PowerShell command'});
+  await copy.focus();
+  await page.keyboard.press('Space');
+  await expect(card.getByRole('status')).toContainText('Copy unavailable');
+  await expect(copy).toBeFocused();
+  await expect(card.locator('code')).toHaveText('winget install -e --id Gyan.FFmpeg.Essentials');
+});

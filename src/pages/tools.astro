@@ -1,31 +1,135 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import {Film, Files, Smartphone, PackagePlus} from 'lucide-react';
-const tools = [
-  {icon: Film, status:'Optional engine', name:'FFmpeg Media Engine', body:'Trim, compress and convert video and audio on your PC.', credit:'FFmpeg contributors · LGPL by default. Builds with GPL components use the GPL.'},
-  {icon: Files, status:'Optional engine', name:'LibreOffice Document Engine', body:'Convert documents, spreadsheets and presentations locally, including exports to PDF.', credit:'The Document Foundation and LibreOffice contributors · MPL-2.0'},
+import {ArrowUpRight, Copy, Film, Files, Smartphone, PackagePlus} from 'lucide-react';
+import {engineHub} from '../config/site';
+
+const engines = [
+  {
+    ...engineHub.ffmpeg,
+    icon: Film,
+    name: 'FFmpeg Media Engine',
+    body: 'Transcode and compress video and audio on your PC, without uploading your files.',
+    formats: [
+      'Video conversion: MP4, MKV, MOV, WebM, AVI, M4V',
+      'Audio conversion: MP3, WAV, FLAC, M4A, OGG, AAC; video-to-audio: MP3, WAV, M4A',
+      'Same-format compression: MP4, MKV, MOV, WebM, WAV, MP3',
+    ],
+    note: 'Extract the essentials ZIP into a folder you control. Keep ffmpeg.exe and ffprobe.exe together in its bin folder. If using Windows Package Manager, the executable may already be detected.',
+    locate: 'Choose Locate ffmpeg.exe… and select ffmpeg.exe in the bin folder (ffprobe.exe must be next to it).',
+  },
+  {
+    ...engineHub.libreoffice,
+    icon: Files,
+    name: 'LibreOffice Document Engine',
+    body: 'Export local documents, presentations and spreadsheets to PDF. Imports from PDF into editable Word or PowerPoint files are best effort.',
+    formats: [
+      'DOCX, PPTX ↔ PDF; XLSX → PDF',
+      'ODT, RTF, ODP → PDF; PDF, DOCX, ODT, RTF → TXT',
+    ],
+    note: 'Download and run the official Windows installer. PDF-to-XLSX is not offered; imported PDF files may lose layout or editability.',
+    locate: 'Choose Locate soffice.exe… and select soffice.exe in the LibreOffice program folder, usually under Program Files.',
+  },
+];
+
+const otherTools = [
   {icon: Smartphone, status:'Device bridge', name:'Android Companion Bridge', body:'The companion targets Android 13–15; device acceptance testing is pending. Pair your phone to share files, clipboard items and links.', href:'/companion/'},
   {icon: PackagePlus, status:'Upcoming add-on', name:'Converter Pack', body:'Reserved for additional conversion tools. This pack is still in development.'},
 ];
 ---
-<SiteLayout title="Tools & Engines" description="Set up local media and document conversion in Start Up and connect the Android Companion Bridge.">
+<SiteLayout title="Tools & Engines" description="Set up optional local media and document engines in JugaadOS, or install them separately from their official publishers.">
 <section class="wrap hub">
-  <p class="eyebrow">Windows 11 / Start Up</p>
+  <p class="eyebrow">Windows 11 / {engineHub.productName}</p>
   <h1>Modular Tools &amp; Optional Engines Hub</h1>
-  <p>These are optional engine downloads initiated inside Start Up → Settings → Features → Conversion → Engines. FFmpeg can be installed on demand; LibreOffice uses its official installer. Conversion runs locally after setup. Engine availability depends on the installed desktop beta.</p>
-  <div class="cards">{tools.map(({icon:Icon,status,name,body,credit,href})=>
-    <article><Icon size={26}/><small>{status}</small><h2>{name}</h2><p>{body}</p>
-      {credit && <p class="credit">{credit}</p>}
-      {href && <a class="btn" href={href}>Check connection requirements →</a>}
-    </article>)}</div>
+  <p class="intro">Install only the engines you need. Setup downloads require internet access; conversion and compression run locally afterwards. Choose in-app setup or install the engine yourself from its original distributor.</p>
+  <div class="engine-jumps" aria-label="Jump to an engine">
+    <a class="btn" href="#ffmpeg">FFmpeg Media Engine ↓</a>
+    <a class="btn" href="#libreoffice">LibreOffice Document Engine ↓</a>
+  </div>
+  <div class="cards">
+    {engines.map(({id,icon:Icon,name,body,formats,deepLink,download,winget,note,locate}) => (
+      <article id={id} aria-labelledby={id+'-title'} class="engine-card">
+        <header><Icon size={26} aria-hidden="true"/><small>Optional offline engine</small></header>
+        <h2 id={id+'-title'}>{name}</h2><p>{body}</p>
+        <ul class="formats" aria-label={name+' supported formats'}>{formats.map(format => <li>{format}</li>)}</ul>
+        <section class="setup" aria-label={name+' in-app setup'}>
+          <p class="step">01 / In the desktop app</p>
+          <a class="btn btn-primary" href={deepLink}>Open in JugaadOS Settings <ArrowUpRight size={15} aria-hidden="true"/></a>
+          <p class="hint">Requires an installed JugaadOS desktop version with the URL handler registered. Opens the corresponding engine card; click Install Engine in the app to begin. If the browser cannot open it, use manual setup below.</p>
+        </section>
+        <section class="setup" aria-label={name+' manual setup'}>
+          <p class="step">02 / Manual install (offline / direct)</p>
+          <a class="btn" href={download} target="_blank" rel="noopener noreferrer">Official download <ArrowUpRight size={15} aria-hidden="true"/></a>
+          <p class="hint">{note}</p>
+          <p class="hint">Or run this in PowerShell if Windows Package Manager (winget) is available:</p>
+          <div class="command">
+            <code>{winget}</code>
+            <button class="btn copy-button" type="button" data-copy={winget} aria-label={'Copy '+name+' PowerShell command'}><Copy size={16} aria-hidden="true"/> Copy</button>
+          </div>
+          <p class="copy-status hint" role="status" aria-live="polite"></p>
+          <ol class="locate">
+            <li>Open Settings → Features → Conversion → Engines.</li>
+            <li>{locate}</li>
+          </ol>
+        </section>
+        <p class="credit">
+          {id === 'ffmpeg'
+            ? <>FFmpeg is developed by the FFmpeg contributors. The essentials builds from <a href={download} target="_blank" rel="noopener noreferrer">gyan.dev</a> are 64-bit, static GPLv3 builds. <a href="https://ffmpeg.org/download.html#get-sources" target="_blank" rel="noopener noreferrer">FFmpeg source code</a> · <a href="https://ffmpeg.org/legal.html" target="_blank" rel="noopener noreferrer">FFmpeg licensing</a>. No endorsement by FFmpeg or the build distributor is implied.</>
+            : <>LibreOffice is developed by The Document Foundation and LibreOffice contributors and is made available under <a href="https://www.libreoffice.org/licenses/" target="_blank" rel="noopener noreferrer">MPL-2.0</a>, with components under other open-source licences. JugaadOS is not endorsed by The Document Foundation.</>}
+        </p>
+      </article>
+    ))}
+    {otherTools.map(({icon:Icon,status,name,body,href})=>
+      <article><header><Icon size={26} aria-hidden="true"/><small>{status}</small></header><h2>{name}</h2><p>{body}</p>
+        {href && <a class="btn other-link" href={href}>Check connection requirements →</a>}
+      </article>
+    )}
+  </div>
 </section>
 </SiteLayout>
 <style>
 .hub{padding-block:clamp(48px,7vw,108px);line-height:1.6}
 h1{font-size:clamp(2.3rem,5vw,5rem);line-height:1.03;letter-spacing:-.055em;max-width:19ch;margin:20px 0}
+.intro{max-width:70ch;color:var(--muted)}
+.engine-jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:18px;margin-top:42px}
-article{border-radius:24px;background:linear-gradient(135deg,var(--line),transparent);border:1px solid var(--line);padding:clamp(21px,3vw,40px)}
-small{margin-left:12px;vertical-align:top;color:var(--link)}
+article{min-width:0;border-radius:24px;background:linear-gradient(135deg,var(--line),transparent);border:1px solid var(--line);padding:clamp(21px,3vw,40px);scroll-margin-top:12px}
+article header{display:flex;align-items:center;gap:12px}
+small{color:var(--link)}
 h2{font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.04em;line-height:1.15;margin:24px 0 10px}
-.credit,a{margin-top:20px}.credit{font-size:.875rem;color:var(--muted)}
+.formats{margin:18px 0 0;padding-left:1.1em;font-size:.875rem}
+.formats li+li{margin-top:6px}
+.setup{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.step{font:600 11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.hint{font-size:.875rem;color:var(--muted);margin-top:12px}
+.command{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.command code{flex:1 1 220px;min-width:0;padding:10px 12px;border-radius:8px;background:var(--bg);font:500 .8rem/1.5 var(--mono);overflow-wrap:anywhere;user-select:all}
+.copy-button{flex:none}
+.copy-status{min-height:1.6em;margin-top:5px}
+.locate{font-size:.875rem;margin:10px 0 0;padding-left:1.25em}
+.locate li+li{margin-top:6px}
+.credit{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:.8rem;color:var(--muted)}
+.credit a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.other-link{margin-top:20px}
 </style>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    const status = button.closest('.setup')?.querySelector<HTMLElement>('.copy-status');
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let generation = 0;
+    button.addEventListener('click', async () => {
+      const command = button.dataset.copy;
+      if (!command || !status) return;
+      const attempt = ++generation;
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(command);
+        if (attempt !== generation) return;
+        status.textContent = 'Command copied.';
+      } catch {
+        if (attempt !== generation) return;
+        status.textContent = 'Copy unavailable. Select the command above and copy it manually.';
+      }
+      timer = setTimeout(() => { if (attempt === generation) status.textContent = ''; }, 5000);
+    });
+  }
+</script>
