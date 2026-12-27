@@ -6,7 +6,7 @@ import Brand from '../components/ui/Brand.astro';
 import {Sun,Moon,Menu,X,ArrowUpRight} from 'lucide-react';
 import {site} from '../config/site';
 interface Props { title:string; description?:string }
-const {title,description='An independent Windows 11 desktop shell with 6 skinnable surfaces, built-in power tools, declarative .startskin packs, and a zero-cloud Android Companion.'}=Astro.props;
+const {title,description='An independent Windows 11 desktop shell with eight independent skin slots, built-in power tools, declarative .startskin packs, and a zero-cloud Android Companion.'}=Astro.props;
 const path=Astro.url.pathname.replace(/\/$/,'')||'/';
 const pageTitle=title===site.name?title:title+' · '+site.name;
 const canonical=new URL(Astro.url.pathname,'https://startupnotch.app');
@@ -44,10 +44,14 @@ const columns=[
 </div></div></header>
 <dialog id="site-menu" class="mobile-nav" aria-labelledby="menu-heading"><div class="menu-title"><span id="menu-heading" class="eyebrow">Navigation</span><button type="button" class="icon-control" aria-label="Close navigation" data-nav-close><X size={21}/></button></div><nav aria-label="Mobile navigation">{site.nav.map(n=><a href={n.href} aria-current={selected(n.href)?'page':undefined}>{n.label}<ArrowUpRight size={20}/></a>)}</nav><p class="eyebrow drawer-note">{site.name} / Desktop series<br/>Windows 11</p></dialog>
 <main id="main-content" tabindex="-1"><slot/></main>
-<footer class="site-foot"><div class="wrap"><div class="foot-columns"><div class="foot-brand"><Brand/><p>Small instruments for the Windows desktop.</p></div>{columns.map(col=><section class="foot-column"><h2>{col.heading}</h2>{col.items.map(([label,href])=><a href={href}>{label}</a>)}</section>)}</div><div class="foot-end"><span>{site.name} / Independent software</span><span>Windows 11 · {site.version}</span></div></div></footer>
+<footer class="site-foot"><div class="wrap"><div class="foot-columns"><div class="foot-brand"><Brand/><p>Windows 11 and Android, connected locally.</p></div>{columns.map(col=><section class="foot-column"><h2>{col.heading}</h2>{col.items.map(([label,href])=><a href={href}>{label}</a>)}</section>)}</div><div class="foot-end"><span>{site.name} / Independent software</span><span>Windows 11 · {site.version}</span></div></div></footer>
 <script>
 import {authAdapter} from '../lib/auth/adapter';
 const root=document.documentElement;
+const pauseMotion=new IntersectionObserver(entries=>{
+ for(const entry of entries)entry.target.toggleAttribute('data-motion-paused',!entry.isIntersecting);
+});
+document.querySelectorAll('[data-hero-stage], .pet-studio').forEach(el=>pauseMotion.observe(el));
 const themeButton=document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 const q=window.matchMedia('(prefers-color-scheme: light)');
 const read=()=>{try{return localStorage.getItem('startup.theme')}catch{return null}};

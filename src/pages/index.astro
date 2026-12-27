@@ -2,129 +2,56 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import {site} from '../config/site';
 import Specimen from '../components/home/Specimen';
-import Stats from '../components/home/Stats';
-import {
-  ArrowRight,
-  ArrowDown,
-  ArrowUpRight,
-  Compass,
-  FolderKanban,
-  ImagePlay,
-  Layers2,
-  LayoutGrid,
-  PanelBottom,
-  Pipette,
-  Ruler,
-  Scissors,
-  SlidersHorizontal,
-  Smartphone,
-  Volume2,
-} from 'lucide-react';
+import Playground from '../components/home/Playground';
+import {ArrowRight,ArrowUpRight,Compass,FolderKanban,Layers2,LayoutGrid,PanelBottom,Smartphone,Play} from 'lucide-react';
 import '../styles/home.css';
 
-const surfaces = [
-  {
-    icon: Layers2,
-    title: 'Dynamic Island Notch',
-    body: 'Top-edge Notch or detached Island with media controls, live timers, pet companions, and slim hover targets that stay out of Alt+Tab.',
-  },
-  {
-    icon: Compass,
-    title: 'Radial Dock',
-    body: 'Sculpted floating orb and radial wheel for rapid app launching, paired with independent skin slots and per-monitor placement.',
-  },
-  {
-    icon: SlidersHorizontal,
-    title: 'Living-Glass Settings',
-    body: 'Native Win32 translucent settings hub for per-surface Mix & Match skinning, `.startskin` import/export, and instant recovery.',
-  },
-  {
-    icon: ImagePlay,
-    title: 'Native Live Wallpaper',
-    body: 'Windows 11 24H2-safe live video & shader-free motion backdrops with automatic pause on fullscreen apps, games, and battery saver.',
-  },
-  {
-    icon: LayoutGrid,
-    title: 'Single-WebView Widgets',
-    body: 'Clock, Glance system monitor, Media controller, and Scratchpad & Snippets unified inside one lightweight transparent WebView.',
-  },
-  {
-    icon: PanelBottom,
-    title: 'Native Taskbar & Start',
-    body: 'Customize the real Windows 11 taskbar backdrop and native Start preferences, without a duplicate taskbar or Win-key interception.',
-  },
+const pillars = [
+  {icon:PanelBottom,title:'A taskbar that fits your work',href:'#playground',
+   body:'Split four widgets, combine them into an island or dock the bar. Glass picks up your wallpaper tint. Open Start for an inline calculator, Calendar & Media Hub for Focus 25, or switch to Quick Settings, Clipboard and glass Alt+Tab. An independent watchdog restores the Explorer taskbar after a crash.'},
+  {icon:Compass,title:'Dynamic Notch & Floating Dock',href:'#playground',
+   body:'Drag a file to the top edge. The notch springs open to hold it on the File Shelf. The pixel-locked Radial Wheel puts apps and media controls around the pointer.'},
+  {icon:Layers2,title:'Eight slots, zero bundled skins',href:'/skins/',
+   body:'Mix Closed Notch, Expanded Notch, Floating Dock, Taskbar, Start Menu & Overlays, Live Wallpaper, Desktop Widgets and Settings Studio. External .startskin packs supply data only.'},
+  {icon:FolderKanban,title:'File tools that work offline',href:'/tools/',
+   body:'Pure Rust handles image, PDF and Office compression plus PDF merge and split. Add FFmpeg or LibreOffice in one click. All six document routes passed desktop tests. ZIP64 PowerPoint files are supported. Return from the engine guide via jugaados:// links.'},
+  {icon:Smartphone,title:'An encrypted bridge to Android',href:'/companion/',
+   body:'The ~400 KB Kotlin companion switches between Wi-Fi LAN, Bluetooth RFCOMM and USB-ADB. ECDH-P256 OTP v3 and AES-256-GCM protect Clipboard Vault, inline replies and 100 MiB Edge File Beam. A separate Guest Web-Drop QR uses HTTP on a trusted LAN.'},
+  {icon:LayoutGrid,title:'A workspace that sleeps when you leave',href:'/widgets/',
+   body:'Live Wallpaper pauses on battery or fullscreen and uses 0 MB when off. Clock, telemetry, media, scratchpad and pinned snippets share one WebView. Reach for the 9×9 Eyedropper, Pixel Ruler, Markup Snip, Offline OCR, Pin Snip, Per-App Volume Mixer and Screen-Share Safe Mode.'},
 ];
-
-const powerTools = [
-  {
-    icon: FolderKanban,
-    code: 'T / 01',
-    title: 'File Shelf + Local Conversion',
-    body: 'Drop files into the Notch shelf to hold in transit, compress images/media, or convert formats locally with zero cloud uploads.',
-  },
-  {
-    icon: Volume2,
-    code: 'T / 02',
-    title: 'Per-App Volume Mixer',
-    body: 'Adjust individual Windows audio sessions directly from the shell without hunting through system sound settings.',
-  },
-  {
-    icon: Pipette,
-    code: 'T / 03',
-    title: 'Screen Eyedropper (9×9 Loupe)',
-    body: 'Sample any pixel on screen with a magnified 9×9 precision loupe and copy HEX, RGB, or HSL straight to your clipboard.',
-  },
-  {
-    icon: Ruler,
-    code: 'T / 04',
-    title: 'Pixel Ruler',
-    body: 'Measure spacing, alignment, and UI dimensions directly over any window in real time.',
-  },
-  {
-    icon: Scissors,
-    code: 'T / 05',
-    title: '2-Click Markup Snip',
-    body: 'Capture a region, annotate with arrows, highlights, or blur, and drop it straight onto the File Shelf or clipboard.',
-  },
+const proof=[
+ ['Rust + Tauri v2','React + Kotlin'],['Local-first','Zero cloud costs'],['8-slot engine','Modular skins'],['ECDH-P256','AES-256-GCM bridge'],['328+ Rust · 58+ UI','Automated desktop tests']
 ];
-
 const featured = [
   { tag: '01 / NOTCH', title: 'Carbon Fold', slug: 'carbon-fold', art: 'carbon', sub: 'Satin graphite' },
   { tag: '02 / FLOATING DOCK', title: 'Vector Dial', slug: 'vector-dial', art: 'dial', sub: 'Phosphor green' },
   { tag: '03 / LIVE VIDEO', title: 'Tidal Signal', slug: 'tidal-signal', art: 'tide', sub: 'Blue interference' },
 ];
 ---
-<SiteLayout title={site.name} description="A quieter Windows 11 desktop suite: 6 skinnable surfaces, 5 built-in power tools, declarative .startskin packs, and a zero-cloud Android Companion.">
+<SiteLayout title={site.name} description="A lightweight Living-Glass shell for Windows 11 with an encrypted Android bridge, eight skin slots and offline file tools.">
 <div class="home-page">
 <section class="home-hero"><div class="hero-layout wrap">
-<div class="hero-copy"><div class="hero-kicker"><i></i> WINDOWS 11 DESKTOP SUITE <em>/</em> 6 SURFACES</div>
-<h1>A quieter<br/><span>desktop.</span></h1><p>Six skinnable Windows 11 surfaces, five built-in power tools, declarative <code>.startskin</code> packs, and a zero-cloud Android Companion — all local, fast, and out of your way.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="/download/">Explore download <ArrowRight size={16}/></a><a class="hero-text-link" href="/skins/">Download .startskin packs <ArrowUpRight size={15}/></a></div>
-<div class="hero-footnote"><span class="window-glyph" aria-hidden="true"><i/><i/><i/><i/></span> Windows 11 24H2-ready <b>·</b> Android Companion <b>·</b> 100% Local</div>
-</div>
-<Specimen client:load/>
+<div class="hero-copy"><div class="hero-kicker"><i></i> Windows 11 + Android</div>
+<h1>One desktop.<br/>Two devices.</h1>
+<p>JugaadOS brings your Android files, clipboard and replies to Windows 11 over an encrypted local bridge. Reach offline tools from a lightweight Living-Glass shell with a Dynamic Notch, floating radial dock and adaptive taskbar with five frosted overlays.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="/download/">Explore beta downloads <ArrowRight size={16}/></a><a class="btn" href="#playground"><Play size={14}/>Try interactive demo</a></div>
+<a class="hero-text-link" href="/about/">View architecture <ArrowUpRight size={15}/></a>
+</div><Specimen client:load/>
 </div></section>
-<section class="home-overview" aria-label="At a glance"><div class="wrap home-overview-inner"><div class="overview-caption"><span class="index-disc" aria-hidden="true"><ArrowDown size={18}/></span><span class="eyebrow">System index<br/><b>At a glance</b></span></div><Stats client:visible/></div></section>
-
-<section class="wrap feature-section" aria-labelledby="features-title"><div class="section-lead" data-rise><div><p class="eyebrow">01 / Six skinnable surfaces</p><h2 class="section-title" id="features-title">One suite across the screen.</h2></div><p>Every surface is independently skinnable, Mix-and-Match ready, and built natively for Windows 11 glass.</p></div>
-<div class="feature-grid">{surfaces.map((f,i)=><article class="feature-card" data-rise><div class="feature-cap"><f.icon size={26} strokeWidth={1.45}/><span>S / {String(i+1).padStart(2,'0')}</span></div><h3>{f.title}</h3><p>{f.body}</p></article>)}</div></section>
-
-<section class="tools-band" aria-labelledby="tools-title"><div class="wrap">
-<div class="section-lead" data-rise><div><p class="eyebrow">02 / Built-in power tools</p><h2 class="section-title" id="tools-title">Ready in two clicks.</h2></div><p>Everyday utilities woven straight into the shell — no extra tray clutter, no third-party cloud accounts.</p></div>
-<div class="tools-grid">{powerTools.map(t=><article class="tool-card" data-rise><div class="feature-cap"><t.icon size={22} strokeWidth={1.5}/><span>{t.code}</span></div><h3>{t.title}</h3><p>{t.body}</p></article>)}</div>
+<section class="home-overview" aria-label="Engineering highlights"><div class="wrap proof">{proof.map(([a,b])=><div><strong>{a}</strong><span>{b}</span></div>)}</div></section>
+<Playground client:load/>
+<section class="wrap feature-section"><div class="section-lead"><h2 class="section-title">Inside JugaadOS</h2></div>
+<div class="feature-grid">{pillars.map(f=><a href={f.href} class="feature-card" data-rise><div class="feature-cap"><f.icon size={26}/><ArrowUpRight size={18}/></div><h3>{f.title}</h3><p>{f.body}</p></a>)}</div></section>
+<section class="home-overview"><div class="wrap engineering">
+<article><h3>100% local processing</h3><p>Files stay on your devices. Conversion and paired transfers require no cloud server, so there’s no recurring relay cost.</p></article>
+<article><h3>Sandboxed by design</h3><p>Strict CSP, safe text rendering and no untrusted skin scripts. Atomic writes preserve a .bak settings snapshot for recovery.</p></article>
+<article><h3>Built for 8 GB laptops</h3><p>A Rust core uses the Windows WebView runtime. Turning off widgets releases their shared window and stops its watcher.</p></article>
 </div></section>
-
-<section class="manifesto" aria-labelledby="manifesto-title"><div class="wrap manifesto-inner"><div class="manifesto-kicker"><span class="eyebrow">03 / Design note</span><span class="manifesto-rule"></span><span class="eyebrow">001</span></div><div class="manifesto-body"><h2 id="manifesto-title" data-rise>KEEP THE EDGE.<br/><span>LOSE THE NOISE.</span></h2><a class="manifesto-link" href="/about/">Read the philosophy <ArrowUpRight size={17}/></a></div></div></section>
-
-<section class="wrap featured-section" aria-labelledby="featured-title"><div class="section-lead" data-rise><div><p class="eyebrow">04 / Skins &amp; .startskin packs</p><h2 class="section-title" id="featured-title">Curated packs &amp; studies.</h2></div><a href="/skins/" class="btn">All {site.skinTerm.toLowerCase()} &amp; packs <ArrowRight size={16}/></a></div>
+<section class="wrap featured-section" aria-labelledby="featured-title"><div class="section-lead" data-rise><div><p class="eyebrow">Skins &amp; .startskin packs</p><h2 class="section-title" id="featured-title">Curated packs &amp; studies.</h2></div><a href="/skins/" class="btn">All {site.skinTerm.toLowerCase()} &amp; packs <ArrowRight size={16}/></a></div>
 <div class="featured-grid">{featured.map(f=><a href={'/skins/'+f.slug+'/'} class={'featured-card fc-'+f.art} data-rise><div class="featured-art" aria-hidden="true"><span class="art-cross">+</span><span class="featured-object"><i/></span><span class="art-discipline">MATERIAL SAMPLE</span></div><div class="featured-info"><div><span class="eyebrow">{f.tag}</span><h3>{f.title}</h3><small>{f.sub}</small></div><ArrowUpRight size={19}/></div></a>)}</div></section>
 
-<section class="companion-callout" aria-labelledby="companion-callout-title"><div class="wrap companion-callout-inner" data-rise>
-<div class="companion-callout-copy"><p class="eyebrow"><Smartphone size={13} aria-hidden="true"/> 05 / Android Companion</p><h2 id="companion-callout-title" class="section-title">Phone to PC, zero cloud.</h2><p>~394 KB R8 Android build with ECDH-P256 OTP v3 + AES-256-GCM encryption and support for same-LAN Wi-Fi, paired Bluetooth or optional USB via ADB.</p></div>
-<div class="companion-callout-actions"><a href="/companion/" class="btn btn-primary">Open Companion Hub <ArrowRight size={16}/></a><a href="/download/" class="btn">Desktop &amp; Optional Engines <ArrowUpRight size={15}/></a></div>
-</div></section>
-
-<section class="download-band"><div class="wrap download-band-inner" data-rise><div><p class="eyebrow">06 / Release channel</p><h2 class="section-title">Make room for less.</h2><p>Explore Windows 11 requirements, optional offline engines (FFmpeg, LibreOffice), and checksum verification.</p></div><a href="/download/" class="btn btn-primary">Go to download <ArrowRight size={16}/></a></div></section>
+<section class="download-band"><div class="wrap download-band-inner" data-rise><div><p class="eyebrow">Release channel</p><h2 class="section-title">Explore the beta.</h2><p>Explore Windows 11 requirements, optional offline engines (FFmpeg, LibreOffice), and checksum verification.</p></div><a href="/download/" class="btn btn-primary">Go to download <ArrowRight size={16}/></a></div></section>
 </div>
 <script>
 const home=document.querySelector<HTMLElement>('.home-page');

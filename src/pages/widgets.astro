@@ -16,18 +16,18 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PetStudio from '../components/editorial/PetStudio.astro';
 import '../components/editorial/editorial.css';
 ---
-<SiteLayout title="Widgets" description="Explore Start Up’s Single-WebView Desktop Widgets (Clock, Glance, Media, Scratchpad & Snippets) and five built-in Windows 11 power tools.">
+<SiteLayout title="Widgets" description="Explore JugaadOS’s Single-WebView Desktop Widgets (Clock, Glance, Media, Scratchpad & Snippets) and Windows 11 screen tools.">
 <div class="editorial ed-widgets">
  <section class="wrap ed-lead widget-lead"><div>
   <p class="ed-kicker"><span class="ed-mark"></span> COLLECTION <b>/</b> WIDGETS &amp; TOOLS</p>
-  <h1>Little<br/><em>instruments.</em></h1>
-  <p class="ed-intro-copy">Single-WebView desktop widgets — Clock, Glance, Media, and Scratchpad &amp; Snippets — paired with five built-in power tools that stay out of your way until needed.</p>
- </div><div class="widget-index"><span class="ed-reg">W / 01—10</span><p>Widgets &amp;<br/>power tools.</p><span class="ed-reg">SINGLE-WEBVIEW SUITE</span></div></section>
+  <h1>Desktop<br/><em>widgets.</em></h1>
+  <p class="ed-intro-copy">Clock, Glance telemetry, media, scratchpad and pinned snippets share a single WebView. Turn widgets off and the window closes, freeing its memory (0 MB when off).</p>
+ </div><div class="widget-index"><span class="ed-reg">WINDOWS 11</span><p>Widgets &amp;<br/>power tools.</p><span class="ed-reg">SINGLE-WEBVIEW SUITE</span></div></section>
  <section class="ed-mist"><div class="wrap ed-widget-feature">
   <PetStudio />
   <div class="ed-feature-text"><span class="ed-badge">Shipped in desktop suite</span><p class="ed-kicker">01 <b>/</b> DESKTOP COMPANION</p><h2>Resting pets.</h2><p>At rest, the Notch has quiet company. Try four poses in this browser pixel study. Choosing a pose holds it; press play to resume the sequence.</p><small class="ed-quiet">Website study · desktop app uses local Lottie assets</small></div>
  </div></section>
- <section class="wrap ed-section"><p class="ed-kicker"><span class="ed-numeral">02</span> SINGLE-WEBVIEW WIDGETS</p><h2>Desktop widgets.</h2>
+ <section class="wrap ed-section"><p class="ed-kicker"><span class="ed-numeral">02</span> SINGLE-WEBVIEW WIDGETS</p><h2>Arrange your desktop.</h2><p class="ed-intro-copy">Unlock to drag widgets on a 4–48 px snap grid, then lock their positions. Selective click-through keeps the desktop usable. Updates pause automatically when other windows cover the widgets.</p>
  <div class="ed-widget-grid">
   <article class="ed-widget-card"><div class="ed-widget-top"><Clock3 size={19} strokeWidth={1.6}/><span class="ed-badge">Shipped</span></div><div class="widget-art ed-clock-art"><time class="ed-clock"><span class="ed-clock-time">––:––</span><span class="ed-clock-date">LOCAL TIME</span></time></div><small class="ed-reg">W–02 / CLOCK</small><h3>Clock &amp; date</h3><p>Clean local time and date widget inside the Single-WebView layer, styled automatically by your active <code>.startskin</code> slot.</p></article>
   <article class="ed-widget-card"><div class="ed-widget-top"><MousePointer2 size={19} strokeWidth={1.6}/><span class="ed-badge">Shipped</span></div><div class="widget-art ed-strip-art"><button type="button" class="ed-strip-control" aria-pressed="false" aria-label="Toggle slim-strip preview"><span></span><small>EDGE ACTIVE</small></button></div><small class="ed-reg">W–03 / INTERACTION</small><h3>Slim-strip indicator</h3><p>Hover or focus the top edge to reveal the Notch. Click or press Enter to pin this interactive preview open.</p></article>
@@ -37,13 +37,13 @@ import '../components/editorial/editorial.css';
   <article class="ed-widget-card ed-roadmap-card"><div class="ed-widget-top"><NotebookPen size={22} strokeWidth={1.6}/><span class="ed-badge">Shipped</span></div><small class="ed-reg">W–07 / SCRATCHPAD</small><h3>Scratchpad &amp; snippets</h3><p>Fast local notes and reusable text snippets always one glance away on the desktop.</p></article>
  </div></section>
 
- <section class="ed-mist"><div class="wrap ed-section"><p class="ed-kicker"><span class="ed-numeral">03</span> BUILT-IN POWER TOOLS</p><h2>Five daily utilities.</h2>
+ <section class="ed-mist"><div class="wrap ed-section"><p class="ed-kicker"><span class="ed-numeral">03</span> BUILT-IN POWER TOOLS</p><h2>Screen, sound and files.</h2>
  <div class="ed-widget-grid">
   <article class="ed-widget-card"><div class="ed-widget-top"><FolderKanban size={20} strokeWidth={1.6}/><span class="ed-badge">Built-in</span></div><small class="ed-reg">T–01 / FILE SHELF</small><h3>File Shelf + Local Conversion</h3><p>Hold files in transit and convert or compress images, video, and documents locally with optional FFmpeg and LibreOffice engines.</p></article>
   <article class="ed-widget-card"><div class="ed-widget-top"><Volume2 size={20} strokeWidth={1.6}/><span class="ed-badge">Built-in</span></div><small class="ed-reg">T–02 / AUDIO</small><h3>Per-App Volume Mixer</h3><p>Dial individual Windows app volumes directly from the Notch without opening the system mixer.</p></article>
   <article class="ed-widget-card"><div class="ed-widget-top"><Pipette size={20} strokeWidth={1.6}/><span class="ed-badge">Built-in</span></div><small class="ed-reg">T–03 / COLOR</small><h3>Screen Eyedropper (9×9 Loupe)</h3><p>Magnified 9×9 pixel loupe for sampling any color on screen into HEX, RGB, or HSL.</p></article>
   <article class="ed-widget-card"><div class="ed-widget-top"><Ruler size={20} strokeWidth={1.6}/><span class="ed-badge">Built-in</span></div><small class="ed-reg">T–04 / MEASURE</small><h3>Pixel Ruler</h3><p>Measure on-screen distances and UI alignment cleanly over any active application.</p></article>
-  <article class="ed-widget-card"><div class="ed-widget-top"><Scissors size={20} strokeWidth={1.6}/><span class="ed-badge">Built-in</span></div><small class="ed-reg">T–05 / CAPTURE</small><h3>2-Click Markup Snip</h3><p>Snip any screen region, annotate in two clicks, and send straight to clipboard or File Shelf.</p></article>
+  <article class="ed-widget-card"><div class="ed-widget-top"><Scissors size={20} strokeWidth={1.6}/><span class="ed-badge">Built-in</span></div><small class="ed-reg">T–05 / CAPTURE</small><h3>2-Click Markup Snip</h3><p>Annotate a region, extract text with Offline OCR or keep a capture visible with Pin Snip. Turn on Screen-Share Safe Mode before presenting.</p></article>
  </div>
  <p class="ed-footnote">Shipped / Built-in = implemented in the Windows 11 desktop suite. Browser controls on this page are interactive web previews.</p>
  </div></section>

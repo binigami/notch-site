@@ -28,8 +28,8 @@ const hasSignedApk = approvedApk !== undefined;
 const notesPublicPath = '/downloads/companion/release-notes.txt';
 const activeArtifactPath = hasSignedApk ? apkPublicPath : notesPublicPath;
 const activeDownloadName = hasSignedApk
-  ? 'startup-companion-latest.apk'
-  : 'startup-companion-release-notes.txt';
+  ? 'jugaados-companion-latest.apk'
+  : 'jugaados-companion-release-notes.txt';
 const activeBytes = approvedApk?.bytes ?? statSync('public' + activeArtifactPath).size;
 const activeChecksum = approvedApk?.sha256 ?? createHash('sha256')
   .update(readFileSync('public' + activeArtifactPath))
@@ -39,7 +39,7 @@ const badges = [
   'Targets Android 13–15',
   hasSignedApk ? 'Signed Release' : 'Beta upcoming',
   'ECDH-P256 OTP v3 + AES-256-GCM',
-  'Wi-Fi · Bluetooth · USB',
+  'Wi-Fi LAN · Bluetooth RFCOMM · USB-ADB',
   'Zero Cloud / 100% Local',
 ];
 
@@ -53,7 +53,7 @@ const capabilities = [
   {
     icon: FileUp,
     code: 'C / 02',
-    title: '100 MiB File Beam',
+    title: '100 MiB Edge File Beam',
     body: 'Transfer photos, videos, and documents up to 100 MiB directly over LAN or USB without cloud uploads, accounts, or file compression.',
   },
   {
@@ -80,11 +80,13 @@ const capabilities = [
     title: 'Connection requirements',
     body: 'Wi-Fi requires both devices on the same LAN. Bluetooth requires OS pairing (bonding). Optional USB requires a data cable, USB debugging and an authorized ADB connection.',
   },
+  {icon:BellRing,code:'C / 07',title:'Inline replies',body:'Answer supported Android notifications from your desktop through the paired bridge.'},
+  {icon:Wifi,code:'C / 08',title:'Guest Web-Drop',body:'Share a temporary QR code for a browser upload. This separate, opt-in service uses unencrypted HTTP. Only enable it on a trusted LAN.'},
 ];
 ---
 <SiteLayout
   title="Android Companion"
-  description="Start Up Companion for Android: local-first bridge targeting Android 13–15 with ECDH-P256 OTP v3 + AES-256-GCM encryption, Wi-Fi/Bluetooth/USB, Clipboard Vault, 100 MiB File Beam, and Ring My Phone."
+  description="JugaadOS Companion for Android: local-first bridge targeting Android 13–15 with ECDH-P256 OTP v3 + AES-256-GCM encryption, Wi-Fi/Bluetooth/USB, Clipboard Vault, 100 MiB File Beam, and Ring My Phone."
 >
   <div class="editorial ed-companion">
     <section class="wrap ed-lead release-lead">
@@ -92,9 +94,9 @@ const capabilities = [
         <p class="ed-kicker">
           <span class="ed-mark"></span> COMPANION <b>/</b> ANDROID
         </p>
-        <h1>Start Up<br /><em>Companion.</em></h1>
+        <h1>JugaadOS<br /><em>Companion.</em></h1>
         <p class="ed-intro-copy">
-          A featherweight, zero-cloud Android bridge built for Start Up on Windows 11. Targets Android 13–15; device acceptance testing is pending. Pair over local QR or
+          A native Kotlin companion (~400 KB development build) for Windows 11. Android 13–15 device testing is pending. Pair over local QR or
           6-digit OTP for encrypted Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My
           Phone.
         </p>
@@ -190,7 +192,7 @@ const capabilities = [
         <Wifi size={19} strokeWidth={1.6} />
         <p>
           <small>Transports</small>
-          <strong>Wi-Fi · Bluetooth · USB</strong>
+          <strong>Automatic failover · LAN → Bluetooth RFCOMM → USB-ADB</strong>
         </p>
       </div>
     </div>
@@ -203,7 +205,7 @@ const capabilities = [
       <ol class="ed-steps">
         <li>
           <small>01 / INSTALL APK</small>
-          <h3>Install Start Up Companion.</h3>
+          <h3>Install JugaadOS Companion.</h3>
           <p>
             When the beta is available, install the signed APK on your Android phone. No sign-in, no Google Play Services dependency,
             and zero background cloud sync.
@@ -213,7 +215,7 @@ const capabilities = [
           <small>02 / PAIR LOCALLY</small>
           <h3>Scan QR or enter 6-digit OTP.</h3>
           <p>
-            Open <strong>Start Up Settings → Phone</strong> on Windows 11. Scan the local pairing QR code or enter the
+            Open <strong>JugaadOS Settings → Phone</strong> on Windows 11. Scan the local pairing QR code or enter the
             expiring 6-digit ECDH-P256 OTP code.
           </p>
         </li>

@@ -29,7 +29,7 @@ export default function Upload(){
   const importPack=async(file:File)=>{
     const rev=++packRevision.current, ir=++imgRevision.current;fieldsRevision.current++;setFileState('checking');setFilename(safeLabel(file.name));setFileError('');setSaveError('');setSaved(false);setAttempt(false);setImageBusy(false);
     try{
-      if(file.name.toLowerCase().endsWith('.startskin')) throw new Error('Open this desktop pack in Start Up Settings → Skins.');
+      if(file.name.toLowerCase().endsWith('.startskin')) throw new Error('Open this desktop pack in JugaadOS Settings → Skins.');
       const pack=await readPack(file);if(rev!==packRevision.current)return;setV(mapFields(pack.manifest));setFileState('ok');if(ir===imgRevision.current){setImage(pack.image??null);setImageMsg('');}}
     catch(e){if(rev!==packRevision.current)return;setFileState('bad');setFileError(e instanceof Error?e.message:'This file could not be read.');}
   };
@@ -53,7 +53,7 @@ export default function Upload(){
   const aria=(key:string)=>({'aria-invalid':attempt&&!!fieldErrors[key],'aria-describedby':attempt&&fieldErrors[key]?'err-'+key:undefined});
   return <div className="studio studio-upload wrap">
     <nav className="studio-crumb" aria-label="Breadcrumb"><a href="/skins/">Skins</a><span>/</span><span>Submission studio</span></nav>
-    <header className="studio-heading"><div><p className="studio-label">CREATOR TOOLS <i>/</i> 01</p><h1>Draft a Browser Material Study (JSON)</h1></div><p>This local browser preview uses JSON. Import downloaded .startskin packs in Start Up Settings → Skins.</p></header>
+    <header className="studio-heading"><div><p className="studio-label">CREATOR TOOLS <i>/</i> 01</p><h1>Draft a Browser Material Study (JSON)</h1></div><p>This local browser preview uses JSON. Import downloaded .startskin packs in JugaadOS Settings → Skins.</p></header>
     <a className="studio-mobile-jump studio-inline" href="#gallery-proof">View live proof <ArrowRight size={14}/></a>
     <div className="upload-layout">
       <form id="manifest-workspace" className="studio-form upload-form" onSubmit={submit} noValidate>

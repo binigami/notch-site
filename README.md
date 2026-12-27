@@ -1,4 +1,4 @@
-# START-UP · Website v1
+# JugaadOS · Website
 
 A standalone static website for a Windows 11 desktop shell. Try the three shell shapes and their finishes, browse original skin studies, download real sample manifests, and validate your own skin metadata. **The website does not install, connect to, or read files from the desktop app.**
 
@@ -21,19 +21,20 @@ The download page’s example checksum is for the actual channel-notes text file
 
 | Page | Useful first action |
 |---|---|
-| `/` | Explore the 6 skinnable surfaces, 5 built-in power tools, and interactive shell playground. |
+| `/` | Try the Living Desktop Playground, three layouts, five overlays and eight independent skin slots. |
 | `/download/` | Explore Windows 11 requirements, optional offline engines (FFmpeg, LibreOffice), and SHA-256 verification. |
 | `/companion/` | Android Companion Hub (synced with the desktop app's QR link `/companion`). |
 | `/skins/` | Download curated `.startskin` packs with SHA-256 checksums, filter by category/surface, or inspect material studies. |
 | `/skins/[slug]/` | Switch preview shape, inspect the manifest, and download a sample. |
 | `/skins/upload/` | Validate the JSON you just downloaded. Sign in locally to save a draft. |
-| `/widgets/` | Explore Single-WebView desktop widgets, 5 built-in power tools, and interactive pet/strip previews. |
-| `/about/` | Review the 6-surface architecture, declarative `.startskin` security contract, and Android Companion bridge. |
+| `/tools/` | Review offline file tools and open FFmpeg or LibreOffice setup in JugaadOS. |
+| `/widgets/` | Explore Single-WebView desktop widgets, local screen tools, and interactive pet/strip previews. |
+| `/about/` | Review the 8-slot architecture, declarative `.startskin` security contract, and Android Companion bridge. |
 | `/login/`, `/account/` | Try a preview profile and manage that browser’s favorites and drafts. |
 
 ## Publishing approved release binaries
 
-The beta is not publicly released. The Android Companion targets Android 13–15; native acceptance testing is still required. The optional FFmpeg and LibreOffice tools are installed or downloaded on demand from Start Up’s Conversion → Engines settings (LibreOffice uses its official local installer); files are processed locally after setup.
+The beta is not publicly released. The Android Companion targets Android 13–15; native acceptance testing is still required. The optional FFmpeg and LibreOffice tools are installed or downloaded on demand from JugaadOS’s Conversion → Engines settings (LibreOffice uses its official local installer); files are processed locally after setup.
 
 The release gate scans the entire production `dist/` recursively, including files with no links. No `.apk`, `.exe`, or `.msi` may ship without matching an approved, signed, independently verified record. To publish:
 

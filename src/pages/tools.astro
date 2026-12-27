@@ -21,9 +21,9 @@ const engines = [
     ...engineHub.libreoffice,
     icon: Files,
     name: 'LibreOffice Document Engine',
-    body: 'Export local documents, presentations and spreadsheets to PDF. Imports from PDF into editable Word or PowerPoint files are best effort.',
+    body: 'All six conversion routes passed desktop tests, including PPTX support for ZIP64 archives. Imports from PDF into editable Word or PowerPoint files are best effort.',
     formats: [
-      'DOCX, PPTX ↔ PDF; XLSX → PDF',
+      'DOCX ↔ PDF, PPTX ↔ PDF, XLSX → PDF, PPTX → DOCX',
       'ODT, RTF, ODP → PDF; PDF, DOCX, ODT, RTF → TXT',
     ],
     note: 'Download and run the official Windows installer. PDF-to-XLSX is not offered; imported PDF files may lose layout or editability.',
@@ -33,14 +33,14 @@ const engines = [
 
 const otherTools = [
   {icon: Smartphone, status:'Device bridge', name:'Android Companion Bridge', body:'The companion targets Android 13–15; device acceptance testing is pending. Pair your phone to share files, clipboard items and links.', href:'/companion/'},
-  {icon: PackagePlus, status:'Upcoming add-on', name:'Converter Pack', body:'Reserved for additional conversion tools. This pack is still in development.'},
+  {icon: PackagePlus, status:'Built in', name:'Screen tools', body:'Measure pixels, pick colors, pin a snip or read text with offline OCR.', href:'/widgets/'},
 ];
 ---
 <SiteLayout title="Tools & Engines" description="Set up optional local media and document engines in JugaadOS, or install them separately from their official publishers.">
 <section class="wrap hub">
   <p class="eyebrow">Windows 11 / {engineHub.productName}</p>
-  <h1>Modular Tools &amp; Optional Engines Hub</h1>
-  <p class="intro">Install only the engines you need. Setup downloads require internet access; conversion and compression run locally afterwards. Choose in-app setup or install the engine yourself from its original distributor.</p>
+  <h1>Offline file tools.</h1>
+  <p class="intro">Pure Rust handles image, PDF and Office compression, plus PDF merge and split. No extra downloads. For media and document conversion, choose one-click setup in JugaadOS or install from the publisher. Only setup needs internet access.</p>
   <div class="engine-jumps" aria-label="Jump to an engine">
     <a class="btn" href="#ffmpeg">FFmpeg Media Engine ↓</a>
     <a class="btn" href="#libreoffice">LibreOffice Document Engine ↓</a>
@@ -80,7 +80,7 @@ const otherTools = [
     ))}
     {otherTools.map(({icon:Icon,status,name,body,href})=>
       <article><header><Icon size={26} aria-hidden="true"/><small>{status}</small></header><h2>{name}</h2><p>{body}</p>
-        {href && <a class="btn other-link" href={href}>Check connection requirements →</a>}
+        {href && <a class="btn other-link" href={href}>{href==='/widgets/'?'Explore screen tools':'Check connection requirements'} →</a>}
       </article>
     )}
   </div>
@@ -88,14 +88,14 @@ const otherTools = [
 </SiteLayout>
 <style>
 .hub{padding-block:clamp(48px,7vw,108px);line-height:1.6}
-h1{font-size:clamp(2.3rem,5vw,5rem);line-height:1.03;letter-spacing:-.055em;max-width:19ch;margin:20px 0}
+h1{font-family:var(--display);font-weight:550;font-size:clamp(2.3rem,5vw,5rem);line-height:1.03;letter-spacing:-.055em;max-width:19ch;margin:20px 0}
 .intro{max-width:70ch;color:var(--muted)}
 .engine-jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:18px;margin-top:42px}
 article{min-width:0;border-radius:24px;background:linear-gradient(135deg,var(--line),transparent);border:1px solid var(--line);padding:clamp(21px,3vw,40px);scroll-margin-top:12px}
 article header{display:flex;align-items:center;gap:12px}
 small{color:var(--link)}
-h2{font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.04em;line-height:1.15;margin:24px 0 10px}
+h2{font-family:var(--display);font-weight:550;font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.04em;line-height:1.15;margin:24px 0 10px}
 .formats{margin:18px 0 0;padding-left:1.1em;font-size:.875rem}
 .formats li+li{margin-top:6px}
 .setup{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}

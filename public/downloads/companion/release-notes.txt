@@ -1,11 +1,13 @@
-START-UP COMPANION (ANDROID) — RELEASE NOTES
+JugaadOS COMPANION (ANDROID) — RELEASE NOTES
 ============================================
 
-Target platform : Android 14 / 15 ready (minSdk 26+)
+Target platform : Android 13–15 target, device testing pending
 Release build   : Signed APK planned for the upcoming beta
 Cryptography    : ECDH-P256 OTP v3 + AES-256-GCM end-to-end local encryption
 Transports      : Wi-Fi LAN · Bluetooth RFCOMM · USB (ADB)
-Privacy         : Zero cloud, zero telemetry, 100% local peer-to-peer
+Privacy         : Paired transfers stay local, with no cloud relay
+
+Guest Web-Drop uses unencrypted HTTP. Use only on a trusted LAN.
 
 FEATURES
 --------
@@ -13,6 +15,7 @@ FEATURES
 - 100 MiB File Beam between phone and Windows 11 desktop
 - Link Handoff (open phone URLs on desktop or push desktop links to phone)
 - Call Auto-Pause (automatically pauses PC media when an incoming call arrives)
+- Inline replies for supported notifications
 - Ring My Phone (trigger audible ring from the desktop Notch or Settings)
 
 Use the same LAN for Wi-Fi or pair Bluetooth in OS settings.

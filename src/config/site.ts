@@ -1,8 +1,8 @@
 /** Product strings, surface terminology and primary navigation live here. */
 export const site = {
-  name: 'START-UP',
+  name: 'JugaadOS',
   skinTerm: 'Skins',
-  version: 'Suite v1',
+  version: 'Beta channel',
   nav: [
     { label: 'Home', href: '/' },
     { label: 'Download', href: '/download/' },

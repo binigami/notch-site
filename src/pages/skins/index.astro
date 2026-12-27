@@ -1,4 +1,5 @@
 ---
+import SlotGuide from '../../components/skins/SlotGuide.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import CommunitySkinsGallery from '../../components/skins/CommunitySkinsGallery';
 import SkinGallery from '../../components/skins/SkinGallery';
@@ -8,10 +9,11 @@ import { ArrowUpRight } from 'lucide-react';
 import '../../components/skins/skins.css';
 const skins=await skinRepository.list();
 ---
-<SiteLayout title={site.skinTerm} description="Download curated .startskin packs for all six Windows 11 desktop surfaces, explore material studies, and validate your own declarative skin archive.">
+<SiteLayout title={site.skinTerm} description="Explore eight Windows 11 skin slots, download curated .startskin archives and validate browser material studies.">
  <div class="wrap skin-page">
-   <header class="skin-archive-hero"><div><p class="eyebrow"><i class="skin-mark"></i> {site.skinTerm} / .startskin Gallery</p><h1>The skin archive<span>.</span></h1><p>Download curated <code>.startskin</code> packs across all six desktop surfaces — Notch, Dock, Settings, Wallpaper, Widgets, and Taskbar — or inspect interactive material studies below.</p></div>
-   <div style="max-width:24rem"><a class="btn skin-upload-cta" style="white-space:normal;height:auto;padding-block:12px" href="/skins/upload/">Draft a Browser Material Study (JSON) <ArrowUpRight size={16}/></a><p>This local browser preview uses JSON. Import downloaded .startskin packs in Start Up Settings → Skins.</p></div></header>
+   <header class="skin-archive-hero"><div><p class="eyebrow"><i class="skin-mark"></i> {site.skinTerm} / .startskin Gallery</p><h1>The skin archive<span>.</span></h1><p>Mix external <code>.startskin</code> packs across eight independent slots or try a material study in the browser.</p></div>
+   <div style="max-width:24rem"><a class="btn skin-upload-cta" style="white-space:normal;height:auto;padding-block:12px" href="/skins/upload/">Draft a Browser Material Study (JSON) <ArrowUpRight size={16}/></a><p>This local browser preview uses JSON. Import downloaded .startskin packs in JugaadOS Settings → Skins.</p></div></header>
+   <SlotGuide/>
    <CommunitySkinsGallery client:load/>
    <div class="skin-studies-head">
      <p class="eyebrow"><i class="skin-mark"></i> INTERACTIVE MATERIAL STUDIES / BROWSER PREVIEW</p>

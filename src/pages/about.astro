@@ -5,15 +5,16 @@ import Disclosure from '../components/editorial/Disclosure.astro';
 import { site } from '../config/site';
 import '../components/editorial/editorial.css';
 const modules=[
- {id:'01',name:'Six Skinnable Surfaces',scope:'DESKTOP SHELL',text:'Dynamic Island Notch, Radial Dock, Living-Glass Settings, 24H2-safe Native Live Wallpaper, Single-WebView Desktop Widgets, and Native Windows 11 Taskbar & Start Customization (no duplicate taskbar or Win-key interception). Surface skin slots support independent Mix & Match finishes.'},
- {id:'02',name:'Built-In Power Tools',scope:'DAILY UTILITIES',text:'File Shelf with local conversion & compression, Per-App Volume Mixer, Screen Eyedropper (9×9 Loupe), Pixel Ruler, and 2-Click Markup Snip — extendable with optional offline FFmpeg and LibreOffice engines.'},
- {id:'03',name:'Android Companion Bridge',scope:'LOCAL-FIRST / ZERO CLOUD',text:'A ~394 KB R8 Android 14/15 app paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB after setup for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone.'},
+ {id:'01',name:'Rust + Tauri v2',scope:'WINDOWS 11',text:'A Win32 core hosts the adaptive taskbar, five overlays, notch and radial dock. An independent watchdog can bring the Explorer taskbar back after a crash.'},
+ {id:'02',name:'React + TypeScript',scope:'SETTINGS STUDIO',text:'Search panels with Ctrl+K and assign eight independent skin slots. Atomic settings writes preserve a .bak snapshot for automatic recovery.'},
+ {id:'03',name:'Native Kotlin',scope:'ANDROID COMPANION',text:'Encrypted sessions can switch between Wi-Fi LAN, Bluetooth RFCOMM and authorized USB-ADB. No cloud relay handles your files.'},
+ {id:'04',name:'Static Astro site',scope:'WEB HUB',text:'React powers the browser previews. The build checks archive sizes and SHA-256 digests and only publishes approved release binaries.'},
 ];
 ---
-<SiteLayout title="About" description={`An inside look at the thinking behind ${site.name}: six skinnable Windows 11 surfaces, declarative .startskin packs, and a zero-cloud Android Companion.`}>
+<SiteLayout title="About & architecture" description="Built in Lahore for Windows 11 and Android. Explore the local-first architecture, desktop verification and release roadmap.">
 <div class="editorial ed-about">
- <section class="wrap ed-lead about-lead"><div><p class="ed-kicker"><span class="ed-mark"></span> STUDIO NOTES <b>/</b> PHILOSOPHY</p>
- <h1>Leave space<br/><em>for the work.</em></h1><p class="ed-intro-copy">{site.name} began with a simple question: could a Windows 11 desktop suite bring your everyday tools and phone closer without taking over your screen — or touching the cloud?</p></div>
+ <section class="wrap ed-lead about-lead"><div><p class="ed-kicker"><span class="ed-mark"></span> FOUNDER &amp; ENGINEERING VISION</p>
+ <h1>Built in<br/><em>Lahore.</em></h1><p class="ed-intro-copy">We’re Computer Science engineers from ITU, Lahore. We built {site.name} because moving a file from Android to a Windows 11 laptop shouldn’t require a cloud subscription. The same principle guides the shell, from offline OCR to the clipboard.</p></div>
  <figure class="about-figure" aria-label="An architectural cutaway of the desktop bar, dock and local companion layer">
    <div class="plate-register"><span><i></i> SHELL ANATOMY</span><span>FIG. 02</span></div>
    <svg viewBox="0 0 420 315" fill="none" aria-hidden="true">
@@ -30,23 +31,23 @@ const modules=[
    </svg>
    <figcaption class="plate-register"><span>EXPLODED VIEW</span><span>NOT TO SCALE</span></figcaption>
  </figure></section>
- <section class="ed-manifesto"><div class="wrap"><p class="ed-kicker">01 <b>/</b> DESIGN PRINCIPLE</p><p class="ed-quote">A shell should be there<br class="ed-desktop"/> when you reach for it.<br/><em>Not when you don’t.</em></p></div></section>
- <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">02</span> ARCHITECTURE</p><h2>Three layers.<br/>Clear edges.</h2><p class="ed-note">The Windows 11 suite is modular by design: six skinnable desktop surfaces, five local power tools, and an encrypted local phone bridge.</p></div>
+ <section class="ed-manifesto"><div class="wrap"><p class="ed-kicker">01 / DESKTOP VERIFICATION · 27 DEC 2026</p><p class="ed-quote">328 Rust tests passed.<br/><em>58 UI checks passed.</em></p><p>Live Windows and phone pairing checks remain before public beta.</p></div></section>
+ <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">02</span> ARCHITECTURE</p><h2>Four parts.<br/>Clear edges.</h2><p class="ed-note">A lightweight shell for everyday 8 GB laptops, a phone companion and a web hub for downloads and demos.</p></div>
  <div class="ed-module-list">{modules.map(m=><article><span class="ed-reg">/{m.id}</span><div><small class="ed-reg">{m.scope}</small><h3>{m.name}</h3><p>{m.text}</p></div></article>)}</div></section>
  <section class="ed-mist"><div class="wrap ed-section"><p class="ed-kicker"><span class="ed-numeral">03</span> BUILD NOTES</p><h2>Keep the boundaries small.</h2><div class="ed-steps ed-principles">
- <article><small>I / RENDER</small><h3>Draw less.</h3><p>The desktop app uses zero WebGL or WebGPU. Native Win32 DWM transparency and a single lightweight WebView layer keep memory and GPU impact low.</p></article>
- <article><small>II / PRIVACY</small><h3>Stay local first.</h3><p>All fonts, assets, power tools, and Android Companion transfers stay strictly on your devices. Zero cloud relays, zero external CDNs, zero telemetry.</p></article>
+ <article><small>I / RENDER</small><h3>Draw less.</h3><p>Widgets share one WebView. The wallpaper engine pauses on battery or fullscreen and releases its window when disabled.</p></article>
+ <article><small>II / PRIVACY</small><h3>Stay local first.</h3><p>All fonts, assets, power tools, and Android Companion transfers stay strictly on your devices. Paired devices communicate directly without a cloud relay.</p></article>
  <article><small>III / TRUST</small><h3>Declarative skins only.</h3><p>Every <code>.startskin</code> archive is 100% declarative and sandboxed — zero JavaScript, CSS, HTML, or active SVG execution, validated atomically on import.</p></article>
  </div></div></section>
  <section class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">04</span> MILESTONES</p><h2>From here.</h2></div><ol class="ed-roadmap">
- <li><span class="ed-status-dot"></span><div><small class="ed-reg">SHIPPED IN SUITE V1</small><h3>Six surfaces, five tools &amp; .startskin packs.</h3><p>Notch, Radial Dock, Living-Glass Settings, 24H2-safe Live Wallpaper, Single-WebView Widgets, Native Windows 11 Taskbar & Start Customization, and curated <code>.startskin</code> downloads.</p></div></li>
- <li><span class="ed-status-dot"></span><div><small class="ed-reg">UPCOMING BETA / LOCAL BRIDGE</small><h3>Android Companion (ECDH-P256 + AES-256-GCM).</h3><p>~394 KB R8 Android 14/15 Companion with Wi-Fi, Bluetooth, and USB after setup. <a href="/companion/">Visit the Companion Hub</a>.</p></div></li>
- <li><span></span><div><small class="ed-reg">UPCOMING</small><h3>Public signed installers &amp; community add-ons.</h3><p>Signed Windows 11 installer, signed Android APK release, and modular companion tools like Bluetooth audio/device bridge utilities.</p></div></li></ol></section>
+ <li><span class="ed-status-dot"></span><div><small class="ed-reg">NEXT</small><h3>Friends &amp; campus beta</h3><p>Test recovery, pairing and daily performance on real student hardware. Track installer and APK availability in <a href="/download/">Downloads</a>.</p></div></li>
+ <li><span></span><div><small class="ed-reg">PLANNED</small><h3>Community skin ecosystem</h3><p>Move from browser-local studies to a community catalog of reviewed external packs.</p></div></li>
+ <li><span></span><div><small class="ed-reg">LONGER TERM</small><h3>Microsoft Store &amp; Google Play</h3><p>Plan store distribution with global payment options and local payment rails for Pakistan, subject to platform approval.</p></div></li></ol></section>
  <section class="ed-mist"><div class="wrap ed-section ed-split"><div><p class="ed-kicker"><span class="ed-numeral">05</span> FIELD NOTES</p><h2>Questions.</h2></div><div>
- <Disclosure title="Are .startskin packs safe to import?"><p>Yes. Every <code>.startskin</code> pack is 100% declarative and sandboxed with zero JavaScript, CSS, HTML, or SVG execution. Browse verified packs with SHA-256 checksums on the <a href="/skins/">Skins gallery</a>.</p></Disclosure>
+ <Disclosure title="Are .startskin packs safe to import?"><p>The importer checks archive paths and file signatures. It allows sanitized static SVG and rejects executable code. Only install packs from sources you trust. Browse verified packs with SHA-256 checksums on the <a href="/skins/">Skins gallery</a>.</p></Disclosure>
  <Disclosure title="How does the Android Companion connect?"><p>Locally over the same Wi-Fi LAN, paired Bluetooth, or USB with debugging and ADB enabled — encrypted end-to-end with ECDH-P256 OTP v3 + AES-256-GCM and zero cloud servers. See the <a href="/companion/">Companion Hub</a>.</p></Disclosure>
  <Disclosure title="Do I need an account to download skins?"><p>No. Download any curated <code>.startskin</code> pack or sample manifest without signing in. Local preview profiles are only for saving browser favorites and upload drafts.</p></Disclosure>
- <Disclosure title="Can I validate my own skin archive here?"><p>Yes. You can validate a manifest or ZIP archive and keep a local draft in your browser. <a href="/skins/upload/">Open the local upload workspace</a>.</p></Disclosure>
+ <Disclosure title="What can I validate here?"><p>Validate a browser study as JSON or ZIP. Import desktop .startskin files in Settings Studio. <a href="/skins/upload/">Open the local upload workspace</a>.</p></Disclosure>
  </div></div></section>
  <section class="wrap ed-end"><div><p class="ed-kicker">CONTINUE EXPLORING</p><h2>See the widgets &amp; tools.</h2></div><a class="btn ed-link" href="/widgets/">Visit Widgets &amp; Tools <ArrowUpRight size={16} strokeWidth={1.6}/></a></section>
 </div></SiteLayout>

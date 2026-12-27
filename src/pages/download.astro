@@ -1,7 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import {approvedPublicArtifacts} from '../lib/releases/artifacts';
+import {approvedPublicArtifacts, COMPANION_APK} from '../lib/releases/artifacts';
 import {
   ArrowDownToLine,
   ArrowUpRight,
@@ -22,7 +22,9 @@ import '../components/editorial/editorial.css';
 
 const artifactPath='/release/channel-notes.txt';
 const checksum = createHash('sha256').update(readFileSync('public'+artifactPath)).digest('hex');
-const windowsArtifacts = (await approvedPublicArtifacts('public', 'src/config')).filter(record => /\.(exe|msi)$/i.test(record.path));
+const releases = await approvedPublicArtifacts('public', 'src/config');
+const apkAvailable = releases.some(r=>r.path===COMPANION_APK);
+const windowsArtifacts = releases.filter(record => /\.(exe|msi)$/i.test(record.path));
 const windowsAvailable = windowsArtifacts.length > 0;
 
 const optionalEngines = [
@@ -44,11 +46,11 @@ const optionalEngines = [
   },
   {
     icon: Bluetooth,
-    badge: 'Extensible Add-On Slot',
-    title: 'Companion Tools & Device Bridges',
-    body: 'Modular slot reserved for upcoming local companion utilities — including Bluetooth audio codec / device bridge controls and hardware telemetry plugins.',
-    metaLeft: 'MODULAR ADD-ON ARCHITECTURE',
-    metaRight: 'UPCOMING',
+    badge: 'Built in',
+    title: 'Phone Bridge',
+    body: 'Connect the Android companion over Wi-Fi, Bluetooth or USB. No cloud account required.',
+    metaLeft: 'LOCAL BRIDGE',
+    metaRight: 'OPTIONAL',
   },
 ];
 ---
@@ -56,8 +58,9 @@ const optionalEngines = [
 <div class="editorial ed-download">
  <section class="wrap ed-lead release-lead">
   <div class="release-intro"><p class="ed-kicker"><span class="ed-mark"></span> DISTRIBUTION <b>/</b> WINDOWS 11</p>
-   <h1>The Windows<br/><em>edition.</em></h1>
-   <p class="ed-intro-copy">Start Up brings six skinnable Windows 11 surfaces, five built-in power tools, declarative <code>.startskin</code> packs, and a zero-cloud Android Companion. {windowsAvailable ? 'Reviewed Windows installer files are available below; check the Companion Hub for Android release status.' : 'The Windows installer and Android APK are planned for the upcoming beta — start with the channel notes or visit the Android Companion Hub.'}</p>
+   <h1>JugaadOS<br/><em>beta.</em></h1>
+   <p class="ed-intro-copy">Windows 11 x64 and Android Companion. Check release status and verify your files before installation.</p>
+   <div class="release-status"><strong>Beta installer &amp; signed APK</strong><p>Windows installer · {windowsAvailable ? "Published" : "Pending publication"}</p><a href="/companion/">Android APK · {apkAvailable ? "Published" : "Pending publication"}</a></div>
    <div class="comp-actions">
      {windowsArtifacts.map(record => <a class="btn btn-primary ed-link" href={record.path} download={record.path.split('/').pop()}><ArrowDownToLine size={16} strokeWidth={1.6}/> Download {record.path.split('/').pop()}</a>)}
      <a class:list={['btn ed-link', {'btn-primary': !windowsAvailable}]} href={artifactPath} download="channel-notes.txt"><ArrowDownToLine size={16} strokeWidth={1.6}/> Download channel notes</a>
@@ -68,23 +71,23 @@ const optionalEngines = [
  </section>
  <div class="wrap ed-specstrip" aria-label="Release specifications">
   <div><Monitor size={19} strokeWidth={1.6}/><p><small>Target OS</small><strong>Targets Windows 11 (24H2)</strong></p></div>
-  <div><Layers size={19} strokeWidth={1.6}/><p><small>Architecture</small><strong>x64 · 6 Surfaces · 5 Power Tools</strong></p></div>
-  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>{windowsAvailable ? 'Reviewed Windows release files' : 'Windows + Android beta coming soon'}</strong></p></div>
+  <div><Layers size={19} strokeWidth={1.6}/><p><small>Architecture</small><strong>x64 · 8 independent skin slots</strong></p></div>
+  <div><span class="ed-status-dot"></span><p><small>Release channel</small><strong>{windowsAvailable ? 'Reviewed Windows release files' : 'Windows beta pending'}</strong></p></div>
  </div>
 
  <section class="wrap ed-section ed-split">
-  <div><p class="ed-kicker"><span class="ed-numeral">01</span> SUITE MILESTONES</p><h2>What’s inside<br class="ed-desktop"/> the suite.</h2><p class="ed-note">The full desktop architecture shipped in the Windows 11 development build. Open an entry for its scope.</p></div>
+  <div><p class="ed-kicker"><span class="ed-numeral">01</span> SUITE MILESTONES</p><h2>What’s inside<br class="ed-desktop"/> the suite.</h2><p class="ed-note">These features are in the Windows development build. Open an entry for its scope.</p></div>
   <div class="ed-timeline">
-   <Disclosure title="6-Surface Skinning & .startskin Schema v1" meta="LATEST / DECLARATIVE PACKS" open><p>Independent Mix &amp; Match skin slots across Dynamic Island Notch, Radial Dock, Living-Glass Settings, 24H2-safe Native Live Wallpaper, Single-WebView Desktop Widgets, and Native Windows 11 Taskbar & Start Customization (no duplicate taskbar or Win-key interception) — with 1-click pack and Mix export.</p></Disclosure>
+   <Disclosure title="8-slot skin engine & .startskin schema v1" meta="DECLARATIVE PACKS" open><p>Start with Default Living-Glass and zero bundled skins. Mix both notch states, the dock, taskbar, Start and overlays, wallpaper, widgets and Settings Studio. <a href="/skins/">Explore skin slots</a>.</p></Disclosure>
    <Disclosure title="Android Companion & Tri-Transport Bridge" meta="LOCAL-FIRST / ZERO CLOUD"><p>Companion targeting Android 13–15 (device acceptance pending), paired via ECDH-P256 OTP v3 + AES-256-GCM over Wi-Fi, Bluetooth, and USB after setup for Clipboard Vault, 100 MiB File Beam, Link Handoff, Call Auto-Pause, and Ring My Phone. <a href="/companion/">Open Companion Hub</a>.</p></Disclosure>
-   <Disclosure title="Built-In Power Tools & Offline Engines" meta="UTILITIES / MODULAR"><p>File Shelf with local conversion and compression, Per-App Volume Mixer, Screen Eyedropper (9×9 Loupe), Pixel Ruler, and 2-Click Markup Snip — extensible with optional local FFmpeg and LibreOffice engines.</p></Disclosure>
+   <Disclosure title="Built-In Power Tools & Offline Engines" meta="UTILITIES / MODULAR"><p>File Shelf with local conversion and compression, Per-App Volume Mixer, Screen Eyedropper (9×9 Loupe), Pixel Ruler, Markup Snip, Offline OCR and Pin Snip — extensible with optional local FFmpeg and LibreOffice engines.</p></Disclosure>
   </div>
  </section>
 
  <section class="ed-mist" aria-labelledby="addons-heading"><div class="wrap ed-section">
   <p class="ed-kicker"><span class="ed-numeral">02</span> OPTIONAL ENGINES &amp; ADD-ONS HUB</p>
   <h2 id="addons-heading">Modular offline power.</h2><a class="btn ed-link" href="/tools/">Explore tools and engine setup <ArrowUpRight size={16}/></a>
-  <p class="ed-note">Keep the core installer small and add heavy offline conversion engines or upcoming device utilities only when you want them.</p>
+  <p class="ed-note">Keep the core installer small and add heavy offline conversion engines  only when you want them.</p>
   <div class="addon-grid">
    {optionalEngines.map((engine) => (
     <article class="addon-card">
@@ -141,3 +144,8 @@ const optionalEngines = [
     });
   });
 </script>
+
+<style>
+.release-status{padding:16px 20px;margin-top:20px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font-size:14px;line-height:1.8}
+.release-status a{color:var(--link)}
+</style>

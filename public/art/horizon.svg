@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640">
+<defs>
+ <radialGradient id="sky" cx=".54" cy=".62" r=".72">
+  <stop stop-color="#fff4d9"/><stop offset=".23" stop-color="#efc7cf"/><stop offset=".53" stop-color="#998eca"/><stop offset="1" stop-color="#313764"/>
+ </radialGradient>
+ <linearGradient id="ridge" x2=".25" y2="1">
+  <stop stop-color="#aea0dc"/><stop offset=".48" stop-color="#5c5898"/><stop offset="1" stop-color="#282855"/>
+ </linearGradient>
+ <linearGradient id="water" x2="0" y2="1">
+  <stop stop-color="#e2b9d6"/><stop offset=".34" stop-color="#998cbe"/><stop offset="1" stop-color="#494978"/>
+ </linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1400v640H0z"/>
+<circle cx="776" cy="280" r="66" fill="#fff7e1" opacity=".86"/>
+<path fill="#9780b8" opacity=".6" d="M0 420V180L325 295 475 226 585 287 650 271 780 350 962 221 1015 239 1295 75 1400 160V420Z"/>
+<path fill="url(#ridge)" d="M0 412V124L160 184 245 152 380 253 477 268 575 328 628 309 780 396 900 320 967 309 1084 208 1180 246 1400 130V412Z"/>
+<path fill="url(#water)" d="M0 406h1400v234H0z"/>
+<path fill="#fff2d5" opacity=".63" d="M724 408h109l-103 5 74 5-85 3 93 5-56 5 87 4-131 2 97-6-82-4 54-4-48-6 43-4z"/>
+<path fill="#34325e" d="M0 145Q197 266 277 278T490 370L687 408H0ZM1400 199L1210 291 1130 299 1040 367 858 410 1400 420Z"/>
+<path fill="#191b3c" d="M0 289L245 366 338 420 577 466 190 508 0 574ZM1400 296L1227 358 1137 425 968 466 1215 488 1400 525Z"/>
+<path fill="#0e132f" d="M0 432L357 548 526 562 840 640H0ZM1400 411L1130 507 1064 555 820 640H1400Z"/>
+<path filter="url(#grain)" opacity=".13" d="M0 0h1400v640H0z"/>
+</svg>

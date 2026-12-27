@@ -82,8 +82,7 @@ export default function CommunitySkinsGallery() {
           </p>
           <h2 id="community-packs-heading">Curated desktop packs.</h2>
           <p className="pack-hub-lead">
-            Ready-to-import <code>.startskin</code> archives verified with SHA-256 checksums. Mix any pack across all
-            six desktop surfaces or export your own loadout.
+            These SHA-256 verified <code>.startskin</code> archives use legacy slot names. Filters reflect the original manifests. Check compatibility in Settings before applying a pack.
           </p>
         </div>
         <div className="pack-trust-pill">
@@ -119,7 +118,7 @@ export default function CommunitySkinsGallery() {
             aria-label="All surfaces"
             onClick={() => setSurface('all')}
           >
-            All 6
+            All slots
           </button>
           {ALL_SURFACES.map((s) => (
             <button
@@ -257,12 +256,12 @@ export default function CommunitySkinsGallery() {
           <li>
             <span className="pack-step-num">02</span>
             <h4>Import in Settings</h4>
-            <p>Open <strong>Start Up Settings → Skins → Import .startskin</strong>. Archives are validated and installed atomically.</p>
+            <p>Open <strong>JugaadOS Settings → Skins → Import .startskin</strong>. Archives are validated and installed atomically.</p>
           </li>
           <li>
             <span className="pack-step-num">03</span>
-            <h4>Mix &amp; Match 6 Surfaces</h4>
-            <p>Assign skins independently across Notch, Dock, Settings, Wallpaper, Widgets, and Taskbar — or export your own Mix!</p>
+            <h4>Mix &amp; Match 8 Slots</h4>
+            <p>Mix compatible slots individually. Closed and Expanded Notch now have separate settings, as do Taskbar and Start Menu.</p>
           </li>
         </ol>
       </div>
@@ -281,11 +280,11 @@ export default function CommunitySkinsGallery() {
         <dl className="pack-spec-grid">
           <div>
             <dt>Allowed assets</dt>
-            <dd>PNG, WebP, JPG, GIF, MP4, WebM &amp; safe Lottie JSON</dd>
+            <dd>PNG, WebP, JPG, GIF, MP4, WebM, sanitized static SVG &amp; safe Lottie JSON</dd>
           </div>
           <div>
             <dt>Strictly blocked</dt>
-            <dd>Zero JS, CSS, HTML, SVG, symlinks, or path traversal</dd>
+            <dd>Scripts, CSS, HTML, active SVG, symlinks and path traversal</dd>
           </div>
           <div>
             <dt>Hard limits</dt>

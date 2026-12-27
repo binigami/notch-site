@@ -1,0 +1,19 @@
+---
+import { slots, slotNames } from '../../lib/skins/slots';
+---
+<section class="slot-guide" aria-label="Desktop skin slots">
+  <h2>Eight independent slots</h2>
+  <p>JugaadOS ships with zero built-in skins. Each unassigned slot keeps Default Living-Glass. A partial pack changes only the slots it declares.</p>
+  <div>{slotNames.map(key => <details><summary>{slots[key][0]}</summary><code>{key}</code><p>{slots[key][1]}</p></details>)}</div>
+  <p>Desktop imports run in a declarative sandbox. Magic-byte checks, static SVG sanitization and Zip-Slip protection reject unsafe assets and paths. No skin JavaScript runs. <a href="/#playground">Try mixing slots</a></p>
+</section>
+<style>
+.slot-guide{margin:32px auto;padding:clamp(18px,3vw,36px);border:1px solid var(--line);border-radius:24px;background:var(--surface)}
+h2{font:550 clamp(24px,3vw,40px)/1.12 var(--display);letter-spacing:-.05em}
+div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-block:20px}
+details{background:var(--panel);padding:14px;border-radius:14px;font-size:14px}
+summary{font-weight:550}code,a{color:var(--link)}code{display:block;margin-top:10px}
+p{max-width:80ch;color:var(--muted);font-size:14px;margin-top:10px;line-height:1.6}
+@media(min-width:1040px){div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:600px) and (max-width:1039px){div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
